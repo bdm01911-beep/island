@@ -214,6 +214,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:ba
 .tip{font-size:12px;color:var(--mist);text-align:center;margin-top:-2px}
 .b.dim,.tiles .dim{opacity:.5}
 .ill{font-size:13px;color:#ffb3a6;font-weight:700}
+.tagx.rt{background:#f3c4c0}
+.nudge{background:var(--token);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:8px}.nudge p{margin:0;font-size:15px}.nudge b{margin-right:8px}.nudge .b{background:#fff8;color:var(--ink)}.nudge .b.go{background:var(--ink);color:#fff}
 .tagx{justify-self:start;align-self:flex-start;background:var(--token);color:var(--ink);font:400 20px var(--display);border-radius:8px;padding:3px 12px}.tagx.bad{background:var(--danger);color:#fff}
 .phone h3{font-size:18px;margin-top:4px}.phone h3 small{font:400 12px var(--body);margin-left:6px}
 .jobs.four button{font-size:13px;padding:0;white-space:nowrap}
@@ -473,7 +475,7 @@ const apMax=(S,w)=>AP+S.men[w].up+Object.keys(S.men[w].gear).filter(g=>PLANS[g].
 const NEW3={skills:['pill','spirit','nap'],events:['fruit','falls','drum','box']};
 function fix(S){
   if(!S||typeof S!=='object'||!Array.isArray(S.men)||S.men.length!==2||!S.men.every(m=>m&&ROLES[m.role]))return null;
-  if(S.v>4&&S.v<8){if(S.phase==='city'){if(!(typeof C!=='undefined'&&C.ok(S.city)))return null;C.up(S);if(!C.shaped(S))return null}S.v=7;S.swaps=S.swaps||0;return Array.isArray(S.seen)&&Array.isArray(S.tales)&&S.tales.every(t=>t&&TALES[t.id])&&S.decks&&S.decks.volcano&&Array.isArray(S.pets)&&S.pets.every(p=>p&&BREEDS[p.kind]&&JOBS[p.job]&&Array.isArray(p.wear)&&Array.isArray(p.pat))?S:null}
+  if(S.v>4&&S.v<9){if(S.phase==='city'){if(!(typeof C!=='undefined'&&C.ok(S.city)))return null;C.up(S);if(!C.shaped(S))return null}S.v=8;S.swaps=S.swaps||0;return Array.isArray(S.seen)&&Array.isArray(S.tales)&&S.tales.every(t=>t&&TALES[t.id])&&S.decks&&S.decks.volcano&&Array.isArray(S.pets)&&S.pets.every(p=>p&&BREEDS[p.kind]&&JOBS[p.job]&&Array.isArray(p.wear)&&Array.isArray(p.pat))?S:null}
   if(S.v===2){
     S.pets=[];S.men.forEach(m=>{m.up=0;m.gear={};m.nap=false});
     if(S.dog){adopt(S,0);love(S.pets[0],6)}delete S.dog;
@@ -486,7 +488,7 @@ function fix(S){
     S.pets.forEach((p,i)=>{p.kind=i%2?1-first:first;delete p.coat});
   }else if(S.v!==4||!Array.isArray(S.pets))return null;
   if(S.v<4){S.met=null;S.sniff=0}
-  S.v=7;S.swaps=0;S.tales=[];S.seen=[];S.pets.forEach(p=>{p.out=false;p.last=-9});
+  S.v=8;S.swaps=0;S.tales=[];S.seen=[];S.pets.forEach(p=>{p.out=false;p.last=-9});
   S.decks.volcano={draw:shuffle(cards('volcano')),disc:[]};
   S.eventDraw=shuffle(S.eventDraw.concat(['tube','smith','bear']));return S;
 }
@@ -505,7 +507,7 @@ const foodPts=S=>S.stock.reduce((a,c)=>a+foodOf(S,c.t),0);
 const weak=S=>S.men[1].life<S.men[0].life?1:0;
 
 function create(r0,r1){
-  const S={v:7,swaps:0,phase:'dawn',day:0,age:0,hearts:HEARTS,men:[r0,r1].map(role=>({role,life:MAX,food:5,ap:AP,skills:[],up:0,gear:{},nap:false})),stock:[],decks:{},tides:[],tide:null,
+  const S={v:8,swaps:0,phase:'dawn',day:0,age:0,hearts:HEARTS,men:[r0,r1].map(role=>({role,life:MAX,food:5,ap:AP,skills:[],up:0,gear:{},nap:false})),stock:[],decks:{},tides:[],tide:null,
     skillDraw:shuffle(skillCards()),skillDisc:[],eventDraw:shuffle(Object.keys(EVENTS)),eventDisc:[],built:{},fields:[],chart:0,pets:[],met:null,sniff:0,tales:[],seen:[],smoke:0,dig:null,trip:null,offers:[],spearUsed:false,log:[],night:[],end:null,settled:false};
   for(const d in DECKS)S.decks[d]={draw:shuffle(cards(d)),disc:[]};
   dawn(S);return S;
@@ -911,7 +913,7 @@ const RENT=[{n:'城中村隔断间',c:700,m:-5},{n:'合租次卧',c:1600,m:-1},{
 const HOUSE=[{n:'老破小',p:620000,m:3},{n:'小两居',p:1150000,m:5},{n:'大三房',p:2300000,m:8},{n:'江景大平层',p:5200000,m:12}];
 const DOWN=.3,RATE=.0049;
 const CARS=[{n:'小电驴',p:3800,c:60,m:1},{n:'二手小车',p:48000,c:700,m:1,en:1},{n:'国民轿车',p:128000,c:1000,m:2,en:1},{n:'新能源大车',p:238000,c:900,m:3,en:1,look:1},{n:'豪车',p:680000,c:3200,m:5,en:1,look:2}];
-const FUNDS={bond:{n:'债券基金',x:'慢，稳',u:.0032,v:.003},index:{n:'指数基金',x:'有涨有跌，放得久才行',u:.0065,v:.028},stock:{n:'个股组合',x:'波动最大，一个月最多涨跌 12%',u:.008,v:.055}};
+const FUNDS={bond:{n:'债券基金',x:'慢，稳',u:.0045,v:.003},index:{n:'指数基金',x:'有涨有跌，放得久才行',u:.0095,v:.028},stock:{n:'个股组合',x:'波动最大，一个月最多涨跌 12%',u:.013,v:.055}};
 const ITEMS={phone:{n:'新手机',p:4999,x:'右滑配对率 +5%'},bed:{n:'好床垫',p:3200,x:'每月健康 +1'},desk:{n:'书桌台灯',p:1500,x:'看书学习效果 +1'},coffee:{n:'咖啡机',p:2800,x:'每月心情 +2'},suit:{n:'一身好西装',p:6800,x:'升职胜算 +5%'},game:{n:'游戏机',p:3600,x:'每月心情 +2'},treadmill:{n:'跑步机',p:4200,x:'健身效果 +1'},skin:{n:'护肤全套',p:2600,x:'打扮效果 +1'},robot:{n:'扫地机器人',p:2400,x:'每月心情 +1'},guitar:{n:'吉他',p:1800,x:'约会好感 +2'}};
 const TREATS={tea:{n:'奶茶',p:18,m:2},pot:{n:'火锅',p:140,m:5},film:{n:'看电影',p:60,m:3},mahj:{n:'搓麻将',p:80,m:4},spa:{n:'按摩',p:260,m:5,hp:2},ktv:{n:'唱 K',p:120,m:4}};
 const ACTS={
@@ -921,7 +923,7 @@ const ACTS={
   rest:{g:'life',n:'在家躺平',x:'心情 +8，健康 +6',c:0,m:8,hp:6},trip:{g:'life',n:'出门旅游',x:'心情 +22，健康 +4',c:3500,m:22,hp:4},clinic:{g:'life',n:'去医院看看',x:'健康 +25',c:900,hp:25},
 };
 const DREAMS={
-  boss:{n:'干到头',x:'随便哪一行，干到最高那级'},rich:{n:'先富起来',x:'全部身家到 500 万'},home:{n:'有个家',x:'有自己的房子，结了婚，心情 70 以上'},
+  boss:{n:'干到头',x:'随便哪一行干到最高那级，或者把一门生意做到五级'},rich:{n:'先富起来',x:'全部身家到 500 万'},home:{n:'有个家',x:'有自己的房子，结了婚，心情 70 以上'},
   free:{n:'不上班也够花',x:'存款加投资，够花 25 年'},sage:{n:'活到老学到老',x:'读完博士，五项数值都到 70'},
 };
 const FATES={
@@ -973,6 +975,7 @@ const START={fisher:'talk',carp:'tech',healer:'mind',climber:'body',farmer:'body
 function life(role){
   return {ver:1,made:false,name:'',sex:'f',like:'m',face:0,dream:'home',role,m:0,cash:0,stat:{body:15,mind:18,talk:14,look:18,tech:12},mood:70,hp:80,en:5,job:null,perf:0,at:0,deg:0,study:null,rent:1,own:null,idx:1,car:-1,life:1,
     inv:{bond:0,index:0,stock:0},cost:{bond:0,index:0,stock:0},px:{bond:1,index:1,stock:1},items:[],treat:0,pat:false,swipes:8,cand:null,people:[],rel:null,share:null,fate:[],draw:null,ev:null,last:'',bill:null,won:[],cele:null,
+    biz:[],flats:[],joint:null,rts:[],rtw:[],out:[],outN:0,inN:0,box:[],iaN:0,iaD:[],stayM:-1,
     n:[0,0,0],w:Object.fromEntries(['work','love','soc','money'].map(k=>[k,[0,1,2].map(()=>pick([-1,-.6,.6,1]))])),seeds:[],friends:[],sus:0,fling:null,leak:0,heard:0,ill:null,ins:false,side:0,orc:-1,hist:[],co:null,
     cp:0,met:false,ask:null,ans:null,askN:0,sent:0,got:0,gave:0,took:0,gone:[],log:[]};
 }
@@ -991,10 +994,10 @@ const age=h=>22+Math.floor(h.m/12);
 const when=h=>`${age(h)} 岁 ${h.m%12+1} 月`;
 const f=(h,k)=>h.fate.includes(k);
 const it=(h,k)=>h.items.includes(k);
-const maxEn=h=>5+(h.stat.body>=45?1:0)+(h.stat.body>=75?1:0)+(h.car>=0&&CARS[h.car].en?1:0)+(f(h,'coach')?1:0)-(h.hp<30?1:0)-(h.mood<25?1:0)-(h.job?1:0)-(h.ill?h.ill.c>6000?2:1:0);
+const maxEn=h=>5+(h.stat.body>=45?1:0)+(h.stat.body>=75?1:0)+(h.car>=0&&CARS[h.car].en?1:0)+(f(h,'coach')?1:0)-(h.hp<30?1:0)-(h.mood<25?1:0)+(tier(h)>3?1:0)-(h.job?1:0)-(h.ill?h.ill.c>6000?2:1:0);
 const mood=(h,n)=>{h.mood=cl(h.mood+n,f(h,'sun')?45:0)};
-const grow=(h,k,n)=>{const g=Math.max(1,Math.round(n*(1-h.stat[k]/140)));const was=h.stat[k];h.stat[k]=cl(was+g);return h.stat[k]-was};
-const worth=h=>h.cash+Object.keys(FUNDS).reduce((a,k)=>a+h.inv[k]*h.px[k],0)+(h.own?HOUSE[h.own.k].p*h.idx-h.own.debt:0)+(h.car>=0?CARS[h.car].p*.6:0);
+const grow=(h,k,n)=>{const g=Math.max(1,Math.round(n*(1-h.stat[k]/140)*(1+tier(h)*.1)));const was=h.stat[k];h.stat[k]=cl(was+g);return h.stat[k]-was};
+const worth=h=>h.cash+Object.keys(FUNDS).reduce((a,k)=>a+h.inv[k]*h.px[k],0)+(h.own?HOUSE[h.own.k].p*h.idx-h.own.debt:0)+(h.car>=0?CARS[h.car].p*.6:0)+h.biz.reduce((a,b)=>a+bizVal(b),0)+h.flats.reduce((a,k)=>a+HOUSE[k].p*h.idx,0);
 const wealth=h=>h.cash+Object.keys(FUNDS).reduce((a,k)=>a+h.inv[k]*h.px[k],0);
 const mate=(S,w)=>S.city.men[1-w];
 const love=(S)=>cl(S.city.men[0].cp+S.city.men[1].cp);
@@ -1040,7 +1043,7 @@ function work(h,over){
   if(hit(.4))grow(h,JOBS[h.job.t].a,1);return '';
 }
 function upNeed(h){if(!h.job||h.job.l>=5)return null;const J=JOBS[h.job.t],n=NEED[h.job.l+1];return [[STATS[J.a],h.stat[J.a],n[0]],[STATS[J.b],h.stat[J.b],n[1]],['业绩',h.perf,100],['工龄',h.at,n[3],'月'],...(n[2]?[['文凭',h.deg,n[2],'deg']]:[])]}
-const upOdds=h=>cl(.48-h.job.l*.07+(h.co.fav-50)/100*.4-(h.co.rp>=75&&h.job.way!=='pro'?.1:0)+(h.co.ty==='care'?.05:0)+(f(h,'master')?.08:0)+(f(h,'link')?.2:0)+(it(h,'suit')?.05:0)+(h.stat.talk>=60?.05:0),.1,.95);
+const upOdds=h=>cl(.48-h.job.l*.07+(h.co.fav-50)/100*.4-(h.co.rp>=75&&h.job.way!=='pro'?.1:0)+(h.co.ty==='care'?.05:0)+(f(h,'master')?.08:0)+(f(h,'link')?.2:0)+(it(h,'suit')?.05:0)+(h.stat.talk>=60?.05:0)+(tier(h)>1?tier(h)*.02:0),.1,.95);
 function whyNotUp(h){const u=upNeed(h);if(!h.job)return '还没工作';if(!u)return '已经干到头了';const l=u.find(x=>x[1]<x[2]);return l?`${l[0]}还不够`:tired(h)}
 function promote(h){
   const no=whyNotUp(h);if(no)return no;h.en--;const J=JOBS[h.job.t];
@@ -1054,8 +1057,8 @@ function shop(h,k){if(it(h,k))return '已经有了';const no=poor(h,ITEMS[k].p);
 function rent(h,k){if(h.own)return '你有自己的房子了';if(h.rent===k)return '就住这儿呢';const n=RENT[k].c;const no=poor(h,n);if(no)return no;h.cash-=n;h.rent=k;note(h,`搬进${RENT[k].n}，押金搬家花了 ${fmt(n)}。`);return ''}
 const down=(h,k)=>Math.round(HOUSE[k].p*h.idx*DOWN);
 function buyHouse(h,k){
-  if(h.own)return '先把手上这套卖了';if(!h.job)return '没有工作，银行不给贷款';const p=Math.round(HOUSE[k].p*h.idx),d=down(h,k),pay=Math.round((p-d)*RATE);
-  if(pay>wage(h)*.6)return `月供 ${fmt(pay)}，银行嫌你工资低`;const no=poor(h,d);if(no)return no;
+  if(h.own)return '先把手上这套卖了';if(!h.job&&!h.biz.length)return '没有收入，银行不给贷款';const p=Math.round(HOUSE[k].p*h.idx),d=down(h,k),pay=Math.round((p-d)*RATE);
+  if(pay>(wage(h)+h.biz.reduce((a,b)=>a+bizInc({},h,b),0)+letInc(h))*.6)return `月供 ${fmt(pay)}，银行嫌你挣得少`;const no=poor(h,d);if(no)return no;
   h.cash-=d;h.own={k,debt:p-d,pay};mood(h,20);note(h,`买下${HOUSE[k].n}，首付 ${fmt(d)}，月供 ${fmt(pay)}。`);h.cele={n:'有自己的房子了',x:HOUSE[k].n};return '';
 }
 function sellHouse(h){if(!h.own)return '没有房子';const g=Math.round(HOUSE[h.own.k].p*h.idx*.98-h.own.debt);h.cash+=g;note(h,`卖掉${HOUSE[h.own.k].n}，还清贷款，到手 ${fmt(g)}。`);h.own=null;return ''}
@@ -1078,7 +1081,7 @@ function person(h){
   p.d=d;return upP(p);
 }
 const want=(h,[k,v])=>k==='own'?[`有自己的房子`,!!h.own]:k==='car'?['有辆四个轮子的车',h.car>=1]:k==='cash'?[`存款加投资 ${fmt(v)}`,wealth(h)>=v]:[v>1?`工作升到第 ${v} 级`:'有份正经工作',!!h.job&&h.job.l+1>=v];
-const matchOdds=(h,p)=>cl((h.sex==='f'?.5:.16)+(h.stat.look-p.look)/170+h.stat.talk/420+(it(h,'phone')?.05:0)+(h.job?h.job.l*.02:0)+(h.sex==='m'&&h.car>=2?.05:0)+(h.sex==='m'&&h.own?.07:0),.05,.93);
+const matchOdds=(h,p)=>cl((h.sex==='f'?.5:.16)+(h.stat.look-p.look)/170+h.stat.talk/420+(it(h,'phone')?.05:0)+(h.job?h.job.l*.02:0)+(h.sex==='m'&&h.car>=2?.05:0)+(h.sex==='m'&&h.own?.07:0)+(tier(h)>1?tier(h)*.03:0),.05,.95);
 function swipe(h,yes){
   if(!h.cand)h.cand=person(h);if(h.swipes<1)return {no:'这个月的人刷完了，下个月再来'};const p=h.cand;h.swipes--;h.cand=person(h);if(!yes)return {};
   if(h.people.length>=6)return {no:'聊天框满了，先删一个'};
@@ -1135,24 +1138,26 @@ function drop(h,id){if(h.rel&&h.rel.id===id)return '这是你对象，要分手�
 /* ---- the other player ---- */
 function send(S,w,n){const h=S.city.men[w],o=mate(S,w);if(!o.made)return '对方还没进城';const no=poor(h,n);if(no)return no;h.cash-=n;h.sent+=n;note(h,`给${o.name}转了 ${fmt(n)} 元。`);return ''}
 function present(S,w){const h=S.city.men[w],o=mate(S,w);if(!o.made)return '对方还没进城';const no=poor(h,300);if(no)return no;h.cash-=300;h.gave++;h.cp=cl(h.cp+3,0,60);note(h,`给${o.name}买了份礼物。`);return ''}
-const ASK={date:{n:'出去约会',x:'一个月能约一次，默契涨'},stay:{n:'一起过一个月',x:'搬到一块儿住一个月，默契涨得多，房租对半'},secret:{n:'偷偷在一起',x:'有人有对象，这事不能让人知道'},live:{n:'一起合租',x:'房租一人一半。谁有自己的房子，另一个就白住'},love:{n:'在一起',x:'做男女朋友，或者随便什么朋友'},wed:{n:'结婚',x:'两个人各抽一张改命牌'}};
-function whyNotAsk(S,w,k){
+const ASK={joint:{n:'合伙做生意',x:'以后开店便宜两成，两个人的店都多赚一成半'},date:{n:'出去约会',x:'一个月能约一次，默契涨'},stay:{n:'一起过一个月',x:'搬到一块儿住一个月，默契涨得多，房租对半'},secret:{n:'偷偷在一起',x:'有人有对象，这事不能让人知道'},live:{n:'一起合租',x:'房租一人一半。谁有自己的房子，另一个就白住'},love:{n:'在一起',x:'做男女朋友，或者随便什么朋友'},wed:{n:'结婚',x:'两个人各抽一张改命牌'}};
+function whyNotAsk(S,w,k,p){
   const h=S.city.men[w],o=mate(S,w);if(!o.made)return '对方还没进城';if(h.ask)return '上一个问题 TA 还没回';if(pending(S,w))return '先回答 TA 问你的';
-  if(k==='date'||k==='stay')return h.met?'这个月约过了':tired(h)||poor(h,200);
+  if(k==='date'||k==='stay')return h.met?'这个月约过了':tired(h)||poor(h,k==='date'?(OUT[p]||{c:80}).c:200);
+  if(k==='joint')return h.joint?'已经是合伙人了':love(S)<15?'默契到 15 再说':'';
   if(k==='secret')return h.fling?'已经偷偷在一起了':lover(h)?'你俩本来就是一对':!h.rel&&!o.rel?'都单着呢，光明正大地问':love(S)<25?'默契到 25 再说':'';
   if(k==='live')return shares(h)?'已经在合租了':h.rel&&h.rel.w==='npc'&&together(h)?'你跟对象住着呢':'';
   if(k==='love')return h.rel?'你已经有对象了':o.rel?'TA 已经有对象了':love(S)<30?'默契到 30 再说':'';
   return !h.rel||h.rel.w!=='mate'?'先在一起':h.rel.st==='wed'?'已经结婚了':love(S)<75?'默契到 75 再说':'';
 }
-function ask(S,w,k){const no=whyNotAsk(S,w,k);if(no)return no;const h=S.city.men[w];h.ask={id:w+'-'+(++h.askN),k};if(k==='date'||k==='stay'){h.met=true;h.en--;h.cash-=200;if(h.fling)h.ask.h=1}return ''}
-const pending=(S,w)=>{const h=S.city.men[w],a=mate(S,w).ask;return h.made&&a&&ASK[a.k]&&!h.ask&&(a.k!=='wed'||lover(h)&&h.rel.st!=='wed')&&(!h.ans||h.ans.id!==a.id)?a:null};
+function ask(S,w,k,p){if((k==='date'&&!OUT[p])||(k==='stay'&&!STAY[p]))p=pick(Object.keys(k==='date'?OUT:STAY));const no=whyNotAsk(S,w,k,p);if(no)return no;const h=S.city.men[w];h.ask={id:w+'-'+(++h.askN),k};if(k==='date'||k==='stay'){h.met=true;h.en--;h.cash-=k==='date'?OUT[p].c:200;h.ask.p=p;if(h.fling&&hit(.4))h.ask.h=1}return ''}
+const pending=(S,w)=>{const h=S.city.men[w],a=mate(S,w).ask;return h.made&&a&&ASK[a.k]&&!(h.ask&&h.ask.k===a.k)&&(a.k!=='wed'||lover(h)&&h.rel.st!=='wed')&&(!h.ans||h.ans.id!==a.id)?a:null};
 function settle(h,o,a){
   if(a.k==='date'||a.k==='stay'){
-    const st=a.k==='stay';h.cp=cl(h.cp+(st?9:6),0,60);mood(h,st?12:8);if(st){h.hp=cl(h.hp+4);h.cash+=Math.round(housing({city:{men:[h,o]}},0).c/2)}
-    if(!lover(h))cheat(h,st?22:14);h.cele={n:st?`和${o.name}过了一个月`:`和${o.name}约会`,x:story(a)};note(h,`和${o.name}${ASK[a.k].n}，默契 +${st?9:6}。`);return;
+    const st=a.k==='stay',P=(st?STAY[a.p]:OUT[a.p])||{n:ASK[a.k].n,cp:7,e:{mood:9}};h.cp=cl(h.cp+P.cp,0,60);const got=Object.entries(P.e).map(([k,n])=>eff(h,k,n)).filter(Boolean);
+    if(st){h.stayM=h.m;h.cash+=Math.round(housing({city:{men:[h,o]}},0).c/2)}
+    if(!lover(h))cheat(h,st?22:14);h.cele={n:`和${o.name}${P.n}`,x:story(a),g:got.concat([`默契 +${P.cp}`]).join('，')+(st?'。这个月能玩同屋的互动':'')};note(h,`和${o.name}${P.n}，默契 +${P.cp}。`);return;
   }
   if(a.k==='secret'){h.fling={id:a.id};cheat(h,15);steer(h,[-.8,.7,.8]);h.cele={n:'偷偷在一起了',x:`你和${o.name}。${story(a)}`}}
-  if(a.k==='live')h.share=a.id;
+  if(a.k==='live')h.share=a.id;if(a.k==='joint'){h.joint=a.id;h.cele={n:'合伙了',x:`你和${o.name}。合同是手写的，最后一条：谁也不许半夜改招牌。`}}
   if(a.k==='love'){h.fling=null;h.rel={w:'mate',id:a.id,st:'love'};h.cele={n:'在一起了',x:`你和${o.name}`}}
   if(a.k==='wed'&&h.rel&&h.rel.w==='mate'){h.rel.st='wed';h.draw=fates(h);h.cele={n:'结婚了',x:`你和${o.name}`};mood(h,20)}
   mood(h,10);note(h,`和${o.name}${ASK[a.k].n}。`);
@@ -1165,24 +1170,29 @@ function answer(S,w,yes){
 /* pick up what the other life did for this one; only touches this life */
 function sync(S,w){
   const h=S.city.men[w],o=mate(S,w);if(!h.made)return;
+  post(h,o);
   if(o.sent>h.got){const n=o.sent-h.got;h.got=o.sent;h.cash+=n;note(h,`${o.name}给你转了 ${fmt(n)} 元。`)}
   if(o.gave>h.took){const n=o.gave-h.took;h.took=o.gave;mood(h,6*n);note(h,`收到${o.name}的礼物，心情 +${6*n}。`)}
   if(lover(h)&&o.gone.includes(h.rel.id)){const wedd=h.rel.st==='wed';h.rel=null;end(h,h.share);h.share=null;mood(h,-15);note(h,`${o.name}跟你${wedd?'离婚':'分手'}了。`)}
   if(h.fling&&(o.gone.includes(h.fling.id)||lover(h))){end(h,h.fling.id);if(!lover(h)){mood(h,-8);note(h,`${o.name}说，到此为止吧。`)}h.fling=null}
   if(o.leak>h.heard){h.heard=o.leak;if(lover(h)){mood(h,-10);h.cele={n:'有人跟你说',x:`有人看见${o.name}跟别人吃饭，靠得挺近。问不问，你自己定。`};note(h,`有人看见${o.name}跟别人吃饭。`)}}
+  if(h.joint&&o.gone.includes(h.joint)){h.joint=null;note(h,`${o.name}不跟你合伙了。`)}
   if(h.share&&o.gone.includes(h.share)){h.share=null;note(h,`${o.name}搬走了。`)}
   if(h.ask&&o.ans&&o.ans.id===h.ask.id){const a=h.ask;h.ask=null;if(!o.ans.yes){mood(h,-4);note(h,`${o.name}没答应${ASK[a.k].n}。`)}else if(!o.gone.includes(a.id))settle(h,o,a)}
-  if(h.ask&&(h.ask.k==='wed'&&!lover(h)||o.ask&&w===1&&!(h.ans&&h.ans.id===o.ask.id))){end(h,h.ask.id);h.ask=null} // both asked at once: the first seat's question stands
+  if(h.ask&&h.ask.k==='wed'&&!lover(h)){end(h,h.ask.id);h.ask=null}
+  if(h.ask&&o.ask&&w===1&&h.ask.k===o.ask.k&&!(h.ans&&h.ans.id===o.ask.id)){const a=o.ask;end(h,h.ask.id);h.ask=null; // both asked the same thing at once: that is a yes
+    if(!(a.k==='wed'&&!lover(h))&&!(a.k==='love'&&h.rel)&&!(a.k==='live'&&h.rel&&h.rel.w==='npc'&&together(h))){h.ans={id:a.id,yes:true};settle(h,o,a)}}
   if(lover(h)&&lover(o)&&o.rel.id===h.rel.id&&o.rel.st==='wed'&&h.rel.st!=='wed')settle(h,o,{id:'',k:'wed'});
 }
 /* taking a question back also undoes a yes that is already on its way */
 function unask(h){if(!h.ask)return '没有在问';if(h.ask.k==='wed')return '求婚哪有收回去的';end(h,h.ask.id);h.ask=null;note(h,'算了，不问了。');return ''}
 function reborn(S,w){
-  const h=S.city.men[w],n=life(h.role);for(const k of['ver','askN','sent','got','gave','took','ans','gone','leak','heard'])n[k]=h[k];
-  if(lover(h))end(n,h.rel.id);if(h.fling)end(n,h.fling.id);end(n,h.share);if(h.ask)end(n,h.ask.id);
+  const h=S.city.men[w],n=life(h.role);for(const k of['ver','askN','sent','got','gave','took','ans','gone','leak','heard','out','outN','inN'])n[k]=h[k];
+  if(lover(h))end(n,h.rel.id);if(h.fling)end(n,h.fling.id);end(n,h.share);end(n,h.joint);if(h.ask)end(n,h.ask.id);
   n.cash=S.city.seed;n.stat[START[h.role]]+=8;S.city.men[w]=n;
 }
 function patDog(h,nm){if(h.pat)return '这个月摸够了';h.pat=true;mood(h,5);note(h,`揉了揉${nm}的脑袋，心情 +5。`);return ''}
+function unjoint(h){if(!h.joint)return '没有合伙';end(h,h.joint);h.joint=null;note(h,'散伙了。招牌一人拿走一半。');return ''}
 function unshare(h){if(!h.share)return '没有合租';end(h,h.share);h.share=null;note(h,'你搬出来自己住了。');return ''}
 /* ---- the hidden half ----
    Every life carries a nature n = [soft-hearted, bold, smooth], each -10..10, moved a little by every choice.
@@ -1225,7 +1235,7 @@ function up(S){
   S.city.men.forEach((h,w)=>{
     const r=seeded(S.city.id+'/'+w+'/'+h.role),d=(k,v)=>{if(h[k]===undefined)h[k]=v};
     d('n',[0,0,0]);d('w',Object.fromEntries(Object.keys(DOM).map(k=>[k,[0,1,2].map(()=>WT[Math.floor(r()*4)])])));
-    d('seeds',[]);d('friends',[]);d('sus',0);d('fling',null);d('leak',0);d('heard',0);d('ill',null);d('ins',false);d('side',0);d('orc',-1);d('hist',[]);
+    d('seeds',[]);d('friends',[]);d('sus',0);d('fling',null);d('leak',0);d('heard',0);d('ill',null);d('ins',false);d('side',0);d('orc',-1);d('biz',[]);d('flats',[]);d('joint',null);d('rts',[]);d('rtw',[]);d('out',[]);d('outN',0);d('inN',0);d('box',[]);d('iaN',0);d('iaD',[]);d('stayM',-1);d('hist',[]);
     d('co',h.job?firm(h.job.t,r):null);if(h.job){h.job.k=h.job.k||1;h.job.way=h.job.way||''}
     h.people.forEach(p=>upP(p,seeded(p.id)));if(h.cand)upP(h.cand,seeded(h.cand.id));
   });return S;
@@ -1287,6 +1297,9 @@ function eff(h,k,n){
   if(k==='bond'){const x=buddy(h);if(!x)return '';x.bond=cl(x.bond+n);return `和${x.n}交情 ${s}${n}`}
   if(k==='ill'){sick(h,n===1?8:14,n===1?9000:4800);return ''}
   if(k==='own'){if(h.own){h.cash+=400000;return '钱 +40万'}h.own={k:0,debt:0,pay:0};return '白得一套老破小'}
+  if(k==='q'){const b=[...h.biz].sort((a,z)=>bizVal(z)-bizVal(a))[0];if(!b)return '';b.q=cl(b.q+n);return `「${b.nm}」口碑 ${s}${n}`}
+  if(k==='earn'){const v=Math.round(h.biz.reduce((a,b)=>a+BIZ[b.k].i*BL[b.l],0)*n/100);h.cash+=v;return `钱 +${fmt(v)}`}
+  if(k==='sellbiz'){const b=[...h.biz].sort((a,z)=>bizVal(z)-bizVal(a))[0];if(!b)return '';const v=Math.round(bizVal(b)*n);sellBiz(h,b.k,n);return `钱 +${fmt(v)}`}
   if(k==='car'){h.car=-1;return '车没了'}
   if(k==='side'){h.side=Math.max(0,Math.min(20,h.side+n));return `副业 ${s}${n}`}
   if(STATS[k]){h.stat[k]=cl(h.stat[k]+n);return `${STATS[k]} ${s}${n}`}
@@ -1404,6 +1417,7 @@ function friendCard(h,id){
 function special(h){
   const [k,id]=h.ev.slice(1).split(':'),p=mine(h);
   if(k==='friend')return friendCard(h,id);
+  if(k==='rt')return routeCard(h,id);
   if(k==='borrow'){const x=h.friends.find(z=>z.id===id);if(!x)return null;return {x:`${x.n}半夜发来消息，打了又删，最后问你能不能借一万。`,o:[{...q('借',{cash:-10000,bond:10},'TA 说一定还。你说不急。',[.8,.3,0]),loan:FT[x.ty].back},q('给两千，说不用还',{cash:-2000,bond:4},'TA 回了个「嗯」，又回了个「谢谢」。',[.4,-.3,.4]),q('说自己也紧',{bond:-9},'消息那头，「对方正在输入」了很久。',[-.6,-.2,.2])]}}
   if(k==='rival'){return {x:`名单贴出来了：${h.job?RIVAL[h.job.t]:''}小${h.co?h.co.rv:''}。以后 TA 说了算。`,o:[q('去道喜',{newboss:48,mood:-5},'TA 握着你的手，握了很久，没说是什么意思。',[.3,0,.8]),q('该干嘛干嘛',{newboss:32,mood:-3,perf:8},'TA 路过你工位，步子慢了一下。',[0,.3,-.6])]}}
   if(!p)return null;
@@ -1420,11 +1434,219 @@ function special(h){
 const DSTORY=['你俩去吃火锅，为最后一片毛肚猜拳，猜了七次平手，毛肚老了。','坐反了地铁，干脆坐到终点站，在那儿看了一场谁也没听过的县剧团。','下雨，一把伞，两个人都湿了外边那只肩膀。','抓娃娃花了八十，抓上来一只秃的。你俩给它起了名字，轮流抚养。','爬山爬到一半都不想爬了，都等着对方先说。','看了部烂片，全场就你俩笑得最大声，散场被人瞪了。','路过岛上那种野果子，城里卖三十八一斤。你俩站在摊前算了算，当年吃掉了一套首付。','去游乐园，一个死活要坐过山车，一个死活不肯。最后坐了四次旋转木马。'];
 const SSTORY=['搬到一起住了一个月。第一周抢厕所，第二周抢遥控器，第四周谁先到家谁煮面。','一起过了一个月，发现对方睡觉说梦话，内容是「快跑，野猪」。岛上的事，都没忘。','洗衣机坏了，你俩在浴缸里踩了一个月的衣服，踩出了默契。','一起过日子才知道，一个挤牙膏从中间，一个从末尾。买了两管。','停电那晚，你俩点了蜡烛，聊到蜡烛没了，又摸黑聊了两个小时。','两个人都不洗碗，拿锅盖吃了三天饭，最后猜拳，输的那个洗了四十分钟。','狗有了两个主人，一晚上在两个房间之间跑了十一趟。','说好一人做一天饭，结果是一个月的外卖，和两顿特别难忘的。'];
 const HSTORY=['约在城那头没人认识的小馆子，坐最里面那桌。谁都没提为什么坐最里面。','电影票买了不挨着的两张。灯一黑，你俩就换到了一起。','说好只坐十分钟。店打烊了，老板咳了三声。','两个人在江边走，前后隔着三米，走到没灯的地方，就不隔了。'];
-const story=a=>{const l=a.k==='stay'?SSTORY:a.k==='secret'||a.h?HSTORY:DSTORY;return l[h32(a.id)%l.length]};
+/* ---- more trades ---- */
+Object.assign(JOBS,{
+  teach:{n:'老师',a:'mind',b:'talk',s:3,x:'稳，有寒暑假，嗓子费',risk:0,l:['代课老师','班主任','骨干教师','年级主任','副校长','校长'],p:[4500,7000,10000,14500,21000,32000]},
+  law:{n:'律师',a:'talk',b:'mind',s:5,x:'靠嘴吃饭，靠熬夜活着',risk:.002,deg:1,l:['实习律师','执业律师','主办律师','资深律师','合伙人','主任律师'],p:[4000,10000,18000,30000,48000,75000]},
+  cook:{n:'厨师',a:'body',b:'tech',s:4,x:'站着挣钱，手上有功夫',risk:.003,l:['切墩','炒锅','头锅','主厨','行政总厨','国宴大厨'],p:[4200,7500,12000,19000,30000,50000]},
+  draw:{n:'设计师',a:'look',b:'tech',s:4,x:'甲方说再大一点，再亮一点',risk:.005,l:['美工','设计师','资深设计','设计主管','创意总监','大师'],p:[4500,8000,13500,21000,34000,60000]},
+  pilot:{n:'飞行员',a:'body',b:'tech',s:4,x:'钱多，时差也多',risk:.001,deg:1,l:['学员','观察员','副驾驶','资深副驾','机长','总飞行师'],p:[5000,9000,18000,30000,52000,78000]},
+  actor:{n:'演员',a:'look',b:'talk',s:5,x:'九成时间在等，一成时间在哭',risk:.004,vary:.45,l:['群演','特约','配角','男二女二','主演','影帝影后'],p:[2200,5500,14000,32000,60000,110000]},
+  vet:{n:'兽医',a:'mind',b:'body',s:3,x:'病人不会说话，家属话很多',risk:0,l:['助理','兽医师','主治兽医','外科主任','院长','专家'],p:[4000,7500,12000,19000,29000,45000]},
+  fire:{n:'消防员',a:'body',b:'mind',s:4,x:'往里跑的那个人',risk:0,l:['新兵','战斗员','班长','中队长','大队长','支队长'],p:[5000,7000,9500,13500,19000,28000]},
+});
+Object.assign(LEAD,{teach:'校领导',law:'合伙人',cook:'老板',draw:'总监',pilot:'领班机长',actor:'导演',vet:'院长',fire:'队长'});
+Object.assign(RIVAL,{teach:'隔壁班的',law:'同所的',cook:'对面灶的',draw:'同组的',pilot:'同批的',actor:'同公司的',vet:'同科的',fire:'同队的'});
+Object.assign(FIRM,{teach:['育才小学','江边中学','三中','实验学校'],law:['正大律所','明理律所','铁嘴律所','天平律所'],cook:['聚福楼','江湖菜馆','半岛酒店','老灶房'],draw:['像素工坊','黑白设计','大字号工作室','再改一版公司'],pilot:['白鹭航空','川江航空','晨星航空','蓝鲸航空'],actor:['大树影业','野火影视','月亮剧社','横竖影视'],vet:['爪爪医院','毛孩子诊所','大象宠物','好狗好猫'],fire:['江北站','老城站','高新站','水上站']});
+Object.assign(EV,{
+  teach1:{p:'job',if:on('teach'),x:'班上最皮的那个，把你的水杯换成了醋。全班憋着笑等你喝。',o:[q('面不改色喝完，说好茶',{perf:12,hp:-1,mood:5},'第二天 TA 往你桌上放了一瓶真的水。',[.4,.8,.2],'newbie'),q('叫家长',{perf:4,mood:-4},'家长来了，也是你带过的。',[-.3,-.2,-.6])]},
+  teach2:{p:'job',if:on('teach'),x:'有个学生总在放学后磨蹭，不肯回家。',o:[q('陪 TA 写完作业再走',{hp:-3,mood:6},'写到第八天，TA 说：「我家没人。」',[1,0,0],'newbie'),q('按时锁门',{hp:2},'你在校门口的灯下又看见了 TA。',[-.5,0,-.4],'passby')]},
+  law1:{p:'job',if:on('law'),x:'当事人赢面不大，偷偷问你：「能赢吧？」',o:[q('实话实说',{mood:2,perf:-4},'TA 沉默了一会儿，说：「行，那也打。」',[.3,.2,-1],'straight'),g('拍胸脯','work',{perf:22,cash:6000},'居然赢了。你自己都想起立鼓掌。',{perf:-15,mood:-8},'输了。TA 记住了你拍胸脯的样子。',[0,.8,.7])]},
+  cook1:{p:'job',if:on('cook'),x:'美食博主来了，点的那道菜你盐放重了。',o:[q('端回来重做',{perf:8,hp:-2},'博主拍的是你重做的样子，标题叫「较真」。',[.2,-.2,-.7]),g('就这么上','work',{perf:20},'TA 说：「够味，有个性。」',{perf:-14,mood:-6},'视频标题：「齁死我了」。',[0,.9,.4])]},
+  draw1:{p:'job',if:on('draw'),x:'第十九稿。甲方说：「还是第一版好。」',o:[q('把第一版改个名字发过去',{perf:14,mood:6},'甲方说：「对，就是这个感觉，前面怎么没想到。」',[0,.2,.9]),q('「第一版收双倍」',{cash:5000,fav:-6,mood:9},'TA 真付了。全组把你当英雄。',[-.2,1,-.6],'straight')]},
+  pilot1:{p:'job',if:on('pilot'),x:'目的地大雾。油够再绕两圈。客舱里有人在骂。',o:[q('备降，安全第一',{perf:10,mood:-3},'三百个人在陌生城市过了一夜，都还在。',[.4,-.8,0],'hard'),q('再等一圈',{perf:14,hp:-4},'雾开了一条缝。你落地后手心全是汗。',[0,.9,0])]},
+  actor1:{p:'job',if:on('actor'),x:'导演让你演一棵树。有台词，一句：「沙。」',o:[g('给树写三千字小传','work',{perf:24,mood:6},'导演看完，给树加了四场戏。',{perf:6,mood:-3},'导演说：「你挡着女主了。」',[0,.6,-.5]),q('站着就行',{hp:3,cash:300},'盒饭两荤一素。',[0,-.6,0])]},
+  actor2:{p:'job',if:on('actor'),x:'有人递话：陪几顿饭，女一男一随你挑。',o:[q('把饭局录音发给律师',{perf:-6,mood:8,fav:-10},'你那几个月没戏拍。后来那个人进去了。',[.2,1,-.9],'whistle'),q('装没听懂',{mood:-5},'TA 笑了笑，把名片收了回去。',[0,-.4,.6])]},
+  vet1:{p:'job',if:on('vet'),x:'一只老猫，治不好了。主人是个小男孩，问你能不能再想想办法。',o:[q('蹲下来，跟 TA 说实话',{mood:-6,perf:8,talk:2},'TA 抱着猫坐到了下班。第二年带了只新的小猫来打针。',[.7,.2,-.8],'doc'),q('再试一种药',{perf:4,mood:-2,cash:-300},'多了十一天。TA 说那十一天特别好。',[.9,.3,0],'doc')]},
+  fire1:{p:'job',if:on('fire'),x:'火场里有人喊，还有一只狗没出来。',o:[g('进去','work',{perf:26,hp:-8,mood:14},'你把狗夹在胳膊底下跑出来，它一路在舔你的面罩。',{perf:12,hp:-24,mood:4},'狗没事。你缝了七针，它天天守在病房楼下。',[1,1,0],'helped'),q('按规程，先压火',{perf:10,mood:-3},'火灭了，狗自己从后窗跳出来了，毛都没少。',[-.1,-.7,0])]},
+  /* business */
+  bz1:{p:'biz',x:'店里来了个客人，坐了一下午只点一杯水，走的时候拍了二十张照。',o:[g('让 TA 随便拍','work',{q:16},'TA 有四十万粉丝。第二天门口排了队。',{q:-4},'照片配文：「看看就行，别进。」',[.4,.2,0]),q('提醒低消',{q:-3,cash:60},'TA 补了一杯最便宜的。',[-.3,.3,-.3])]},
+  bz2:{p:'biz',x:'店员偷拿收银机里的钱，被监控拍到了。TA 妈在住院。',o:[q('让 TA 慢慢还，继续干',{q:6,mood:3},'TA 从此每天第一个来，最后一个走。',[1,.2,0],'loanbz'),q('开掉，不报警',{q:-2,mood:-2},'TA 鞠了个躬。',[0,0,-.2]),q('报警',{q:3,mood:-6},'其他店员那天都很安静。',[-.8,.3,-.4],'newbie2')]},
+  bz3:{p:'biz',x:'供货商说有一批「差不多」的料，便宜四成。',o:[g('用','money',{earn:80},'真差不多。你看着账本，心里还是毛的。',{q:-28,cash:-4000,mood:-6},'有客人吃出来了，或者用出来了，反正火了，坏的那种。',[-.6,.7,.5],'keep'),q('不用',{q:8},'老客说：「还是那个味。」',[.2,-.4,-.7])]},
+  bz4:{p:'biz',x:'房东看你生意好，说下个月租金翻一倍。',o:[q('谈，带着流水谈',{cash:-3000,talk:3},'涨了三成，他还觉得自己亏了。',[0,.3,.7]),g('搬到街对面','money',{q:12,cash:-6000},'老客全跟过来了。原来的铺子到现在还空着。',{q:-16,cash:-8000},'对面不朝阳，人就是不往那边走。',[-.2,1,0])]},
+  bz5:{p:'biz',x:'有个大老板想买下你的店，开价是现在的两倍。',o:[q('不卖',{q:10,mood:5},'你擦了一晚上招牌。',[.2,.3,-.4]),q('卖了最好的那家',{sellbiz:2,mood:3},'签字的时候你手停了一下。',[-.2,.3,.3])]},
+  bz6:{p:'biz',x:'同行在网上刷你差评，一晚上三十条，连错别字都一样。',o:[q('逐条幽默回复',{q:12,talk:2},'回复比评论火。有人专门来看你怎么骂人。',[0,.6,.5]),q('刷回去',{q:-6,mood:3},'你俩一起被平台扣了分。',[-.7,.6,.3],'tricked')]},
+  bz7:{p:'biz',x:'隔壁小学想给孩子们办一天「小老板体验日」，就在你店里。',o:[q('来吧',{q:14,mood:8,cash:-500},'一个小孩把价格全改成了一块钱。那天你亏得最开心。',[.9,.2,0]),q('太乱了，算了',{hp:1},'隔壁店接了。',[-.4,-.4,0])]},
+  bz8:{p:'biz',if:h=>tier(h)>1,x:'有人拉你入股一条商业街，说「你这个级别，该玩大的了」。',o:[g('投两成身家','money',{cashp:26,mood:8},'街火了。你的名字刻在入口那块石头背面。',{cashp:-18,mood:-8},'街还是那条街，就是没人走。',[-.1,1,.2]),q('再看看',{mind:2},'你看了三个月，看懂了。',[0,-.7,0])]},
+  /* love */
+  sickp:{p:'love',x:'TA 发烧三十九度，还在说「没事没事」。',o:[q('请假守着',{love:12,trust:6,perf:-5},'TA 半夜醒来，看见你坐着睡着了，手还搭在 TA 额头上。',[.9,0,0]),q('买好药，去上班',{love:3,perf:3},'中午你发了八条消息问体温。',[.2,-.2,0])]},
+  futur:{p:'love',x:'睡前，TA 忽然问：「五年以后，你想在哪儿？」',o:[q('「有你就行」',{love:10,mood:4},'TA 说你敷衍，嘴角没压住。',[.3,0,.7]),q('认真说了自己的打算',{trust:12,mind:1},'说到一半发现，每个计划里都有 TA。',[0,-.2,-.8],'honest'),q('「没想过」',{love:-7,trust:3},'灯关了以后，TA 翻了个身。',[-.3,.2,-.6])]},
+  dance:{p:'love',x:'路过广场舞，大妈冲你俩招手：「年轻人，来！」',o:[q('拉着 TA 就上',{love:11,mood:10},'你俩站在第二排，动作永远慢半拍。',[0,.9,0]),q('在旁边看',{love:3,mood:3},'TA 的脚在偷偷打拍子。',[0,-.5,0])]},
+  cookd:{p:'love',x:'TA 第一次下厨，端出来一盘黑色的东西，满脸期待。',o:[q('全吃了',{love:13,hp:-4},'TA 尝了一口，愣了，说：「你是不是傻。」',[.9,.2,.5]),q('「叫外卖吧，我请」',{love:3,trust:6,cash:-90},'你俩笑到外卖凉了。',[0,.3,-.8])]},
+  oldp:{p:'love',x:'地铁上，对面坐着一对七八十岁的，头靠着头睡着了。TA 碰了碰你的手。',o:[q('握住',{love:10,trust:5,mood:6},'坐过了三站，谁也没提。',[.6,0,0]),q('小声说「TA 流口水了」',{love:5,mood:9},'TA 笑得把那对老人吵醒了。',[0,.5,-.2])]},
+  move2:{p:'love',x:'TA 拿到一个外地的机会，两年，很好的机会。TA 还没答应。',o:[q('「去，我等你」',{love:6,trust:16,mood:-10},'你俩把日历撕成了两份。',[.9,.5,0],'honest'),q('「能不能别去」',{love:4,trust:-6},'TA 没去。后来有几次，你看见 TA 在看那座城市的天气。',[-.5,0,-.3],'lie'),g('「那我也去看看」','love',{love:16,trust:12,cash:-4000},'那边的公司也要你。你俩在机场笑了半天。',{love:6,mood:-4,cash:-4000},'没合适的。但 TA 记住了你真的去找过。',[.4,1,0])]},
+});
+Object.assign(ECHO,{loanbz:{d:'money',a:{x:'当初你留下的那个店员，现在自己开了店，开业第一天请你剪彩，把钱连本带利还给了你。',o:[q('剪',{cash:9000,mood:12,q:8},'剪刀是你店里那把旧的。',[.6,0,0])]},b:{x:'当初你留下的那个店员又拿了一次，这回带走了一天的流水。',o:[q('算了，不找了',{cash:-5000,mood:-8},'TA 妈打电话来道歉，说出院半年了。',[.7,-.5,0]),q('这次报警',{cash:-1500,mood:-4},'警察问你认识吗。你说认识。',[-.5,.5,-.3])]}}});
+/* ---- your own business: up to four, five levels each ---- */
+const BIZ={
+  stall:{n:'夜市地摊',c:3000,i:420,v:.3,a:'body',nm:['阿婆的摊','一把扇子','风来就收']},web:{n:'网店',c:12000,i:1250,v:.35,a:'tech',nm:['慢慢发货','亲亲小铺','半夜上新']},
+  flower:{n:'花店',c:40000,i:3300,v:.25,a:'look',nm:['野花不野','迟到的花','春天没关门']},tea:{n:'奶茶店',c:80000,i:6000,v:.3,a:'talk',nm:['多加珍珠','半糖去火','排队的茶']},
+  pet:{n:'宠物店',c:90000,i:6600,v:.2,a:'body',x:'自己养着狗，收入多一成半',nm:['汪来喵往','狗说了算','毛茸茸']},script:{n:'剧本杀馆',c:120000,i:8200,v:.35,a:'mind',nm:['凶手是你','第七个人','天黑别走']},
+  hot:{n:'火锅店',c:180000,i:12000,v:.3,a:'body',nm:['微辣不接待','江边老灶','毛肚自由']},gym:{n:'健身房',c:260000,i:16500,v:.25,a:'body',nm:['明天再练','撸铁小院','不推销']},
+  farm:{n:'农庄',c:300000,i:18500,v:.2,a:'body',x:'岛上种过地的人，稳',nm:['荒岛农场','三天就熟','水渠边上']},inn:{n:'民宿',c:350000,i:21000,v:.35,a:'look',nm:['留灯','岛上那间','睡到自然醒']},
+  film:{n:'短剧公司',c:600000,i:40000,v:.6,a:'look',x:'一阵一阵的',nm:['反转影业','霸总制造','再看一集']},factory:{n:'服装厂',c:900000,i:52000,v:.25,a:'talk',nm:['针脚','大码小码','不起球']},
+  tech:{n:'科技公司',c:1200000,i:76000,v:.55,a:'tech',nm:['二进制','未来有限','车库里']},capital:{n:'投资公司',c:5000000,i:290000,v:.3,a:'mind',nm:['大树资本','不着急基金','第二曲线']},
+};
+const BL=[1,2.1,3.9,7,12],BC=[0,1,1.5,2.5,4];
+/* the richer you are, the easier everything gets; tiers by total worth */
+const TIER=[1e5,5e5,2e6,1e7,5e7],TN=['兜里有数','小有积蓄','日子宽裕','有点家底','人称老板','财务自由'];
+const TX=['攒到 10 万身家，好处就开始了','存款利息、投资收益变高，学东西快一点','再加：升职、配对胜算更高，生意收入 +12%','再加：能同时开三家店，每月健康 +1','再加：请得起保姆，每月精力 +1','再加：能同时开四家店，钱自己会走路'];
+const tier=h=>TIER.filter(v=>worth(h)>=v).length;
+const bizMax=h=>2+(tier(h)>2?1:0)+(tier(h)>4?1:0);
+const bizPut=b=>{let s=0;for(let i=0;i<=b.l;i++)s+=(i?BC[i]:1)*BIZ[b.k].c;return s};
+const bizVal=b=>Math.round(bizPut(b)*(.45+b.q/200));
+const bizInc=(S,h,b)=>Math.round(BIZ[b.k].i*BL[b.l]*(.45+b.q/90)*(.85+h.stat[BIZ[b.k].a]/320)*(1+tier(h)*.06)*(h.joint?1.15:1)*(b.k==='pet'&&S.pets&&S.pets.length?1.15:1)*(b.mgr?.8:1));
+const upCost=b=>b.l<4?BIZ[b.k].c*BC[b.l+1]:0;
+function openBiz(h,k){const B=BIZ[k],n=Math.round(B.c*(h.joint?.8:1));if(!B)return '没有这种店';if(h.biz.some(b=>b.k===k))return '已经开着一家了';if(h.biz.length>=bizMax(h))return `现在最多管 ${bizMax(h)} 家`;const no=tired(h)||poor(h,n);if(no)return no;h.en--;h.cash-=n;h.biz.push({k,l:0,q:50,mgr:false,nm:pick(B.nm)});mood(h,10);steer(h,[0,.6,0]);h.cele={n:'开张了',x:`${B.n}「${h.biz[h.biz.length-1].nm}」。第一个客人是问路的，也买了一份。`};note(h,`开了${B.n}，投进去 ${fmt(n)}。`);return ''}
+const bizOf=(h,k)=>h.biz.find(b=>b.k===k);
+function tendBiz(h,k){const b=bizOf(h,k);if(!b)return '没有这家';if(b.q>=98)return '口碑已经顶天了';const no=tired(h);if(no)return no;h.en--;const g=12+Math.round(h.stat[BIZ[k].a]/15);b.q=cl(b.q+g);grow(h,BIZ[k].a,1);note(h,`在「${b.nm}」忙了几天，口碑 +${g}。`);return ''}
+function promoBiz(h,k){const b=bizOf(h,k);if(!b)return '没有这家';if(b.ad)return '这个月打过广告了';const n=Math.round(BIZ[k].i*BL[b.l]*.35),no=poor(h,n);if(no)return no;h.cash-=n;b.ad=true;const g=luck(h,'money')?18:7;b.q=cl(b.q+g);note(h,`「${b.nm}」打广告花了 ${fmt(n)}，口碑 +${g}。`);return ''}
+function growBiz(h,k){const b=bizOf(h,k);if(!b)return '没有这家';if(b.l>3)return '做到顶了';if(b.q<55)return '口碑到 55 再扩';const n=upCost(b),no=poor(h,n);if(no)return no;h.cash-=n;b.l++;b.q=cl(b.q-10);mood(h,10);note(h,`「${b.nm}」扩到第 ${b.l+1} 级，花了 ${fmt(n)}。`);if(b.l===4)h.cele={n:'做成招牌了',x:`「${b.nm}」是这座城里最响的${BIZ[k].n}。`};return ''}
+function mgrBiz(h,k){const b=bizOf(h,k);if(!b)return '没有这家';b.mgr=!b.mgr;note(h,b.mgr?`给「${b.nm}」请了店长，分走两成，口碑不用你管了。`:`「${b.nm}」的店长走了，你自己来。`);return ''}
+function sellBiz(h,k,m=1){const b=bizOf(h,k);if(!b)return '没有这家';const n=Math.round(bizVal(b)*m);h.cash+=n;h.biz=h.biz.filter(x=>x!==b);note(h,`「${b.nm}」转出去了，到手 ${fmt(n)}。`);return ''}
+/* flats bought to let, always paid in full */
+const LET=.0042;
+function buyFlat(h,k){if(h.flats.length>=6)return '六套够了，物业都认得你了';const n=Math.round(HOUSE[k].p*h.idx),no=poor(h,n);if(no)return no;h.cash-=n;h.flats.push(k);note(h,`全款买下一套${HOUSE[k].n}收租，花了 ${fmt(n)}。`);return ''}
+function sellFlat(h,i){const k=h.flats[i];if(k===undefined)return '没有这套';const n=Math.round(HOUSE[k].p*h.idx*.98);h.cash+=n;h.flats.splice(i,1);note(h,`卖掉一套收租的${HOUSE[k].n}，到手 ${fmt(n)}。`);return ''}
+const letInc=h=>Math.round(h.flats.reduce((a,k)=>a+HOUSE[k].p*h.idx*LET,0));
+const income=(S,h)=>wage(h)+sideOf(h)+letInc(h)+h.biz.reduce((a,b)=>a+bizInc(S,h,b),0);
+/* ---- long love stories: ten people, four chapters each. {n} is the name. rl love, rt trust, gone: it ends, win: it lasts ---- */
+const RT={
+  ferry:{j:'船工',pay:7000,t:1,n:'船工',tag:'接你上岸的人',ch:[
+    ['码头上有人喊你。是当年接你们上岸那条船的船工，{n}。TA 从兜里掏出一颗贝壳：「你掉我船上的。」',[['「你留了这么久？」',{rl:16,mood:8},'TA 挠头：「忘了扔。」耳朵红了。',[.3,.3,0]],['道谢，收下',{rl:8},'贝壳里头还沾着点沙。',[0,-.3,0]]]],
+    ['{n} 约你夜里出船。江心没有灯，TA 把发动机关了，说：「听。」',[['什么也不说，听',{rl:16,rt:12,mood:10},'水拍着船底。你想起岛上的晚上，好像没那么难熬了。',[.3,-.5,0]],['「你是不是没油了」',{rl:12,mood:12},'TA 愣了一下，低头一看，真没油了。你俩划回来的。',[0,.6,-.4]]]],
+    ['{n} 的船旧了，要卖。TA 说没事，说了四遍。',[['凑钱修船',{cash:-12000,rl:20,rt:16},'你俩刷了三天油漆，船头写了个新名字，TA 不让你看。',[.9,.3,0]],['陪 TA 去卖',{rl:8,rt:10,mood:-4},'买主把船开走了，TA 站到看不见才转身。',[.2,-.4,0]]]],
+    ['{n} 把你带到码头，指着一条船。船头写的是你的名字。「我想带你回那个岛看看。就看看。」',[['「走」',{win:1,mood:20},'岛上的石碑还在，草长得比人高。TA 说：「你们可真能活。」',[.2,.9,0]],['「我怕水了」',{rl:-10,gone:1},'TA 点点头，每年还是给你寄一颗贝壳。',[-.2,-.8,0]]]]]},
+  foe:{j:'竞争对手',pay:26000,t:3,n:'死对头',tag:'看谁先认输',ch:[
+    ['抢了你三次单子的那个 {n}，今天跟你困在同一部电梯里。',[['「这次又抢什么」',{rl:12,mood:4},'TA 说：「抢你的外套，我冷。」',[0,.7,-.4]],['把外套递过去',{rl:16},'TA 接了，说：「别以为这样我就让你。」',[.7,0,.2]]]],
+    ['庆功宴上 {n} 喝多了，拽着你说：「你知不知道，跟你抢最有意思。」',[['「我让着你呢」',{rl:14,mood:8},'TA 气得酒都醒了。',[-.2,.7,.3]],['送 TA 回家',{rl:12,rt:12},'TA 家里贴着一张纸：打败 TA。你的名字上画了个很小的圈。',[.6,0,0]]]],
+    ['你最大的项目要黄了。{n} 手里有能救你的东西，也有能踩死你的东西。',[['直接去求 TA',{rl:16,rt:14,perf:14},'TA 说：「你倒是早说啊。」两个人改到天亮。',[0,.6,-.9]],['自己扛',{rl:4,perf:-8,rt:4},'第二天你桌上多了一个没署名的信封。',[0,.2,.3]]]],
+    ['{n} 把辞职信拍在你面前：「我不跟你抢了。咱俩合伙，抢别人去。」',[['「一人一半」',{win:1,mood:16,cash:20000},'公司名字吵了一个月，最后猜拳，TA 赢了，你故意的。',[.2,.8,0]],['「你是想套我客户吧」',{gone:1,rt:-20,mood:-10},'TA 看了你很久：「算了，当我没说。」',[-.6,0,-.3]]]]]},
+  wall:{j:'调琴师',pay:9000,t:1,n:'隔壁的人',tag:'只隔一堵墙',ch:[
+    ['隔壁半夜弹琴，弹来弹去就那一段，总在同一个地方断掉。',[['敲墙，把后半段哼出来',{rl:18,mood:8},'墙那头静了一会儿，跟着弹完了。第二天门缝里塞了张纸条：谢谢。{n}。',[.3,.7,0]],['去敲门',{rl:10},'开门的 {n} 抱着猫，说对不起，琴声轻了一半。',[0,.5,-.5]]]],
+    ['你俩隔着墙聊了一个月。{n} 说：「别见面吧，见了就不好听了。」',[['「好」',{rt:16,rl:8},'那晚 TA 弹了一首新的，没有断。',[.6,-.4,.2]],['「我现在就站你门口」',{rl:16,mood:6},'门开了一条缝，先探出来的是猫。',[-.1,1,-.4]]]],
+    ['{n} 的耳朵出了问题，医生说左边会慢慢听不见。',[['坐到 TA 右边',{rl:20,rt:18},'你后来一直坐右边，坐成了习惯。',[1,0,0]],['到处找医生',{cash:-9000,rl:14,rt:8,hp:-3},'跑了四座城市，保住了七成。',[.6,.6,0]]]],
+    ['{n} 把两家中间那堵墙的图纸拿来了：「不是承重墙。」',[['「砸」',{win:1,mood:20,cash:-3000},'墙倒那天全楼都来看。琴搬到了正中间。',[.2,.9,0]],['「留着吧，有墙才好听」',{rl:6,rt:14,win:1},'你俩在墙上开了一扇小窗。',[.3,-.6,0]]]]]},
+  pen:{j:'写小说的',pay:8000,t:1,n:'网友',tag:'三年没见过面',ch:[
+    ['聊了三年、没见过面的网友 {n} 说：「我到你们城了。」头像还是那只鸭子。',[['「我去接你」',{rl:16,mood:8},'出站口有个人举着一只真的橡皮鸭。',[.3,.7,0]],['「你怎么证明你是你」',{rl:12,rt:8},'TA 背出了你三年前半夜发的那段话，一个字不差。',[-.2,-.4,0]]]],
+    ['{n} 的新书里有个角色，说话跟你一模一样。那个人第三章就死了。',[['「改，让 TA 活」',{rl:14,mood:8},'第二版里 TA 活到了结局，还养了条狗。',[0,.7,-.3]],['看完再说',{rt:14,rl:8,mind:2},'最后一页写着：献给那个半夜不睡觉的人。',[.3,-.5,0]]]],
+    ['{n} 被说抄袭，一夜之间全网都在骂。只有你有三年的聊天记录能作证，里面也全是你的秘密。',[['全放出来',{rl:22,rt:20,mood:-8},'大家信了。也都知道你小时候尿过谁家的床了。',[.9,1,-.8]],['问 TA 有没有别的办法',{rl:4,rt:4},'TA 说有的，别担心。TA 瘦了一圈。',[-.2,-.7,.2]]]],
+    ['{n} 递来一本没出版的书，最后一章是空的。「这章你写。」',[['写：「他们见面了」',{win:1,mood:18},'TA 接着写：「然后就没分开过。」烂俗，你俩都没改。',[.3,.3,-.3]],['把本子还给 TA',{gone:1,mood:-8},'那本书后来出版了，最后一章只有一个句号。',[-.3,-.5,0]]]]]},
+  client:{j:'大公司老总',pay:80000,t:3,n:'冷脸甲方',tag:'全城最难搞的人',ch:[
+    ['全城最难搞的甲方 {n} 看完你的东西，只说了两个字：「重做。」走之前又补了一句：「你吃饭没有？」',[['「没有，被你气饱了」',{rl:18,mood:6},'TA 嘴角动了一下，秘书后来说那叫笑。',[0,.9,-.8]],['「吃过了，谢谢」',{rl:8},'晚上还是有人送来了一份饭，备注：别饿死，还要改。',[0,-.4,.5]]]],
+    ['你撞见 {n} 蹲在后巷喂流浪猫，西装上全是毛。TA 说：「你什么也没看见。」',[['蹲下一起喂',{rl:18,rt:10},'TA 给每只猫都起了员工编号。',[.7,.2,0]],['「封口费」',{rl:12,cash:2000,mood:8},'TA 真转了，备注「封口」。',[-.2,.7,.4]]]],
+    ['董事会要把 {n} 赶下来。TA 一个人坐在空会议室里，灯都没开。',[['开灯，坐到 TA 旁边',{rl:18,rt:18},'TA 说：「你坐的是投反对票那个人的位子。」你说那我改投。',[.8,.4,0]],['帮 TA 找翻盘的材料',{rl:14,perf:16,hp:-6},'找到了。TA 赢了，看着你说不出话。',[.2,.6,.2]]]],
+    ['{n} 站在你家楼下，没带秘书，手里拎着一袋菜。「我只会做一个，番茄炒蛋。」',[['「糖放多了」',{win:1,mood:18},'TA 说：「重做？」你说不用，挺好。',[.2,.3,-.6]],['「我们不是一路人」',{gone:1,mood:-10},'TA 把菜放下走了，番茄你放到坏掉也没扔。',[-.3,-.7,-.2]]]]]},
+  first:{j:'地理老师',pay:9000,t:2,n:'初恋',tag:'当年没说出口',ch:[
+    ['同城群里有人卖旧书，你点开一看，扉页上是你十六岁写的字。卖家叫 {n}。',[['「这本我要了」',{rl:16,mood:8},'TA 回：「不卖了。」过了一分钟：「你来拿。」',[0,.6,0]],['假装是陌生人去买',{rl:12},'TA 收了钱才说：「你还是这么不会装。」',[0,.2,.8]]]],
+    ['你俩回了趟母校。{n} 指着一棵树：「那年我在这儿等到天黑。」你从来不知道有这回事。',[['「我那天在后门等」',{rl:18,rt:10,mood:-2},'你俩对着那棵树笑了半天，笑着笑着就不笑了。',[.4,0,-.8]],['「对不起」',{rl:10,rt:14},'TA 说：「又不是你的错，是门卫的错。」',[.8,-.2,0]]]],
+    ['{n} 说，家里在催 TA 跟别人订婚。「你要是有话，这次早点说。」',[['「别订」',{rl:22,rt:8},'TA 说：「就这两个字，你欠了我十年。」',[0,1,-.6]],['「你自己想清楚」',{rl:-6,rt:12},'TA 说好。一个月后告诉你，想清楚了，不订。',[.5,-.7,0]]]],
+    ['{n} 约你在后门见。这次，两个人都提前到了一个小时。',[['跑过去',{win:1,mood:22},'门卫还是那个门卫，说：「我就知道。」',[.3,.8,0]],['站在远处看一会儿就走',{gone:1,mood:-14},'有些人留在十六岁，也挺好的。你走了很远才这么想。',[.2,-.9,0]]]]]},
+  singer:{j:'地铁口唱歌的',pay:4500,t:1,n:'唱歌的人',tag:'唱给一个人听',ch:[
+    ['地铁口有人唱歌，琴盒里只有三块钱。你路过第九次，{n} 忽然换成了你昨晚哼的那首。',[['坐下来听完',{rl:16,mood:10},'末班车走了，你俩都没赶上。',[.4,.2,0]],['扔二十，点一首最难的',{rl:14,cash:-20},'TA 破音了，全程没躲，唱完鞠了个躬。',[-.1,.8,0]]]],
+    ['{n} 接到比赛通知，可是琴坏了。TA 笑着说：「天意。」',[['偷偷把琴修好',{cash:-2600,rl:20,rt:10},'TA 抱着琴，半天没说话，弹了一下，跑调了，是手在抖。',[.9,0,.2]],['「借一把啊，天意个屁」',{rl:16,rt:8,mood:4},'TA 借遍全城，最后背回来一把儿童琴。',[0,.9,-.7]]]],
+    ['{n} 红了。经纪公司的合同上有一条：对外单身。',[['「签吧，我又不会跑」',{rl:10,rt:18,mood:-8},'TA 每场最后一首歌都不报名字。你知道是什么。',[.8,-.3,.2]],['「你自己选」',{rl:8,rt:8},'TA 把那一条划掉，才签的字。对方居然同意了。',[0,.4,-.4]]]],
+    ['万人场馆，{n} 忽然停下来说：「有个人在地铁口听过我唱歌，那天只有 TA 一个。」灯打过来了。',[['站起来',{win:1,mood:24},'全场都在喊。你只听见 TA 说：「末班车又没了。」',[0,1,0]],['低头，往外走',{gone:1,mood:-12},'后来你在地铁口听过很多人唱歌。',[.3,-.9,0]]]]]},
+  er:{j:'急诊医生',pay:22000,t:3,n:'急诊医生',tag:'总在半夜遇见',ch:[
+    ['半夜切水果切到手。缝针的 {n} 医生眼皮都没抬：「苹果赢了？」',[['「二比一，我还有机会」',{rl:16,mood:6},'TA 终于抬头看了你一眼。',[0,.7,0]],['疼得说不出话',{rl:12},'TA 缝得很慢，还给你吹了一下，吹完自己先不好意思了。',[.2,-.4,-.3]]]],
+    ['{n} 三十六个小时没睡，靠在自动售货机上，投了币，忘了按。',[['替 TA 按一瓶热的',{rl:16,rt:10},'TA 说：「你怎么知道我要这个？」你说猜的，其实你看了三次。',[.8,0,0]],['「去睡，我帮你看门」',{rl:14,rt:12},'TA 在值班室睡了四十分钟，你坐在门口，拦住了三个来借充电器的。',[.6,.4,0]]]],
+    ['{n} 今天没救回来一个人。TA 坐在台阶上，白大褂没脱。',[['坐下，不说话',{rl:16,rt:20,mood:-4},'天亮的时候，TA 说：「走吧，吃面。」',[.9,-.4,0]],['「你尽力了」',{rl:6,rt:4},'TA 笑笑：「都这么说。」',[.4,0,.5]]]],
+    ['{n} 要去很远的地方援助一年，后天走。TA 把家里钥匙放在桌上，没说是给你的。',[['拿起来，揣进兜里',{win:1,mood:12},'你每周去浇花。一年后花全活着，TA 站在门口，黑了一圈。',[.7,.4,0]],['把钥匙推回去',{gone:1,mood:-12},'TA 点点头。你后来切水果都特别小心。',[-.2,-.6,-.3]]]]]},
+  thief:{j:'以前是扒手',pay:6000,t:1,n:'偷你钱包的人',tag:'改邪归正中',ch:[
+    ['钱包被偷，第二天又回到了你口袋里，多了一张纸条：「你比我还穷，加油。{n}」',[['在原地等 TA',{rl:16,mood:8},'等了三天，TA 端着两碗凉粉坐到你旁边：「请你的。干净钱。」',[.2,.8,0]],['回一张纸条放兜里',{rl:14,mood:6},'一来一回，传了十一张。',[0,.3,.4]]]],
+    ['{n} 说想找份正经工作，面试问 TA 有什么特长。',[['「手稳，眼尖」',{rl:14,rt:10,mood:8},'TA 去了钟表店，师傅说几十年没见过这么稳的手。',[.5,.3,.6]],['陪 TA 实话实说',{rl:10,rt:18},'碰了八次壁，第九家老板说：「我年轻时候也干过这个。」',[.7,.3,-1]]]],
+    ['以前的同伙找上门，要 {n} 干最后一票，不然就去钟表店闹。',[['跟 TA 一起去见那帮人',{rl:20,rt:14,hp:-10},'你俩鼻青脸肿地回来，坐在路边笑。那帮人没再来过。',[.5,1,0]],['报警',{rl:10,rt:10},'TA 去作了证。出来的时候说：「轻了。」不知道是说罪，还是说人。',[0,.4,-.8]]]],
+    ['{n} 把一块表戴到你手上。「我自己攒钱买的，有发票。你要不要查？」',[['「不查」',{win:1,mood:18},'发票 TA 还是塞给了你，过塑的。',[.8,.2,.2]],['看了一眼发票',{gone:1,rt:-20,mood:-10},'TA 笑了笑：「应该的。」第二天，纸条没有再来。',[-.5,-.5,-.6]]]]]},
+  beast:{j:'动物园饲养员',pay:7000,t:1,n:'饲养员',tag:'跟老虎比跟人熟',ch:[
+    ['动物园里，一只猴子抢了你的帽子。饲养员 {n} 跟它谈判了二十分钟，用两根香蕉换了回来。',[['「谢谢，也谢谢它」',{rl:14,mood:8},'TA 说：「它说不客气，但帽子不好看。」',[.4,.2,.2]],['「帽子送它了」',{rl:18,mood:6},'那只猴子戴了一个夏天，成了园里的明星。',[.5,.5,0]]]],
+    ['{n} 不太会跟人说话，把想说的写在饲料袋上给你。这袋写着：「今天，老虎打喷嚏，想到你。」',[['也写一袋回去',{rl:18,mood:8},'那头老虎的饭晚了十分钟，因为 TA 在看。',[.5,.3,0]],['「为什么打喷嚏想到我」',{rl:12},'TA 憋了半天：「都，很响。」',[0,.5,-.5]]]],
+    ['养了十五年的老象走了。{n} 三天没说一个字。',[['每天去，给 TA 带饭',{rl:18,rt:18},'第四天 TA 说：「它最喜欢吃西瓜。」然后说了一整夜。',[1,-.2,0]],['带 TA 去看海',{rl:14,rt:12,cash:-800},'TA 对着海喊那头象的名字，喊了三声。',[.4,.7,0]]]],
+    ['{n} 带你去看刚出生的小象。小象卷住你的手指。TA 说：「它挑的，我也是。」',[['「那我也是」',{win:1,mood:20},'小象打了个喷嚏。很响。',[.5,.4,0]],['抽回手',{gone:1,mood:-10},'小象愣了一下。TA 也愣了一下。',[-.5,-.4,0]]]]]},
+};
+const RWIN={ferry:'每月心情 +2，还多一条船',foe:'事业线多一个能打的人',wall:'每晚都有琴听',pen:'你成了一本书的结尾',client:'番茄炒蛋，糖放多了',first:'迟到了十年',singer:'末班车没赶上',er:'钥匙一直在你兜里',thief:'有发票',beast:'老虎也认识你了'};
+const rtOf=p=>RT[p.rt];
+function startRoute(h){
+  const l=Object.keys(RT).filter(k=>!h.rts.includes(k));if(!l.length||h.people.length>=7)return null;
+  const k=pick(l),R=RT[k],p=person(h);p.rt=k;p.ch=0;p.nx=h.m;p.j=R.j;p.pay=R.pay;p.t=R.t;p.love=18;p.hid='real';p.trust=50;p.d=h.sex==='m'&&R.t>2?[['job',2]]:[];p.gift=[50000,90000,200000][R.t-1];p.a=Math.max(p.a,R.t>2?28:23);p.bio=R.tag;h.people.push(p);h.rts.push(k);return '~rt:'+p.id;
+}
+function routeCard(h,id){
+  const p=who(h,id);if(!p||!p.rt||p.ch>3)return null;const [x,o]=rtOf(p).ch[p.ch],n=t=>t.replace(/ ?\{n\} ?/g,p.n);
+  return {x:n(x),tag:`${rtOf(p).n}，第 ${p.ch+1} / 4 回`,rt:id,o:o.map(([t,e,r,v])=>q(n(t),e,n(r),v))};
+}
+/* ---- little things you do to each other. g: pal always, home when under one roof, love when lovers, wed when married.
+   Each arrives on the other phone with replies; the reply travels back. [label, what comes back, mine, theirs, closeness] ---- */
+const IG={pal:'朋友',home:'同屋',love:'恋人',wed:'夫妻'};
+const i3=(g,n,x,r,e,c0)=>({g,n,x,r,e:e||{mood:3},c:c0||0});
+const IA={
+  gossip:i3('pal','分享八卦','「你先答应我不说出去。」然后给你发了四十七条语音。',[['转文字慢慢看','看完了，回你一个瓜的表情。',{mood:4},{mood:3},1],['「我早知道了」','TA 早知道了。你白激动了。',{mood:3},{mood:-2},0],['转给全世界','现在全世界都知道了，除了当事人。',{mood:5},{mood:-3},-1]]),
+  meme:i3('pal','甩丑照','翻出你在岛上最丑的一张照片，设成了聊天背景。',[['以丑制丑','回敬了一张更丑的你。平手。',{mood:4},{mood:4},2],['「删掉，多少钱」','给你转了五块钱买断。',{cash:-5},{cash:5,mood:4},1],['拿去当头像','TA 真拿去当头像了，你输得很彻底。',{mood:6},{mood:3},2]]),
+  tea:i3('pal','点杯奶茶送去','有你一杯奶茶，备注写着：「给全城最难伺候的人。」',[['喝完再骂','喝得一滴不剩，说备注很准确。',{mood:6,hp:-1},{mood:3},2],['「你是不是有事求我」','被看穿了。TA 说下次直说，奶茶照送。',{mood:4},{mood:2},1]],{mood:2},18),
+  prank:i3('pal','恶作剧','给你寄了个大箱子，里面是个小箱子，再里面是个更小的，最后是一张纸条：「在吗」。',[['「在」','用同样的箱子寄回来一个「在」。邮费三十。',{mood:5,cash:-30},{mood:5},2],['把箱子当柜子用','说箱子质量不错，再来两个。',{mood:4},{mood:2},1],['拉黑一小时','被拉黑了一小时，整整一小时。',{mood:3},{mood:-3},0]],{mood:3},25),
+  vent:i3('pal','吐槽一整晚','打来电话骂了两个小时老板，中间只喘了三口气。',[['跟着一起骂','骂得比你还狠，你都有点同情老板了。',{mood:3},{mood:9},3],['「说完了？去睡」','被命令去睡觉。你真睡着了。',{mood:1},{hp:3,mood:4},2],['开免提打游戏','听见游戏音效了。算了，也算陪。',{mood:4},{mood:1},0]],{mood:5}),
+  resume:i3('pal','帮忙改简历','把你的简历改了一遍，把「会用电脑」改成了「数字化办公专家」。',[['就用这版','用了，还真有人打电话来。',{perf:8,mood:3},{mood:3},2],['改回去，太不要脸','坚持实事求是，写了「荒岛求生经验丰富」。',{perf:5,mood:4},{mood:4},2]],{mind:1}),
+  gamep:i3('pal','拉去打游戏','「就一把。」现在是凌晨三点。',[['再来一把','天亮了。你俩掉了六颗星，情绪稳定。',{mood:10,hp:-3},{mood:8,hp:-2},3],['「你好菜」','TA 说你菜，然后带你赢了。',{mood:6},{mood:4},1],['装睡','在线状态没关，演得不行。',{hp:3},{mood:-2},-1]]),
+  walkdog:i3('pal','抢着遛狗','趁你上班把狗接走了，发来一张照片：狗叼着 TA 的鞋。',[['「鞋送它了」','鞋归狗了，你光着一只脚回的家。',{mood:6},{mood:5},2],['「几点还」','说九点前必须归还，像还共享单车。',{mood:3},{mood:4},1]]),
+  hosp:i3('pal','陪去体检','给你约了体检，人已经在医院门口了，举着个牌子。',[['乖乖去','查完没大事，TA 比你还松口气。',{hp:12,mood:2},{mood:4,hp:2},4],['「我怕抽血」','TA 帮你捂着眼睛，自己先晕了。',{hp:8,mood:8},{mood:3,hp:-2},4]],{mood:1},300),
+  bigmeal:i3('pal','请吃大餐','在人均八百的店里等你，说：「今天谁也不许看价格。」',[['点最贵的','真点了最贵的。你保持微笑。',{mood:12,hp:2},{mood:3},4],['偷偷去把单买了','单已经被买了。你俩在门口抢了十分钟。',{cash:-1600,mood:5},{cash:1600,mood:8},6]],{mood:5},1600),
+  teach:i3('pal','教点本事','非要教你 TA 会的东西，第一句话是：「很简单。」',[['认真学','学得挺快，TA 有点失落。',{mind:2,tech:2},{mood:4,talk:1},3],['「哪里简单了」','教哭了一个，教会了一个，是同一个人。',{tech:3,mood:-2},{mood:5},2]]),
+  secretp:i3('pal','说个秘密','忽然发来一句：「有件事，我只跟你说。」',[['「我听着」','听完什么也没评价，只说了句「知道了，我在」。',{mood:4},{mood:10},5],['也拿一个换','你俩现在互相有把柄了，很踏实。',{mood:6},{mood:7},6],['「先别说，我嘴不严」','够诚实的。你还是说了。',{mood:3},{mood:4},2]]),
+  rem:i3('pal','翻岛上的旧账','「你还记不记得，在岛上你把最后一口鱼吃了。」',[['「记得，好吃」','毫无悔意。你气笑了。',{mood:6},{mood:4},2],['还 TA 一条鱼','收到一条冰鲜大鱼，和一张纸条：两清。',{cash:-60,mood:4},{mood:9,hp:2},4],['「那是你让给我的」','吵了四十分钟，各有各的证据，都没有证据。',{mood:4},{mood:5},1]]),
+  cookh:i3('home','做顿饭','做了一桌子菜，在桌边坐得笔直，等你动筷子。',[['「绝了」','吃了三碗。锅都是 TA 刷的。',{hp:4,mood:7},{mood:8},3],['「盐呢」','被批评没放盐，你当场又撒了一把，齁了。',{mood:3},{mood:1},1],['拍照十分钟再吃','菜凉了，照片很好看，点赞四十个。',{mood:6,look:1},{mood:3},1]],{mood:3},60),
+  wash:i3('home','抢厕所','在厕所里待了四十分钟，歌都唱到第九首了。',[['关热水','惨叫一声，三秒就出来了。',{mood:8},{mood:-3,hp:-1},0],['在门口点歌','点了一首特别长的，两个人隔着门合唱。',{mood:7},{mood:6},3],['去楼下借','借了楼下厕所，还交了个朋友。',{mood:2,talk:1},{mood:1},0]]),
+  remote:i3('home','藏遥控器','把遥控器藏起来了，提示是：「在一个冷的地方。」',[['翻冰箱','在冻饺子底下找到了，它现在反应有点慢。',{mood:5},{mood:5},2],['用手机投屏','用高科技赢了你。',{mood:6},{mood:-2},0]]),
+  lamp:i3('home','留一盏灯','你加班到半夜，家里灯亮着，桌上有张纸条：「锅里有。」',[['吃完把碗洗了','碗洗干净了，纸条被 TA 收走了。',{hp:5,mood:9},{mood:6},5],['轻手轻脚去给 TA 盖被子','其实你没睡着。',{mood:7},{mood:9},6]],{mood:3}),
+  clean:i3('home','大扫除','戴着头巾，拿着拖把，把你从沙发上赶了起来。',[['一起干','从沙发底下扫出两年前的一袋瓜子，和一只袜子。',{body:1,mood:4},{mood:5},3],['抬脚','只抬了脚，全程只抬了脚。',{mood:3},{mood:-4},-1],['请个阿姨','叫了阿姨来，三个人一起嗑瓜子。',{cash:-300,mood:4},{mood:5},2]],{hp:2}),
+  drama:i3('home','一起追剧','「说好一起看的，你是不是偷看了下一集？」',[['「没有」（有）','在每个转折前都屏住呼吸，暴露了。',{mood:6},{mood:3},1],['承认，剧透全集','剧透得很详细，这部剧你省了三十个小时。',{mood:5},{mood:-4},-1],['等 TA，从头看','又从第一集看起，这次 TA 全程没说话。',{mood:5},{mood:8},4]]),
+  bedm:i3('home','串门聊天','半夜抱着枕头站在你门口：「睡了没？没睡聊会儿。」',[['往里挪一挪','聊到一个先睡着，另一个还在说。',{mood:8,hp:-1},{mood:9},5],['「明天早会」','隔着门道了三次晚安。',{hp:3},{mood:1},0]]),
+  fix:i3('home','修坏的东西','说要修你那把吱呀响的椅子，现在它不响了，也不是椅子了。',[['坐地上吃饭','两个人坐在地上吃了一个星期，挺像岛上的。',{mood:7},{mood:7},4],['让 TA 赔','赔了你一把更响的。',{mood:3},{cash:-120,mood:2},1]]),
+  hug:i3('love','抱一下','什么也没说，走过来抱住你，抱了很久。',[['抱回去','抱得更紧，你听见 TA 的心跳了，有点快。',{mood:12,hp:2},{mood:12,hp:2},5],['「怎么了」','摸着你的头问怎么了。你说没怎么，就是想。',{mood:8},{mood:10},5],['「再抱收费」','收费成功，一个亲亲。',{mood:10},{mood:9},4]],{mood:4}),
+  kiss:i3('love','偷亲','趁你看手机的时候亲了你一口，亲完就跑。',[['追上去亲回来','追到了，两个人撞翻了一盆花。',{mood:14},{mood:14},5],['「没亲到，重来」','要求重来。重来了三次。',{mood:12},{mood:13},5],['假装没感觉','假装没感觉，耳朵红透了。',{mood:9},{mood:8},3]],{mood:5}),
+  letter:i3('love','写情书','塞给你一封手写的信，有两个字涂掉了，你对着光看了半天，是「永远」。',[['回一封','回信只有一行：「涂掉的我看见了。」',{mood:14},{mood:15},7],['压在枕头底下','你发现信在 TA 枕头底下，边角都翻软了。',{mood:12},{mood:12},6]],{mood:4}),
+  jeal:i3('love','吃个醋','「那个给你点赞的是谁？第三个。没事，我就问问。」',[['「我妈」','是 TA 妈。你给阿姨回了个赞。',{mood:6},{mood:6},3],['「你猜」','让你猜。你猜了一晚上没睡。',{mood:6},{mood:-5},-1],['当面取消关注','取消关注了，还截图给你。你有点不好意思。',{mood:3},{mood:9},4]]),
+  coax:i3('love','撒娇','「不想动，要抱，要吃的，要你。顺序不能乱。」',[['全满足','按顺序全满足了，一项没漏。',{mood:9},{mood:14},5],['「先说前两个」','只给了前两个，第三个说晚上再议。',{mood:10},{mood:10},4],['「好好说话」','让你好好说话。你好好说了，更肉麻。',{mood:6},{mood:4},1]]),
+  morn:i3('love','早安吻','天没亮，额头上落了一个很轻的吻。TA 以为你没醒。',[['闭着眼笑','看见你笑了，又补了一个。',{mood:12},{mood:10},5],['一把拉回被窝','迟到了四十分钟，理由写的堵车。',{mood:14,perf:-3},{mood:14,perf:-3},6]],{mood:3}),
+  surp:i3('love','准备惊喜','蒙着你的眼睛，走了十分钟，撞了两次墙。',[['乖乖跟着','睁开眼是满屋子的灯，还有额头上的一个包。',{mood:14,hp:-1},{mood:10},6],['偷看','偷看了，演技还行，叫得挺响。',{mood:10},{mood:6},3]],{mood:5},600),
+  coldw:i3('love','闹别扭','一整天只回你「嗯」「哦」「随便」。',[['去哄','哄了三种办法，第三种是跳舞。TA 没绷住。',{mood:-2},{mood:12},5],['也只回「嗯」','「嗯」对「嗯」，打了一天，最后同时发了「饿不饿」。',{mood:2},{mood:4},3],['不理','两个人都在等对方先开口。',{mood:-4},{mood:-6},-4]],{mood:-1}),
+  under:i3('love','钻被窝','脚冰凉，直接贴到你腿上。',[['忍着，给 TA 捂热','捂热了，TA 把另一只也放上来了。',{mood:6,hp:-1},{mood:11,hp:2},5],['惨叫','全楼都听见了，物业来敲门。',{mood:7},{mood:8},3]]),
+  pay:i3('wed','上交工资','把工资条拍在桌上，挺胸抬头，等你表扬。',[['表扬，返 TA 零花钱','返了你五百，你开心得像中了奖。',{mood:9},{mood:10,cash:500},5],['「少了两百」','两百块藏在鞋里，被查出来了。',{mood:6},{mood:-2},1],['「你自己留着」','钱没收，抱了你一下。',{mood:8},{mood:13},7]]),
+  anni:i3('wed','过纪念日','今天是你俩的纪念日，TA 把当年的衣服又穿上了，扣子崩了一颗。',[['找针线缝上','一边缝一边笑，扎了手，TA 给吹了吹。',{mood:14},{mood:14},7],['也去翻当年的衣服','两个人都塞不进去了，坐在地上笑。',{mood:14},{mood:14},7]],{mood:6},500),
+  parents:i3('wed','带回家见爸妈','你妈一见面就把 TA 的手拉住了，拉了一下午，你坐在旁边像个外人。',[['帮着打圆场','你妈说：「你闪开，我跟自家孩子说话。」',{mood:8},{mood:10},5],['躲去厨房','你爸也在厨房。你俩对视一眼，剥了一下午蒜。',{mood:6},{mood:5},3]],{mood:4},800),
+  chore:i3('wed','划分家务','贴了张家务表，你那一栏有十一项，TA 那一栏写着「监督」。',[['划掉重写','重写了，五五开，「监督」轮流。',{mood:5},{mood:5},4],['照做，每项收一个吻','十一项全做完了，结账结了半小时。',{mood:12,body:1},{mood:12},7],['撕了','撕了。TA 又拿出一张，过塑的。',{mood:4},{mood:4},1]]),
+  old:i3('wed','聊聊老了以后','「等老了，咱俩回岛上住吧。带上狗。」',[['「行，这次多带点盐」','列了张清单，第一样是盐，第二样是你。',{mood:14},{mood:15},8],['「你先学会钓鱼」','买了根鱼竿，对着鱼缸练了一个月。',{mood:9},{mood:10},5]]),
+  vows:i3('wed','再求一次婚','突然单膝跪在菜市场，手里举着一根葱：「再嫁我一次，或者再娶我一次，都行。」',[['「行」','整条街都在鼓掌，卖鱼的送了你们一条鱼。',{mood:18},{mood:18},9],['「起来，葱多少钱」','起来了，葱两块。晚上的面里，两根葱。',{mood:12},{mood:9},5]],{mood:6}),
+};
+const near=h=>shares(h)||h.stayM===h.m;
+const canIA=(h,k)=>{const g=IA[k].g;return g==='pal'?'':g==='home'?(near(h)?'':'住到一起才行'):g==='love'?(lover(h)||h.fling?'':'在一起才行'):lover(h)&&h.rel.st==='wed'?'':'结了婚才行'};
+const iaMax=h=>4+(near(h)?3:0)+(lover(h)||h.fling?2:0);
+function doIA(S,w,k){const h=S.city.men[w],o=mate(S,w),A=IA[k];if(!A)return '没有这个';if(!o.made)return '对方还没进城';const no=canIA(h,k)||(h.iaN>=iaMax(h)?'这个月闹够了，下个月再来':'')||(h.iaD.includes(k)?'这个月做过了':'')||poor(h,A.c);if(no)return no;h.cash-=A.c;h.iaN++;h.iaD.push(k);for(const [e,n] of Object.entries(A.e))eff(h,e,n);if(['love','wed'].includes(A.g)&&!lover(h))cheat(h,6);h.out=[...h.out,{i:++h.outN,k}].slice(-40);note(h,`${A.n}，给${o.name}送过去了。`);return ''}
+function reply(S,w,j){const h=S.city.men[w],b=h.box[0];if(!b)return null;h.box=h.box.slice(1);const A=IA[b.k];if(!A||b.r!==undefined)return null;const r=A.r[j]||A.r[0];const got=Object.entries(r[2]).map(([e,n])=>eff(h,e,n)).filter(Boolean);h.cp=cl(h.cp+r[4],0,60);h.out=[...h.out,{i:++h.outN,k:b.k,r:A.r.indexOf(r)}].slice(-40);note(h,`${mate(S,w).name}：${A.n}。你选了${r[0]}。`);return {r:r[0],got:got.concat(r[4]>0?[`默契 +${r[4]}`]:r[4]<0?[`默契 ${r[4]}`]:[]).join('，')}}
+function post(h,o){for(const m of o.out)if(m.i>h.inN){h.inN=m.i;const A=IA[m.k];if(!A)continue;if(m.r===undefined)h.box=[...h.box,{i:m.i,k:m.k}].slice(-30);else{const r=A.r[m.r];if(!r)continue;const got=Object.entries(r[3]).map(([e,n])=>eff(h,e,n)).filter(Boolean);h.cp=cl(h.cp+r[4],0,60);h.box=[...h.box,{i:m.i,k:m.k,r:m.r,g:got.join("，")}].slice(-30);note(h,`${A.n}：${r[1]}`)}}}
+/* outings and months together, each with its own stories */
+const OUT={
+  hot:{n:'吃火锅',c:200,cp:6,e:{mood:9,hp:-1},s:['为最后一片毛肚猜拳，猜了七次平手，毛肚老了。','一个要微辣，一个说微辣不算辣。最后点了鸳鸯，两个人都在偷吃对方那边。']},
+  film:{n:'看电影',c:120,cp:5,e:{mood:8},s:['看了部烂片，全场就你俩笑得最大声，散场被人瞪了。','恐怖片，一个捂眼睛，一个捂另一个的嘴。']},
+  hill:{n:'爬山',c:80,cp:7,e:{mood:7,body:2,hp:3},s:['爬到一半都不想爬了，都等着对方先说。','山顶有人卖黄瓜，十块一根。你俩一人一半，说是这辈子最好吃的黄瓜。']},
+  mall:{n:'逛超市',c:260,cp:6,e:{mood:7},s:['说好只买盐，出来推了两车，没有盐。','路过岛上那种野果子，三十八一斤。你俩站在摊前算了算，当年吃掉了一套首付。']},
+  park:{n:'游乐园',c:500,cp:8,e:{mood:13},s:['一个死活要坐过山车，一个死活不肯。最后坐了四次旋转木马。','鬼屋里，工作人员被你俩吓哭了。']},
+  claw:{n:'抓娃娃',c:150,cp:6,e:{mood:9},s:['花了八十，抓上来一只秃的。你俩给它起了名字，轮流抚养。','老板看不下去，过来手把手教。还是没抓到。']},
+  show:{n:'听演唱会',c:1200,cp:9,e:{mood:15,hp:-1},s:['山顶票，人只有米粒大，你俩嗓子都喊哑了，第二天打字聊天。','下了大雨，没人走。全场一起唱，唱得比台上响。']},
+  sea:{n:'看日出',c:400,cp:9,e:{mood:12,hp:-1},s:['定了五个闹钟，看到的是日上三竿。你俩说这也算日出，算晚一点的。','天亮那一下，谁都没拍照。']},
+  jail:{n:'密室逃脱',c:300,cp:7,e:{mood:9,mind:1},s:['四十分钟卡在第一关，因为门本来就没锁。','你解谜，TA 负责大喊「快快快」，分工明确。']},
+  trip:{n:'一起旅行',c:3500,cp:13,e:{mood:22,hp:4},s:['坐反了车，到了一个地图上没标的小镇，住了三天，都不想走。','吵了一路的架，照片里全在笑。','回了一趟岛。石碑还在，你俩当年刻歪的那一笔也还在。']},
+};
+const STAY={
+  lazy:{n:'一起摆烂',cp:9,e:{mood:18,hp:3},s:['一个月没出过小区。外卖员跟你俩拜了把子。','沙发上压出了两个坑，一大一小，谁也不许换位子。']},
+  fit:{n:'一起减肥',cp:8,e:{mood:4,hp:10,body:4},s:['第一周跑步，第二周走路，第三周在夜市碰见了对方。','两个人一共瘦了三斤，一个瘦了五斤，另一个你们不提。']},
+  learn:{n:'一起啃书',cp:8,e:{mood:3,mind:4,tech:2},s:['互相抽背，答错的洗碗。那个月的碗特别干净。','两个人在图书馆，一个睡着了，另一个把书架在 TA 头上看。']},
+  save:{n:'一起省钱',cp:8,e:{mood:5,cash:4000},s:['四点半去菜市场收尾货，跟卖菜的大姐处成了亲戚。','一个月只开了一盏灯，走到哪儿提到哪儿。']},
+  home2:{n:'一起折腾屋子',cp:10,e:{mood:12,look:1},s:['刷墙刷了三个颜色，最后哪个都没干，你俩身上全是。','装柜子多出来四颗螺丝。没人敢打开那个柜子。']},
+  cookw:{n:'一起学做饭',cp:9,e:{mood:10,hp:6},s:['说好一人做一天，结果是一个月的外卖，和两顿特别难忘的。','两个人都不洗碗，拿锅盖吃了三天饭。最后猜拳，输的洗了四十分钟。']},
+};
+const story=a=>{const P=a.p&&(a.k==='date'?OUT:STAY)[a.p];if(P&&!a.h)return P.s[h32(a.id)%P.s.length];const l=a.k==='stay'?SSTORY:a.k==='secret'||a.h?HSTORY:DSTORY;return l[h32(a.id)%l.length]};
 /* ---- time ---- */
 function dreams(S,w){
   const h=S.city.men[w];
-  return {boss:[!!h.job&&h.job.l===5,h.job?`${h.job.l+1} / 6 级`:'还没工作'],rich:[worth(h)>=5e6,`${fmt(worth(h))} / 500万`],home:[!!h.own&&!!h.rel&&h.rel.st==='wed'&&h.mood>=70,[h.own?'有房':'没房',h.rel&&h.rel.st==='wed'?'已婚':'未婚'].join('，')],
+  return {boss:[!!h.job&&h.job.l===5||h.biz.some(b=>b.l>3),h.job?`${h.job.l+1} / 6 级`:h.biz.length?`生意 ${Math.max(...h.biz.map(b=>b.l))+1} / 5 级`:'还没工作'],rich:[worth(h)>=5e6,`${fmt(worth(h))} / 500万`],home:[!!h.own&&!!h.rel&&h.rel.st==='wed'&&h.mood>=70,[h.own?'有房':'没房',h.rel&&h.rel.st==='wed'?'已婚':'未婚'].join('，')],
     free:[wealth(h)>=spend(S,w)*300,`${fmt(wealth(h))} / ${fmt(spend(S,w)*300)}`],sage:[h.deg===3&&Object.values(h.stat).every(v=>v>=70),`${DEG[h.deg]}，${Object.values(h.stat).filter(v=>v>=70).length} / 5 项`]};
 }
 const spend=(S,w)=>{const h=S.city.men[w];return LIFE[h.life].c+housing(S,w).c+(h.car>=0?CARS[h.car].c:0)};
@@ -1438,8 +1660,10 @@ function next(S,w){
   if(wedded&&is('rich'))pay(`${p.n}家里给的`,6000);
   if(home&&is('gold')&&h.cash>2000)pay(`${p.n}刷了你的卡`,-Math.min(4000,h.cash*.05));
   if(home&&is('gambler')&&hit(.15)&&h.cash>1000)pay(`${p.n}又去赌了`,-h.cash*.06);
+  for(const b of h.biz){pay(`${BIZ[b.k].n}「${b.nm}」`,bizInc(S,h,b)*(1+(Math.random()*2-1)*BIZ[b.k].v)-(b.q<20?BIZ[b.k].i*BL[b.l]*.5:0));b.q=b.mgr?cl(b.q+(b.q<62?2:-2)):cl(b.q-5+Math.min(2,Math.floor(h.stat[BIZ[b.k].a]/40)));b.ad=false}
+  if(h.flats.length)pay(`${h.flats.length} 套房收租`,letInc(h));
   if(f(h,'steady'))pay('两口子过日子',3500);
-  if(h.cash>0)pay('存款利息',h.cash*.0012);
+  if(h.cash>0)pay('存款利息',h.cash*(.0012+tier(h)*.0006));
   pay(L.n,-L.c);pay(H.n,-H.c);if(h.own&&h.own.debt>0){h.own.debt=Math.max(0,h.own.debt-h.own.pay*.55);if(h.own.debt<1)h.own.debt=h.own.pay=0}
   if(h.car>=0)pay(CARS[h.car].n+'开销',-CARS[h.car].c);
   if(h.ins)pay('保险',-380);
@@ -1449,12 +1673,12 @@ function next(S,w){
   if(h.cash<0&&b&&(f(h,'crew')||b.bond>=55&&hit(FT[b.ty].back))){const n=Math.min(20000,Math.ceil(-h.cash/1000)*1000+3000);pay(`${b.n}垫给你的`,n);b.bond=cl(b.bond-8);N.push(`${b.n}听说你手头紧，没多问，直接转了过来。`)}
   if(h.cash<0)pay('借呗利息',h.cash*.012);
   /* markets move a little every month, never more than 12% */
-  const mk=[];for(const [k,F] of Object.entries(FUNDS)){let r=F.u+(Math.random()+Math.random()+Math.random()-1.5)*1.3*F.v+(bias(h,'money')-.5)*F.v*.4;r=cl(r,f(h,'money')?-.02:-.12,.12);h.px[k]*=1+r;if(h.inv[k]>0)mk.push([FUNDS[k].n,r])}
+  const mk=[];for(const [k,F] of Object.entries(FUNDS)){let r=F.u*(1+tier(h)*.12)+(Math.random()+Math.random()+Math.random()-1.5)*1.3*F.v+(bias(h,'money')-.5)*F.v*.4;r=cl(r,f(h,'money')?-.02:-.12,.12);h.px[k]*=1+r;if(h.inv[k]>0)mk.push([FUNDS[k].n,r])}
   h.idx=cl(h.idx*(1+.0018+(Math.random()-.5)*.012),.75,2.2);
-  let m=L.m+H.m-(J?J.s+(h.job.way==='lead'?1:0):3)+(it(h,'coffee')?2:0)+(it(h,'game')?2:0)+(it(h,'robot')?1:0)+(h.car>=0?CARS[h.car].m:0)+(h.rel?p?(p.love>=50?4:p.love>=25?1:-3):4:0)+(f(h,'chef')?3:0)+(f(h,'crew')?3:0)-1;
+  let m=L.m+H.m-(J?J.s+(h.job.way==='lead'?1:0):h.biz.length?2:3)+(it(h,'coffee')?2:0)+(it(h,'game')?2:0)+(it(h,'robot')?1:0)+(h.car>=0?CARS[h.car].m:0)+(h.rel?p?(p.love>=50?4:p.love>=25?1:-3):4:0)+(f(h,'chef')?3:0)+(f(h,'crew')?3:0)-1;
   m+=(home&&is('mom')?-2:0)+(wedded&&is('rich')?-3:0)+(is('real')?1:0)+(sides(h).length||h.fling?2:0)-(h.ill?4:0)-(h.friends.length?0:2);
   m-=h.mood>85?8:h.mood>65?4:0;mood(h,m);
-  h.hp=cl(h.hp+1-(age(h)>=35?1:0)+(L.hp||0)+(it(h,'bed')?1:0)+(f(h,'chef')?3:0)-(h.mood<20?4:0));if(L.look&&hit(.5))grow(h,'look',1);
+  h.hp=cl(h.hp+1-(age(h)>=35?1:0)+(L.hp||0)+(tier(h)>2?1:0)+(it(h,'bed')?1:0)+(f(h,'chef')?3:0)-(h.mood<20?4:0));if(L.look&&hit(.5))grow(h,'look',1);
   if(h.hp<20&&!h.ill&&hit(.6)){pay('住院',h.ins?-800:-4000);h.hp=45;N.push('累倒了，住了几天院。')}
   if(J){
     const c0=h.co;h.at++;c0.m++;h.perf=cl(h.perf-2-(c0.ty==='grab'?2:0));c0.fav=cl(c0.fav+(c0.ty==='result'?(h.perf>60?3:-3):c0.ty==='care'?0:c0.fav>50?-1:0));c0.rp+=2+rnd(5);
@@ -1463,13 +1687,13 @@ function next(S,w){
   if(h.side>0&&hit(.12))h.side--;
   if(h.cash<-30000){let n=0;for(const k in FUNDS){n+=h.inv[k]*h.px[k];h.inv[k]=h.cost[k]=0}h.cash+=Math.round(n);if(h.cash<0){h.cash=1000;mood(h,-20);h.life=0;N.push('欠太多，爸妈把养老钱拿来给你填上了。')}else N.push('欠太多，把基金全卖了还债。')}
   /* people drift when left alone */
-  h.people.forEach(q=>{const r=h.rel&&h.rel.id===q.id,seen=q.talked||q.dated;if(seen||r||q.side)q.tie++;if(!seen)q.love=cl(q.love-(r?(q.hid==='real'?0:h.rel.st==='wed'?2:3)+(q.hid==='career'?1:0):q.side?4:5));if(r&&seen&&h.sus<20)q.trust=cl(q.trust+1);q.talked=q.dated=false});
+  h.people.forEach(q=>{const r=h.rel&&h.rel.id===q.id,seen=q.talked||q.dated;if(seen||r||q.side)q.tie++;if(!seen)q.love=cl(q.love-(r?(q.hid==='real'?0:h.rel.st==='wed'?2:3)+(q.hid==='career'?1:0):q.side?4:q.rt?1:5));if(q.rt&&q.ch<4)q.love=Math.max(5,q.love);if(r&&seen&&h.sus<20)q.trust=cl(q.trust+1);q.talked=q.dated=false});
   h.people=h.people.filter(q=>{const r=h.rel&&h.rel.id===q.id;if(q.love>0||r)return true;N.push(`${q.n}不回你消息了。`);return false});
   h.friends.forEach(x=>{if(!x.seen)x.bond=cl(x.bond-2);x.seen=false});h.friends=h.friends.filter(x=>{if(x.bond>0)return true;N.push(`你和${x.n}慢慢不联系了。`);return false});
   if(p&&h.rel.st!=='wed'&&p.love<12){N.push(`${p.n}说累了，跟你分手了。`);leave(h)}
   else if(p&&h.sex==='f'&&hit(.22)){const v=100*(3+rnd(5+p.t*5));pay(`${p.n}送的红包`,v)}
   if(h.rel){h.sus=cl(h.sus+sides(h).length*7+(h.fling?7:0)-(sides(h).length||h.fling?0:5));if(lover(h)&&h.sus>=35&&hit(.4)){h.leak++;h.sus=cl(h.sus-25)}}
-  h.m++;h.en=Math.max(1,maxEn(h));h.treat=0;h.pat=false;h.met=false;h.swipes=8;h.n=h.n.map(v=>v*.975);
+  h.m++;h.en=Math.max(1,maxEn(h));h.treat=0;h.pat=false;h.met=false;h.iaN=0;h.iaD=[];h.swipes=8;h.n=h.n.map(v=>v*.975);
   if(h.m%12===0){const d=pick(Object.keys(DOM));h.w[d][rnd(3)]=pick(WT);if(h.co)h.co.wind=cl(h.co.wind+rnd(3)-1,0,2);N.push('又长一岁。有些事，运气悄悄变了。')}
   h.ev=draw(h);h.bill={l:B,mk,n:N,t:B.reduce((a,z)=>a+z[1],0),tag:h.ev&&h.ev[0]==='+'?'走大运':h.ev&&h.ev[0]==='-'?'倒大霉':h.ev&&h.ev[0]==='@'?'还记得吗':''};
   for(const [k,[ok]] of Object.entries(dreams(S,w)))if(ok&&!h.won.includes(k)){h.won.push(k);if(k===h.dream)h.cele={n:'梦想成了',x:`${DREAMS[k].n}。${when(h)}，你做到了。`,big:1};else note(h,`顺手实现了：${DREAMS[k].n}。`)}
@@ -1493,9 +1717,11 @@ function draw(h){
     if(sides(h).some(x=>x.love>=70)&&hit(.18))return '~push';
     if(h.sex==='m'&&hit(.16))return '~want';
   }
+  const rt=h.people.find(x=>x.rt&&x.ch<4&&x.nx<=h.m&&x.love>=[0,26,42,60][x.ch]);if(rt&&hit(.6))return '~rt:'+rt.id;
+  if(h.people.filter(x=>x.rt&&x.ch<4).length<2&&h.m>1&&hit(h.rts.length?.07:.2)){const e=startRoute(h);if(e)return e}
   if(h.job&&h.co.rp>=100&&h.job.way!=='pro'){h.co.rp=0;return '~rival'}
   const y=Math.random();if(y>.8)return null;
-  const pool=y<.2&&p?'love':y<.46&&h.job?'job':y<.58?'soc':'',last=h.last;
+  const pool=y<.2&&p?'love':y<.42&&h.job?'job':y<.52&&h.biz.length?'biz':y<.62?'soc':'',last=h.last;
   let l=Object.keys(EV).filter(k=>k!==last&&(EV[k].p||'')===pool&&(!EV[k].if||(pool!=='job'||h.job)&&EV[k].if(h)));if(!l.length)return null;
   const fresh=l.filter(k=>!(h.rec||[]).includes(k));if(fresh.length)l=fresh;
   const k=h.last=pick(l);h.rec=[...(h.rec||[]),k].slice(-18);return k==='borrow'?'~borrow:'+pick(h.friends).id:k;
@@ -1509,17 +1735,21 @@ function card(h){
 function choose(h,i){
   h.bill=null;const e=card(h),o=e&&e.o[i];h.ev=null;if(!o)return null;
   const good=!o.d||luck(h,o.d),got=Object.entries(good?o.e:o.e2).map(([k,n])=>eff(h,k,n)).filter(Boolean),t=good?o.r:o.r2;
+  if(e.rt){const p=who(h,e.rt);if(p){p.ch++;p.nx=h.m+2;p.known=true;
+    for(const [k,n] of Object.entries(o.e)){if(k==='rl'){luv(p,n);got.push(`${p.n}好感 ${n>0?'+':''}${n}`)}if(k==='rt')p.trust=cl(p.trust+n);
+      if(k==='gone'){if(h.rel&&h.rel.id===p.id)leave(h);h.people=h.people.filter(x=>x!==p);got.push('这段缘分到这儿了')}
+      if(k==='win'){h.rtw.push(p.rt);luv(p,40);p.trust=cl(p.trust+30);p.d=[];if(!h.rel){h.rel={w:'npc',id:p.id,st:'love'};got.push(`和${p.n}在一起了`)}else if(h.rel.id!==p.id&&!p.side){p.side=true;cheat(h,18);got.push(`可你家里还有一个人`)}else got.push('你俩更近了')}}}}
   steer(h,o.v);if(o.s&&!h.seeds.some(z=>z.k===o.s))sow(h,o.s);if(o.loan!==undefined)sow(h,'loan',o.loan);
   note(h,t);return {r:t,got:got.join('，')};
 }
-function shaped(S){const n=v=>typeof v==='number'&&isFinite(v);return S.city.men.every(h=>Array.isArray(h.n)&&h.n.length===3&&h.n.every(n)&&h.w&&Object.keys(DOM).every(k=>Array.isArray(h.w[k])&&h.w[k].length===3&&h.w[k].every(n))&&Array.isArray(h.seeds)&&h.seeds.every(z=>z&&(ECHO[z.k])&&n(z.at))&&Array.isArray(h.friends)&&h.friends.every(x=>x&&FT[x.ty]&&n(x.bond))&&(!h.job||h.co&&BOSS[h.co.ty]&&n(h.co.fav))&&h.people.every(p=>p&&HID[p.hid]&&Array.isArray(p.fit)&&n(p.trust))&&h.fate.every(k=>FATES[k]))}
+function shaped(S){const n=v=>typeof v==='number'&&isFinite(v);return S.city.men.every(h=>Array.isArray(h.n)&&h.n.length===3&&h.n.every(n)&&h.w&&Object.keys(DOM).every(k=>Array.isArray(h.w[k])&&h.w[k].length===3&&h.w[k].every(n))&&Array.isArray(h.seeds)&&h.seeds.every(z=>z&&(ECHO[z.k])&&n(z.at))&&Array.isArray(h.friends)&&h.friends.every(x=>x&&FT[x.ty]&&n(x.bond))&&(!h.job||h.co&&BOSS[h.co.ty]&&n(h.co.fav))&&Array.isArray(h.biz)&&h.biz.every(b=>b&&BIZ[b.k]&&n(b.l)&&b.l>=0&&b.l<5&&n(b.q))&&Array.isArray(h.flats)&&h.flats.every(k=>HOUSE[k])&&Array.isArray(h.rts)&&Array.isArray(h.rtw)&&Array.isArray(h.out)&&n(h.outN)&&n(h.inN)&&Array.isArray(h.box)&&h.box.every(b=>b&&IA[b.k])&&Array.isArray(h.iaD)&&h.people.every(p=>p&&(!p.rt||RT[p.rt]&&n(p.ch))&&HID[p.hid]&&Array.isArray(p.fit)&&n(p.trust))&&h.fate.every(k=>FATES[k]))}
 function ok(c0){
   const n=v=>typeof v==='number'&&isFinite(v);
   return !!c0&&typeof c0.id==='string'&&Array.isArray(c0.men)&&c0.men.length===2&&c0.men.every(h=>h&&n(h.ver)&&n(h.m)&&n(h.cash)&&n(h.mood)&&n(h.hp)&&n(h.en)&&START[h.role]&&h.stat&&Object.keys(STATS).every(k=>n(h.stat[k]))&&(!h.job||JOBS[h.job.t]&&n(h.job.l)&&h.job.l>=0&&h.job.l<6)&&Array.isArray(h.people)&&Array.isArray(h.log)&&Array.isArray(h.items)&&Array.isArray(h.fate)&&Array.isArray(h.gone)&&(!h.ev||typeof h.ev==='string')&&RENT[h.rent]&&LIFE[h.life]&&(!h.own||HOUSE[h.own.k])&&(h.car<0||CARS[h.car])&&DREAMS[h.dream]);
 }
 /* two copies of the same city: the newer version of each life wins. true when mine had something theirs lacked */
 function merge(a,b){let owed=false;if(!a||!b||a.id!==b.id)return owed;[0,1].forEach(w=>{if(a.men[w].ver>b.men[w].ver){b.men[w]=a.men[w];owed=true}});return owed}
-return {HID,FT,PLACE,LEAD,RIVAL,BOSS,WIND,TALK,ECHO,GOOD1,BAD1,DOM,wage,sideOf,bias,dine,helpRival,trick,whyNotHop,hop,wayPick,sideJob,go,see,unfriend,oracle,reading,sides,endFling,cutAll,up,shaped,lover,eff,steer,STATS,DEG,STUDY,JOBS,NEED,LIFE,RENT,HOUSE,CARS,FUNDS,ITEMS,TREATS,ACTS,DREAMS,FATES,EV,DATES,ASK,NM,fmt,life,enter,make,note,age,when,maxEn,worth,wealth,mate,love,mine,together,housing,act,whyNotStudy,study,apply,whyNotApply,join,work,upNeed,upOdds,whyNotUp,promote,quit,treat,shop,rent,down,buyHouse,sellHouse,payOff,buyCar,invest,person,want,matchOdds,swipe,talkTo,dateCost,date,say,moveIn,whyNotWed,wed,fate,leave,drop,send,present,whyNotAsk,ask,pending,answer,sync,unshare,shares,unask,reborn,patDog,dreams,spend,next,card,choose,ok,merge,mood,cl};
+return {BIZ,BL,TIER,TN,TX,tier,bizMax,bizVal,bizInc,upCost,openBiz,tendBiz,promoBiz,growBiz,mgrBiz,sellBiz,buyFlat,sellFlat,letInc,income,LET,RT,RWIN,IA,IG,canIA,iaMax,doIA,reply,near,OUT,STAY,unjoint,HID,FT,PLACE,LEAD,RIVAL,BOSS,WIND,TALK,ECHO,GOOD1,BAD1,DOM,wage,sideOf,bias,dine,helpRival,trick,whyNotHop,hop,wayPick,sideJob,go,see,unfriend,oracle,reading,sides,endFling,cutAll,up,shaped,lover,eff,steer,STATS,DEG,STUDY,JOBS,NEED,LIFE,RENT,HOUSE,CARS,FUNDS,ITEMS,TREATS,ACTS,DREAMS,FATES,EV,DATES,ASK,NM,fmt,life,enter,make,note,age,when,maxEn,worth,wealth,mate,love,mine,together,housing,act,whyNotStudy,study,apply,whyNotApply,join,work,upNeed,upOdds,whyNotUp,promote,quit,treat,shop,rent,down,buyHouse,sellHouse,payOff,buyCar,invest,person,want,matchOdds,swipe,talkTo,dateCost,date,say,moveIn,whyNotWed,wed,fate,leave,drop,send,present,whyNotAsk,ask,pending,answer,sync,unshare,shares,unask,reborn,patDog,dreams,spend,next,card,choose,ok,merge,mood,cl};
 })();
 </script>
 
@@ -1609,6 +1839,8 @@ async function hear(c,top,buf){
     if(!Number.isFinite(d.n)||typeof d.k!=='string')return;
     c.seen[t.id]=d.k;
     if(newer(d,t.doc)){t.doc=d;save(t);tellAll(t)}
+    /* written by someone who had not heard the latest: the page may still find news in it */
+    else if(d.k!==t.doc.k&&d.s)t.subs.forEach(f=>f({...snap(t.id,d),metadata:{fromCache:false,hasPendingWrites:false,stale:true}}));
     settle(t);return;
   }
   if(d.id===ME||typeof d.id!=='string')return;
@@ -1661,6 +1893,7 @@ addEventListener('hashchange',()=>{const h=/^#([a-z2-9]{20})$/.exec(location.has
 <script>
 (()=>{
 const {T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,JOBS,WEAR,TALES}=G;
+const VER=8;
 const KEY='island-for-two-home-v2';
 let S=null,me=0,tab='out',pickT=null,pickS=null,modal=null,picks=['gambler','carp'],fresh='',msg='',msgTimer,acted=false,cloudSave=null;
 let net=null,solo=null,lobby=false,seatRole=null,tables=null,tablesOff=null,netErr='',sure='';
@@ -1950,7 +2183,7 @@ function cloudView(){
 }
 
 /* ---- the city ---- */
-let ctab='work',psub='swipe',openP='',askLater='',form={sex:'f',like:'m',face:0,dream:'home'};
+let ctab='work',psub='swipe',openP='',askLater='',wsub='job',msub='play',form={sex:'f',like:'m',face:0,dream:'home'};
 const inCity=()=>!!S&&S.phase==='city';
 const cm=()=>S.city.men[hero()];
 const Y=n=>C.fmt(n);
@@ -2003,14 +2236,20 @@ function bornView(){
   <div class="sec"><b>这辈子的梦想</b><span>实现了还能接着过</span></div><div class="opts">${Object.entries(C.DREAMS).map(([k,d])=>`<button class="opt ${form.dream===k?'sel':''}" data-a="cform" data-v="dream:${k}" aria-pressed="${form.dream===k}"><b>${d.n}</b><span>${d.x}</span></button>`).join('')}</div>
   <div class="btns">${btn('cmake','就这么活','go')}</div>${net?`<div class="btns">${btn('leave','离桌')}</div>`:`<div class="btns">${btn('cswap',`换${G.name(S,1-me)}来`)}</div>`}</div>`;
 }
+function nudge(h,o,w){
+  const a=C.pending(S,w);if(!a)return '';
+  return `<div class="nudge"><p><b>${o.name}问你</b>${askText(a)}</p><div class="btns small">${cb('answer:1','好啊','','go')}${cb('answer:0','不要')}</div></div>`;
+}
+const askWhat=a=>a.k==='date'&&C.OUT[a.p]?`一起去${C.OUT[a.p].n}`:a.k==='stay'&&C.STAY[a.p]?`这个月搬到一块儿住，${C.STAY[a.p].n}`:C.ASK[a.k].n;
+const askText=a=>`${askWhat(a)}，好不好？`;
 const CT=[['work','工作'],['study','提升'],['daily','生活'],['asset','房车'],['money','理财'],['phone','手机']];
 function cityView(){
   const w=hero(),h=cm(),o=C.mate(S,w);if(!h.made)return bornView();
   const J=h.job&&C.JOBS[h.job.t],D=C.dreams(S,w)[h.dream];
   return `<header class="top"><h1>${C.when(h)}</h1><button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">规则</button></header>
-  <div class="hud"><div class="hm">${hmug(h)}</div><div><b class="cash">${Y(h.cash)} 元</b><span>${J?J.l[h.job.l]:'没工作'}，全部身家 ${Y(C.worth(h))}</span><span class="goal">${C.DREAMS[h.dream].n}：${h.won.includes(h.dream)?'实现了':D[1]}</span></div></div>
+  <div class="hud"><div class="hm">${hmug(h)}</div><div><b class="cash">${Y(h.cash)} 元</b><span>${J?J.l[h.job.l]:h.biz.length?'自己当老板':'没工作'}，全部身家 ${Y(C.worth(h))}</span><span class="goal">${C.DREAMS[h.dream].n}：${h.won.includes(h.dream)?'实现了':D[1]}</span></div></div>
   <div class="mts">${meter('心情',h.mood)}${meter('健康',h.hp)}${meter('精力',h.en,`${h.en} / ${Math.max(1,C.maxEn(h))}`,Math.max(1,C.maxEn(h)))}</div>${h.ill?`<p class="ill">${h.ill.n}，还要治 ${h.ill.left} 个月。会好的。</p>`:''}${h.sus>=30&&h.rel?`<p class="ill">${C.lover(h)?'好像有人看见你了。':h.sus>=60?'TA 最近总在看你的手机。':'TA 最近话有点少。'}</p>`:''}
-  <nav class="tabs six">${CT.map(([k,n])=>`<button data-a="ctab" data-v="${k}" class="${ctab===k?'on':''}" aria-pressed="${ctab===k}">${n}</button>`).join('')}</nav>
+  ${nudge(h,o,w)}<nav class="tabs six">${CT.map(([k,n])=>`<button data-a="ctab" data-v="${k}" class="${ctab===k?'on':''}" aria-pressed="${ctab===k}">${n}</button>`).join('')}</nav>
   ${({work:workView,study:studyView,daily:dailyView,asset:assetView,money:moneyView,phone:phoneView})[ctab](h,o,w)}
   <div class="log" aria-live="polite">${h.log.slice(0,3).map(l=>`<p>${l}</p>`).join('')}</div>
   ${net?'':`<div class="btns">${btn('cswap',`换${o.name||G.name(S,1-me)}来过`)}</div>`}
@@ -2029,7 +2268,16 @@ function workView(h){
     <div class="btns small">${cb('dine',`请吃饭 ${Y(300*(h.job.l+1))}`)}${cb('helpR',`帮小${c.rv}一把`)}${cb('trick','使绊子')}${cb('hop','跳槽',C.whyNotHop(h))}</div>
     ${h.job.l<2?'':h.job.way?`<p class="nd ok">${h.job.way==='lead'?'带团队：工资高一成半，操心，裁员先轮到你':'钻技术：业绩涨得快，不跟人抢，不容易被裁'}</p>`:`<p>到岔路口了，选了不能改：</p><div class="opts"><button class="opt" data-a="cdo" data-v="way:lead"><b>带团队</b><span>工资高一成半，每月心情 -1，裁员先轮到你</span></button><button class="opt" data-a="cdo" data-v="way:pro"><b>钻技术</b><span>每次上班业绩多 3，对手抢不了你的位子，不容易被裁</span></button></div>`}</div>`;
   a+=item(`搞副业${h.side?`，${h.side} / 20`:''}`,`花 1 精力，每月进账多 ${Y(h.fate.includes('partner')?340:170)}。长久不管会慢慢缩`,'side','干',h.side>=20?'忙不过来了':h.en<1?'没精力了':'');
-  return `<div class="group">${a}<h3>${h.job?'换一行':'找工作'}<small>面试花 1 精力，换行从头干</small></h3>${Object.entries(C.JOBS).filter(([k])=>!h.job||h.job.t!==k).map(([k,J])=>item(J.n,`${J.x}。${Y(J.p[0])} 起，最高 ${Y(J.p[5])}。看${C.STATS[J.a]}和${C.STATS[J.b]}`,'join:'+k,J.cost?`开张 ${Y(J.cost)}`:`面试 ${Math.round(C.apply(h,k)*100)}%`,C.whyNotApply(h,k))).join('')}${h.job?`<div class="btns small">${btn('cquit',sure==='quit'?'真的不干了？':'辞职',sure==='quit'?'bad':'')}</div>`:''}</div>`;
+  const tabs=`<div class="jobs">${[['job','上班'],['biz',`做生意 ${h.biz.length||''}`],['find',h.job?'换一行':'找工作']].map(([k,n])=>`<button data-a="wsub" data-v="${k}" class="${wsub===k?'on':''}" aria-pressed="${wsub===k}">${n}</button>`).join('')}</div>`;
+  if(wsub==='biz')return `<div class="group">${tabs}${bizView(h)}</div>`;
+  if(wsub==='find')return `<div class="group">${tabs}<small>面试花 1 精力，换行从头干。一共 ${Object.keys(C.JOBS).length} 行。</small>${Object.entries(C.JOBS).filter(([k])=>!h.job||h.job.t!==k).map(([k,J])=>item(J.n,`${J.x}。${Y(J.p[0])} 起，最高 ${Y(J.p[5])}。看${C.STATS[J.a]}和${C.STATS[J.b]}`,'join:'+k,J.cost?`开张 ${Y(J.cost)}`:`面试 ${Math.round(C.apply(h,k)*100)}%`,C.whyNotApply(h,k))).join('')}</div>`;
+  return `<div class="group">${tabs}${a}${h.job?`<div class="btns small">${btn('cquit',sure==='quit'?'真的不干了？':'辞职',sure==='quit'?'bad':'')}</div>`:`<div class="btns">${btn('wsub','去找工作','go',false,'find')}${btn('wsub','去做生意','',false,'biz')}</div>`}</div>`;
+}
+function bizView(h){
+  const max=C.bizMax(h),off=h.joint?.8:1;
+  return `${h.biz.length?h.biz.map(b=>{const B=C.BIZ[b.k],up=C.upCost(b);return `<div class="card"><h3>${b.nm}</h3><p>${B.n}，第 ${b.l+1} / 5 级，每月大约进账 <b class="got">${Y(C.bizInc(S,h,b))}</b></p><div class="rungs">${[0,1,2,3,4].map(i=>`<i class="${i<=b.l?'y':''}"></i>`).join('')}</div>${meter('口碑',b.q)}<div class="btns small">${cb('tendBiz:'+b.k,'去店里忙',h.en<1||b.q>=98?'x':'')}${cb('promoBiz:'+b.k,b.ad?'打过广告了':`打广告 ${Y(Math.round(B.i*C.BL[b.l]*.35))}`,b.ad?'x':'')}${b.l<4?cb('growBiz:'+b.k,`扩一级 ${Y(up)}`,b.q<55||h.cash<up?'x':'',b.q>=55&&h.cash>=up?'go':''):''}${cb('mgrBiz:'+b.k,b.mgr?'辞掉店长':'请店长')}${btn('csellb',sure==='b'+b.k?'真的转？':`转让 ${Y(C.bizVal(b))}`,sure==='b'+b.k?'bad':'',false,b.k)}</div></div>`}).join(''):'<p class="empty">还没有自己的生意。上班的同时也能开。</p>'}
+  <small>口碑每月会掉，去店里忙（1 精力）或打广告能涨，55 以上才能扩。请店长分走两成，口碑就不用你管了。</small>
+  <h3>开一家<small>现在能管 ${max} 家${h.joint?'，合伙价打八折':''}</small></h3>${Object.entries(C.BIZ).filter(([k])=>!h.biz.some(b=>b.k===k)).map(([k,B])=>{const n=Math.round(B.c*off);return item(B.n,`本钱 ${Y(n)}，每月大约 ${Y(B.i)}，看${C.STATS[B.a]}${B.x?`。${B.x}`:''}`,'openBiz:'+k,'开',h.biz.length>=max?'管不过来了':h.cash<n?`还差 ${Y(n-h.cash)}`:h.en<1?'没精力了':'')}).join('')}`;
 }
 const eff=a=>`${a.x}，${a.c?Y(a.c)+' 元':'不花钱'}`;
 function studyView(h){
@@ -2048,12 +2296,17 @@ function assetView(h,o,w){
   const H=C.housing(S,w),v=h.own?C.HOUSE[h.own.k].p*h.idx:0;
   return `<div class="group"><div class="card"><h3>现在住${H.n}</h3><p>每月 ${Y(H.c)} 元，心情 ${H.m>=0?'+':''}${H.m}</p>${h.own?`<p>房子现在值 ${Y(v)}，还欠银行 ${Y(h.own.debt)}</p><div class="btns">${h.own.debt>0?cb('payOff','提前还贷'):''}${btn('csell',sure==='sell'?'真的卖？':'卖房',sure==='sell'?'bad':'')}</div>`:''}</div>
   ${h.own?'':`<h3>租房<small>搬家要一个月押金</small></h3>${C.RENT.map((r,i)=>item(r.n,`每月 ${Y(r.c)} 元，心情 ${r.m>0?'+':''}${r.m}`,'rent:'+i,'搬',h.cash<r.c?'钱不够':'','',h.rent===i?'住着':'')).join('')}`}
-  <h3>买房<small>首付三成，房价比刚来时${h.idx>=1?'涨':'跌'}了 ${Math.abs(Math.round((h.idx-1)*100))}%</small></h3>${C.HOUSE.map((r,i)=>{const d=C.down(h,i),p=Math.round((r.p*h.idx-d)*.0049);return item(r.n,`总价 ${Y(r.p*h.idx)}，首付 ${Y(d)}，月供 ${Y(p)}，心情 +${r.m}`,'house:'+i,'买',h.own?'先把手上这套卖了':!h.job?'要有工作才能贷款':p>C.wage(h)*.6?'工资不够还月供':h.cash<d?'首付不够':'','',h.own&&h.own.k===i?'你家':'')}).join('')}
+  <h3>买房<small>首付三成，房价比刚来时${h.idx>=1?'涨':'跌'}了 ${Math.abs(Math.round((h.idx-1)*100))}%</small></h3>${C.HOUSE.map((r,i)=>{const d=C.down(h,i),p=Math.round((r.p*h.idx-d)*.0049);return item(r.n,`总价 ${Y(r.p*h.idx)}，首付 ${Y(d)}，月供 ${Y(p)}，心情 +${r.m}`,'house:'+i,'买',h.own?'先把手上这套卖了':!h.job&&!h.biz.length?'要有收入才能贷款':p>(C.income(S,h)-C.sideOf(h))*.6?'挣得不够还月供':h.cash<d?'首付不够':'','',h.own&&h.own.k===i?'你家':'')}).join('')}
+  <h3>买来收租<small>全款，最多 6 套，跟着房价涨跌</small></h3>${h.flats.map((k,i)=>item(C.HOUSE[k].n,`每月收租 ${Y(C.HOUSE[k].p*h.idx*C.LET)}，现在值 ${Y(C.HOUSE[k].p*h.idx)}`,'sellFlat:'+i,'卖','')).join('')}${C.HOUSE.map((r,i)=>item(`再买一套${r.n}`,`${Y(r.p*h.idx)}，每月收租 ${Y(r.p*h.idx*C.LET)}`,'buyFlat:'+i,'买',h.flats.length>5?'六套够了':h.cash<r.p*h.idx?'钱不够全款':'')).join('')}
   <h3>买车<small>旧车能抵六折</small></h3>${C.CARS.map((r,i)=>{const p=r.p-(h.car>=0?Math.round(C.CARS[h.car].p*.6):0);return item(r.n,`${Y(r.p)} 元，每月养车 ${Y(r.c)}，心情 +${r.m}${r.en?'，每月精力 +1':''}`,'car:'+i,'买',h.cash<p?'钱不够':'','',h.car===i?'开着':'')}).join('')}</div>`;
+}
+function tierCard(h){
+  const t=C.tier(h),v=C.worth(h),nx=C.TIER[t],from=t?C.TIER[t-1]:0;
+  return `<div class="card"><h3>${C.TN[t]}</h3><p>全部身家 ${Y(v)}</p>${nx?meter('下一档',Math.max(0,v-from),Y(nx),nx-from):''}${C.TX.map((x,i)=>!i?(t?'':`<p>${x}</p>`):i<=t?`<p class="nd ok">${i>1?x.replace('再加：',''):x}</p>`:i===t+1&&t?`<p class="nd">下一档${x}</p>`:'').join('')}</div>`;
 }
 function moneyView(h,o,w){
   const L=C.LIFE[h.life],H=C.housing(S,w),J=h.job&&C.JOBS[h.job.t];
-  return `<div class="group"><div class="card"><h3>每月大概</h3><p>进：${J?`工资 ${Y(C.wage(h))}`:'没有工资'}${h.side?`，副业 ${Y(C.sideOf(h))}`:''}</p><p>出：吃喝 ${Y(L.c)}，${H.n} ${Y(H.c)}${h.car>=0?`，养车 ${Y(C.CARS[h.car].c)}`:''}${h.ins?'，保险 380':''}${h.ill?`，治病 ${Y(h.ill.c*(h.ins?.2:1))}`:''}</p>${h.cash<0?'<p class="lk">欠着钱，每月多还 1.2% 利息。欠过 3 万会强制还债。</p>':''}</div>
+  return `<div class="group">${tierCard(h)}<div class="card"><h3>每月大概</h3><p>进：${J?`工资 ${Y(C.wage(h))}`:'没有工资'}${h.side?`，副业 ${Y(C.sideOf(h))}`:''}${h.biz.length?`，生意 ${Y(h.biz.reduce((a,b)=>a+C.bizInc(S,h,b),0))}`:''}${h.flats.length?`，收租 ${Y(C.letInc(h))}`:''}</p><p>出：吃喝 ${Y(L.c)}，${H.n} ${Y(H.c)}${h.car>=0?`，养车 ${Y(C.CARS[h.car].c)}`:''}${h.ins?'，保险 380':''}${h.ill?`，治病 ${Y(h.ill.c*(h.ins?.2:1))}`:''}</p>${h.cash<0?'<p class="lk">欠着钱，每月多还 1.2% 利息。欠过 3 万会强制还债。</p>':''}</div>
   ${item('保险','每月 380。生大病报八成，住院只花 800。病了再买就不收了','ins',h.ins?'退掉':'买',h.ill&&!h.ins?'已经病了':'')}
   <h3>投资<small>每月一涨跌，最多 12%，只会亏本金，不会欠债</small></h3>${Object.entries(C.FUNDS).map(([k,F])=>{const v=h.inv[k]*h.px[k],g=v-h.cost[k];return `<div class="card"><h3>${F.n}</h3><p>${F.x}</p><p>${v>=1?`手上 ${Y(v)} 元，${g>=0?'赚':'亏'}了 ${Y(Math.abs(g))}`:'还没买'}</p><div class="btns small">${cb('inv:'+k+':.25','买 1/4 存款')}${cb('inv:'+k+':.5','买一半')}${v>=1?cb('inv:'+k+':-.5','卖一半')+cb('inv:'+k+':-1','全卖'):''}</div></div>`}).join('')}
   <h3>梦想</h3>${Object.entries(C.dreams(S,w)).map(([k,[,x]])=>`<p class="nd ${h.won.includes(k)?'ok':''}"><b>${C.DREAMS[k].n}</b>${h.dream===k?'（你选的）':''} ${h.won.includes(k)?'实现了':C.DREAMS[k].x+'。'+x}</p>`).join('')}
@@ -2065,8 +2318,11 @@ function phoneView(h,o,w){
   const body=psub==='swipe'?(h.swipes>0&&p?`<div class="deckp"><div class="swipe" id="swipe"><div class="pic">${pmug(p)}<i class="yes">喜欢</i><i class="nope">算了</i></div><div class="inf"><b>${p.n}，${p.a}</b><span>${p.j}，月薪 ${Y(p.pay)}</span><p>${p.bio}</p><div class="chips">${p.tag.map(t=>`<span>${t}</span>`).join('')}</div></div></div></div>
     <div class="sw">${cb('swipe:0','左滑，算了')}${cb('swipe:1','右滑，喜欢','','go')}</div><small>右滑配对率 ${odds}%，看颜值和口才。今天还能刷 ${h.swipes} 个。</small>`:'<p class="empty">这个月附近的人刷完了。下个月再来。</p>')
   :psub==='mate'?mateView(h,o,w):psub==='friend'?friendView(h)
-  :h.people.length?h.people.map(q=>chatRow(h,q)).join(''):'<p class="empty">还没有配对。去滑一滑。</p>';
+  :(h.people.length?h.people.map(q=>chatRow(h,q)).join(''):'<p class="empty">还没有配对。去滑一滑。</p>')+storyList(h);
   return `<div class="phone"><div class="ph"><b>左右</b><span>${h.rel?(h.rel.w==='mate'?o.name:(C.mine(h)||{}).n)+'，'+stName[h.rel.st]:'单身'}</span></div><div class="jobs four">${[['swipe','滑一滑'],['chat',`聊天 ${h.people.length||''}`],['friend','朋友'],['mate',(o.name||G.name(S,1-w))+(ap?' ●':'')]].map(([k,n])=>`<button data-a="psub" data-v="${k}" class="${psub===k?'on':''}" aria-pressed="${psub===k}">${n}</button>`).join('')}</div>${body}</div>`;
+}
+function storyList(h){
+  return `<h3>长故事 ${h.rtw.length} / ${Object.keys(C.RT).length}</h3><small>有些人不在软件上，会自己走进你的日子。每段四回，要好感够了才有下一回，最后一回选错就散了。</small>${h.rtw.map(k=>`<p class="nd ok"><b>${C.RT[k].n}</b> ${C.RWIN[k]}</p>`).join('')}`;
 }
 function friendView(h){
   return `${h.friends.length?h.friends.map(x=>`<div class="cr"><div class="crh"><span class="av">${mug(x.g,x.face,x.n.charCodeAt(0)%6)}</span><span><b>${x.n}</b><small>${x.j}${x.bond>=60?`，${C.FT[x.ty].n}`:'，还看不透'}</small></span></div>${meter('交情',x.bond)}<div class="btns small">${cb('see:'+x.id,x.seen?'这个月见过了':'吃烧烤 100',x.seen?'x':'')}${cb('unfriend:'+x.id,'不来往了')}</div></div>`).join(''):'<p class="empty">还没有朋友。一个朋友都没有，每月心情 -2。</p>'}
@@ -2077,40 +2333,51 @@ function friendView(h){
 function chatRow(h,p){
   const r=h.rel&&h.rel.id===p.id,on=openP===p.id;
   const wd=r?C.whyNotWed(h):'';
-  return `<div class="cr"><button class="crh" data-a="cperson" data-v="${p.id}" aria-expanded="${on}"><span class="av">${pmug(p)}</span><span><b>${p.n}${r?`（${stName[h.rel.st]}）`:p.side?'（地下情）':''}</b><small>${p.a} 岁，${p.j}，月薪 ${Y(p.pay)}${p.known?`，${C.HID[p.hid].n}`:''}</small></span></button>${meter('好感',p.love)}${r?meter('信任',p.trust):''}
+  return `<div class="cr"><button class="crh" data-a="cperson" data-v="${p.id}" aria-expanded="${on}"><span class="av">${pmug(p)}</span><span><b>${p.n}${r?`（${stName[h.rel.st]}）`:p.side?'（地下情）':''}</b><small>${p.rt?`${C.RT[p.rt].tag}，${p.ch>3?'故事走完了':`第 ${p.ch} / 4 回`}。`:''}${p.a} 岁，${p.j}，月薪 ${Y(p.pay)}${p.known?`，${C.HID[p.hid].n}`:''}</small></span></button>${meter('好感',p.love)}${r?meter('信任',p.trust):''}
   ${on?`<div class="btns small">${p.talked?cb('talk:'+p.id+':0','这个月聊过了','x'):C.TALK.map((t,i)=>cb(`talk:${p.id}:${i}`,t)).join('')}${C.DATES.map((d,i)=>cb(`date:${p.id}:${i}`,`${d.n} ${Y(C.dateCost(h,i))}`,p.dated?'x':'')).join('')}</div>
   ${r?`${p.d.length&&h.rel.st!=='wed'?`<p>TA 家的要求：</p>${p.d.map(d=>{const [t,ok]=C.want(h,d);return `<p class="nd ${ok?'ok':''}">${t}</p>`}).join('')}`:''}${h.rel.st!=='wed'?`<p>${h.sex==='m'?`彩礼加婚礼 ${Y(p.gift+30000)} 元`:`TA 家会给 ${Y(p.gift)} 元`}</p>`:''}<div class="btns small">${h.rel.st==='love'?cb('movein:'+p.id,'搬到一起住',p.love<62?'x':''):''}${h.rel.st!=='wed'?cb('wed','结婚',wd,wd?'':'go'):''}${btn('cleave',sure==='leave'?(h.rel.st==='wed'?`真的离？分走${h.sex==='m'?'四':'两'}成存款`:'真的分？'):h.rel.st==='wed'?'离婚':'分手',sure==='leave'?'bad':'')}</div>`
   :`<div class="btns small">${(p.side?'':cb('say:'+p.id,h.rel?'偷偷在一起':'表白',p.love<40?'x':'',p.love>=40&&!h.rel?'go':''))}${cb('drop:'+p.id,p.side?'断了':'删掉')}</div>`}`:''}</div>`;
 }
 function mateView(h,o,w){
-  if(!o.made)return `<p class="empty">${G.name(S,1-w)}还没进城。等 TA 建好人物，就能约饭、合租、转账。</p>`;
-  const J=o.job&&C.JOBS[o.job.t],ap=C.pending(S,w),oh=C.housing(S,1-w);
-  return `<div class="cr"><div class="crh"><span class="av">${hmug(o)}</span><span><b>${o.name}</b><small>${C.when(o)}，${J?J.l[o.job.l]:'没工作'}，住${oh.n}${o.rel&&o.rel.w==='npc'&&C.mine(o)?`，对象是${C.mine(o).n}`:''}</small></span></div>${meter('默契',C.love(S))}
-  <p class="lg">${o.log[0]||''}</p>${ap?`<p><b>${o.name}问你：${C.ASK[ap.k].n}？</b></p><div class="btns">${cb('answer:1','好啊','','go')}${cb('answer:0','不要')}</div>`:''}
-  <h3>${h.met?'这个月约过了':'这个月怎么过'}</h3><div class="btns">${cb('ask:date','约会',C.whyNotAsk(S,w,'date'),h.met?'':'go')}${cb('ask:stay','一起过一个月',C.whyNotAsk(S,w,'stay'),h.met?'':'go')}</div><small>每月能约一次，花 1 精力和 200 元，要 TA 点头。${h.rel&&!C.lover(h)?'你有对象，跟 TA 走太近会惹人起疑。':''}</small>
-  <div class="btns small">${cb('present','送礼物 300')}${cb('send:1000','转 1000')}${cb('send:10000','转 1 万')}</div>
-  ${C.shares(h)?`<p>你们住在一起。</p>`:''}${h.fling?'<p>你俩偷偷在一起，谁也不知道。大概。</p>':''}<div class="btns small">${Object.entries(C.ASK).filter(([k])=>k!=='date'&&k!=='stay'&&(k!=='secret'||h.rel||o.rel)).map(([k,a])=>{const no=C.whyNotAsk(S,w,k);return cb('ask:'+k,`问 TA：${a.n}`,no)}).join('')}</div>${h.ask?`<p>你问了「${C.ASK[h.ask.k].n}」，等 TA 回。</p>${h.ask.k!=='wed'?`<div class="btns small">${cb('unask','算了，不问了')}</div>`:''}`:''}
-  <div class="btns small">${h.share?cb('unshare','搬出去'):''}${h.fling?cb('endFling','断了吧'):''}${h.rel&&h.rel.w==='mate'?btn('cleave',sure==='leave'?'真的？':h.rel.st==='wed'?'离婚':'分手',sure==='leave'?'bad':''):''}</div><small>合租房租减半。当朋友、当室友、当对象都行，默契到 30 能在一起，到 75 能结婚。有对象还想往前走，25 就能，后果自负。</small></div>`;
+  if(!o.made)return `<p class="empty">${G.name(S,1-w)}还没进城。等 TA 建好人物，就能互动、约会、合伙。</p>`;
+  const J=o.job&&C.JOBS[o.job.t],oh=C.housing(S,1-w),left=Math.max(0,C.iaMax(h)-h.iaN);
+  const act=(k,A)=>{const no=C.canIA(h,k),did=h.iaD.includes(k);return `<button data-a="cdo" data-v="ia:${k}" class="${no||did||left<1||h.cash<A.c?'dim':''}"><b>${A.n}</b><span>${did?'做过了':A.c?`${A.c} 元`:'不花钱'}</span></button>`};
+  const pick2=(k,L)=>Object.entries(L).map(([p,P])=>{const no=C.whyNotAsk(S,w,k,p);return `<button data-a="cdo" data-v="ask:${k}:${p}" class="${no?'dim':''}"><b>${P.n}</b><span>${k==='date'?`${P.c} 元，`:''}默契 +${P.cp}</span></button>`}).join('');
+  const body=msub==='out'?`<small>${h.met?'这个月约过了，下个月再来。':'每个月能约一次，花 1 精力，要 TA 点头。'}${h.rel&&!C.lover(h)?'你有对象，跟 TA 走太近会惹人起疑。':''}</small><h3>约会</h3><div class="tiles">${pick2('date',C.OUT)}</div><h3>一起过一个月<small>200 元，房租对半</small></h3><div class="tiles">${pick2('stay',C.STAY)}</div>`
+  :msub==='tie'?`${C.shares(h)?'<p>你们住在一起。</p>':''}${h.joint?'<p>你们是合伙人，开店便宜两成，收入多一成半。</p>':''}${h.fling?'<p>你俩偷偷在一起，谁也不知道。大概。</p>':''}<div class="btns small">${Object.keys(C.ASK).filter(k=>k!=='date'&&k!=='stay'&&(k!=='secret'||h.rel||o.rel)).map(k=>cb('ask:'+k,`问 TA：${C.ASK[k].n}`,C.whyNotAsk(S,w,k))).join('')}</div>
+    <div class="btns small">${cb('present','送礼物 300')}${cb('send:1000','转 1000')}${cb('send:10000','转 1 万')}${cb('send:100000','转 10 万')}</div>
+    <div class="btns small">${h.share?cb('unshare','搬出去'):''}${h.joint?cb('unjoint','散伙'):''}${h.fling?cb('endFling','断了吧'):''}${h.rel&&h.rel.w==='mate'?btn('cleave',sure==='leave'?'真的？':h.rel.st==='wed'?'离婚':'分手',sure==='leave'?'bad':''):''}</div><small>默契到 15 能合伙，30 能在一起，75 能结婚。有对象还想往前走，25 就能，后果自负。</small>`
+  :`<small>不花精力，这个月还能 ${left} 次。TA 手机上会弹出来，选了怎么回你，你这边也能看见。</small>${Object.entries(C.IG).map(([g,n])=>{const L=Object.entries(C.IA).filter(([,A])=>A.g===g),no=C.canIA(h,L[0][0]);return `<h3>${n}<small>${no}</small></h3><div class="tiles">${L.map(([k,A])=>act(k,A)).join('')}</div>`}).join('')}`;
+  return `<div class="cr"><div class="crh"><span class="av">${hmug(o)}</span><span><b>${o.name}</b><small>${C.when(o)}，${J?J.l[o.job.l]:o.biz.length?'自己当老板':'没工作'}，住${oh.n}${o.rel&&o.rel.w==='npc'&&C.mine(o)?`，对象是${C.mine(o).n}`:''}</small></span></div>${meter('默契',C.love(S))}
+  <p class="lg">${o.log[0]||''}</p>${h.ask?`<p>你问了「${askWhat(h.ask)}」，等 TA 回。</p>${h.ask.k!=='wed'?`<div class="btns small">${cb('unask','算了，不问了')}</div>`:''}`:''}
+  <div class="jobs">${[['play','互动'],['out','约 TA'],['tie','关系']].map(([k,n])=>`<button data-a="msub" data-v="${k}" class="${msub===k?'on':''}" aria-pressed="${msub===k}">${n}</button>`).join('')}</div>${body}</div>`;
+}
+function mailView(h,o){
+  const b=h.box[0],A=C.IA[b.k];
+  if(b.r!==undefined)return box('回你了',`<h2>${o.name}回你了</h2><div class="hm big">${hmug(o)}</div><p class="lg">你：${A.n}</p><p class="say">${A.r[b.r][1]}</p>${b.g?`<p class="got">${b.g}</p>`:''}<div class="btns">${btn('cmail','嘿嘿','go',false,'0')}</div>`);
+  return box('找你来了',`<h2>${o.name}：${A.n}</h2><div class="hm big">${hmug(o)}</div><p class="say">${A.x}</p><div class="opts">${A.r.map((r,i)=>`<button class="opt" data-a="cmail" data-v="${i}"><b>${r[0]}</b></button>`).join('')}</div>`);
 }
 function monthView(h){
-  const b=h.bill,e=C.card(h);if(!b)return box('有件事',`<div class="ev"><div><p>${e.x}</p></div></div><div class="opts">${e.o.map((o,i)=>`<button class="opt" data-a="cpick" data-v="${i}"><b>${o.t}</b></button>`).join('')}</div>`);
+  const b=h.bill,e=C.card(h),p=e&&e.rt&&h.people.find(x=>x.id===e.rt),top=e&&e.tag?`<p class="tagx rt">${e.tag}</p>${p?`<div class="hm big">${pmug(p)}</div>`:''}`:'';if(!b)return box('有件事',`${top}<div class="ev"><div><p>${e.x}</p></div></div><div class="opts">${e.o.map((o,i)=>`<button class="opt" data-a="cpick" data-v="${i}"><b>${o.t}</b></button>`).join('')}</div>`);
   return box('这个月',`<h2>${C.when(h)}</h2>${b.tag?`<p class="tagx ${b.tag==='倒大霉'?'bad':''}">${b.tag}</p>`:''}<p class="say">上个月${b.t>=0?'剩下':'亏了'} <b class="got">${Y(Math.abs(b.t))}</b> 元</p><ul class="bill">${b.l.map(([n,v])=>`<li><span>${n}</span><b class="${v<0?'':'up'}">${v>0?'+':''}${Y(v)}</b></li>`).join('')}${b.mk.map(([n,r])=>`<li><span>${n}</span><b class="${r<0?'':'up'}">${r>0?'+':''}${(r*100).toFixed(1)}%</b></li>`).join('')}</ul>${b.n.map(t=>`<div class="pot">${t}</div>`).join('')}
-  ${e?`<div class="ev"><div><p>${e.x}</p></div></div><div class="opts">${e.o.map((o,i)=>`<button class="opt" data-a="cpick" data-v="${i}"><b>${o.t}</b></button>`).join('')}</div>`:`<div class="btns">${btn('cbill','开始这个月','go')}</div>`}`);
+  ${e?`${top}<div class="ev"><div><p>${e.x}</p></div></div><div class="opts">${e.o.map((o,i)=>`<button class="opt" data-a="cpick" data-v="${i}"><b>${o.t}</b></button>`).join('')}</div>`:`<div class="btns">${btn('cbill','开始这个月','go')}</div>`}`);
 }
 function cityOver(){
   const w=hero(),h=cm(),o=C.mate(S,w);if(!h.made)return '';
-  if(h.cele)return box('大事',`<h2>${h.cele.n}</h2><div class="hm big">${hmug(h)}</div><p class="say">${h.cele.x}</p>${h.cele.big?'<p>日子还长，想接着过就接着过，想换个活法，去规则里重新投胎。</p>':''}<div class="btns">${btn('ccele','真好','go')}</div>`);
+  if(h.cele)return box('大事',`<h2>${h.cele.n}</h2><div class="hm big">${hmug(h)}</div><p class="say">${h.cele.x}</p>${h.cele.g?`<p class="got">${h.cele.g}</p>`:''}${h.cele.big?'<p>日子还长，想接着过就接着过，想换个活法，去规则里重新投胎。</p>':''}<div class="btns">${btn('ccele','真好','go')}</div>`);
   if(h.draw)return box('改命',`<h2>改命牌</h2><p class="say">日子要拐个弯。挑一张，跟你一辈子。</p><div class="opts">${h.draw.map(k=>`<button class="opt" data-a="cdo" data-v="fate:${k}"><b>${C.FATES[k].n}</b><span>${C.FATES[k].x}</span></button>`).join('')}</div>`);
   if(h.bill||C.card(h))return monthView(h);
-  const a=C.pending(S,w);if(a&&a.id!==askLater)return box('有人问你',`<h2>${o.name}问你</h2><div class="hm big">${hmug(o)}</div><p class="say">${C.ASK[a.k].n}？${C.ASK[a.k].x}。${h.rel&&!C.lover(h)&&['date','stay','secret'].includes(a.k)?'你可是有对象的人。':''}</p><div class="btns">${cb('answer:1','好啊','','go')}${cb('answer:0','不要')}${btn('clater','等会儿说')}</div>`);
+  const a=C.pending(S,w);if(a&&a.id!==askLater)return box('有人问你',`<h2>${o.name}问你</h2><div class="hm big">${hmug(o)}</div><p class="say">${askText(a)}</p><p>${C.ASK[a.k].x}。${h.rel&&!C.lover(h)&&['date','stay','secret'].includes(a.k)?'你可是有对象的人。':''}</p><div class="btns">${cb('answer:1','好啊','','go')}${cb('answer:0','不要')}${btn('clater','等会儿说')}</div>`);
+  if(h.box.length&&o.made)return mailView(h,o);
   return '';
 }
 function cityRules(){
   return box('规则',`<h2>城里的规则</h2><h3>各过各的</h3><ul><li>两个人各有各的日历，不用轮流，不用等。想快就快，想慢就慢。</li><li>每个月有几点精力，上班、学习、约会都要花。上了班每月少 1 点。身体好、有车、心情健康都在线，精力就多。</li></ul>
   <h3>冥冥之中</h3><ul><li>你做的每个选择都会记下来，变成你的脾气：心软还是心狠，胆大还是求稳，实在还是圆滑。</li><li>事业、桃花、朋友、钱，四样运气各自喜欢不同脾气的人，每过一岁悄悄变一点。做好人不一定有好报，做坏人也是。</li><li>有些事当时没什么，过几个月会自己找上门。结果一半看脾气，一半看运气。</li><li>每个月有百分之一走大运，百分之一倒大霉。大病能治好，不会死人，就是费钱费心。</li></ul>
-  <h3>工作</h3><ul><li>上头的好感、对手的进度都影响升职。处满四个月，能摸清上头的脾气。</li><li>升到第三级要选：带团队，或者钻技术。</li><li>六条线，每条六级。升职要数值、业绩、工龄，高级别还要文凭，最后还得掷一把。</li><li>业绩每月掉 2 点，不干活就往下滑。心情低于 20，干活效率减半。</li></ul>
-  <h3>钱</h3><ul><li>房租、吃喝、养车每月自动扣。买房首付三成，月供不能超过工资六成。</li><li>投资一个月最多涨跌 12%，只会亏掉放进去的钱。</li><li>欠过 3 万会强制还债，还不上爸妈来填。破不了产，就是丢人。</li></ul>
-  <h3>谈恋爱</h3><ul><li>手机里左滑右滑，配上了去聊天约会。好感 40 能表白，62 能同居，够高能结婚。几个月不理，人就跑了。</li><li>女生配对容易，约会花得少，还常收礼。男生配对难，花得多，结婚要过 TA 家的要求。</li><li>聊天有三种聊法，每个人吃的不一样，熟了以后还会变。每个人都藏着一件事，处久了才知道。</li><li>有对象还跟别人走得近，会被起疑，疑心重了就会被当面问。</li><li>朋友交情到 75 会交心，也能改命，最多两张。</li><li>你和一起玩的那位，每个月能约一次：约会，或者一起过一个月。</li><li>也可以跟对方合租、在一起、结婚，要 TA 在自己手机上点头。</li><li>结婚能抽一张改命牌，一直有用，最多两张。</li></ul>
+  <h3>工作</h3><ul><li>上头的好感、对手的进度都影响升职。处满四个月，能摸清上头的脾气。</li><li>升到第三级要选：带团队，或者钻技术。</li><li>十四条线，每条六级。升职要数值、业绩、工龄，高级别还要文凭，最后还得掷一把。</li><li>业绩每月掉 2 点，不干活就往下滑。心情低于 20，干活效率减半。</li></ul>
+  <h3>做生意</h3><ul><li>十四种生意，从三千的地摊到五百万的投资公司，每种能做到五级。上着班也能开。</li><li>口碑管收入，忙一忙、打打广告就涨。跟另一位合伙，开店便宜两成，收入多一成半。</li></ul>
+  <h3>钱</h3><ul><li>越有钱越好挣：身家到 10 万、50 万、200 万、1000 万、5000 万各上一个台阶，利息、投资、生意、升职、配对、学东西、身体、精力都跟着变好。</li><li>有闲钱能全款买房收租，最多 6 套。</li><li>房租、吃喝、养车每月自动扣。买房首付三成，月供不能超过收入六成。</li><li>投资一个月最多涨跌 12%，只会亏掉放进去的钱。</li><li>欠过 3 万会强制还债，还不上爸妈来填。破不了产，就是丢人。</li></ul>
+  <h3>谈恋爱</h3><ul><li>手机里左滑右滑，配上了去聊天约会。好感 40 能表白，62 能同居，够高能结婚。几个月不理，人就跑了。</li><li>女生配对容易，约会花得少，还常收礼。男生配对难，花得多，结婚要过 TA 家的要求。</li><li>聊天有三种聊法，每个人吃的不一样，熟了以后还会变。每个人都藏着一件事，处久了才知道。</li><li>有对象还跟别人走得近，会被起疑，疑心重了就会被当面问。</li><li>朋友交情到 75 会交心，也能改命，最多两张。</li><li>有十段长故事，人会自己走进你的日子，每段四回。</li><li>你和一起玩的那位：每个月能闹 4 次，住一起、在一起了次数更多，花样也更多。还能约一次，约会或者一起过一个月。</li><li>也可以跟对方合租、在一起、结婚，要 TA 在自己手机上点头。</li><li>结婚能抽一张改命牌，一直有用，最多两张。</li></ul>
   <div class="btns">${btn('creborn',sure==='reborn'?'真的？这辈子就没了':'重新投胎',sure==='reborn'?'bad':'')}${btn('cisland',sure==='island'?'真的？两个人的城里生活都没了':'回岛上开新局',sure==='island'?'bad':'')}</div><div class="btns">${btn('close','看完了','go')}</div>`);
 }
 const DO={
@@ -2119,13 +2386,14 @@ const DO={
   dine:h=>C.dine(h),helpR:h=>C.helpRival(h),trick:h=>C.trick(h),hop:h=>C.hop(h),way:(h,w,k)=>C.wayPick(h,k),side:h=>C.sideJob(h),go:(h,w,k)=>C.go(h,k),see:(h,w,id)=>C.see(h,id),unfriend:(h,w,id)=>C.unfriend(h,id),oracle:h=>C.oracle(h),endFling:h=>C.endFling(h),
   ins:h=>{if(h.ill&&!h.ins)return '病了再买，人家不收';h.ins=!h.ins;return ''},
   talk:(h,w,id,k)=>C.talkTo(h,id,+k||0),date:(h,w,id,k)=>C.date(h,id,+k),say:(h,w,id)=>C.say(h,id),movein:(h,w,id)=>C.moveIn(h,id),wed:h=>C.wed(h),drop:(h,w,id)=>C.drop(h,id),fate:(h,w,k)=>C.fate(h,k),
-  present:(h,w)=>C.present(S,w),send:(h,w,n)=>C.send(S,w,+n),ask:(h,w,k)=>C.ask(S,w,k),answer:(h,w,y)=>C.answer(S,w,y==='1'),unask:h=>C.unask(h),unshare:h=>C.unshare(h),
+  present:(h,w)=>C.present(S,w),send:(h,w,n)=>C.send(S,w,+n),ask:(h,w,k,p)=>C.ask(S,w,k,p),unjoint:h=>C.unjoint(h),ia:(h,w,k)=>C.doIA(S,w,k),
+  openBiz:(h,w,k)=>C.openBiz(h,k),tendBiz:(h,w,k)=>C.tendBiz(h,k),promoBiz:(h,w,k)=>C.promoBiz(h,k),growBiz:(h,w,k)=>C.growBiz(h,k),mgrBiz:(h,w,k)=>C.mgrBiz(h,k),buyFlat:(h,w,k)=>C.buyFlat(h,+k),sellFlat:(h,w,i)=>C.sellFlat(h,+i),answer:(h,w,y)=>C.answer(S,w,y==='1'),unask:h=>C.unask(h),unshare:h=>C.unshare(h),
   swipe:(h,w,y)=>{const r=C.swipe(h,y==='1');if(r.no)return r.no;if(r.hit){openP=r.hit.id;tell(`和${r.hit.n}配对了，去聊天`)}else if(r.miss)tell(`${r.miss}没滑你`);return ''},
 };
 const twice=(k,go)=>{if(sure!==k){sure=k;return}sure='';go()};
 const cityActs={
   cdo(v){const [f,...a]=v.split(':'),h=cm(),was=h.log[0];sure='';const no=DO[f](h,hero(),...a);if(no)tell(no);else if(h.log[0]!==was&&f!=='next'&&f!=='swipe')tell(h.log[0]);if(f==='talk'||f==='date')openP=a[0]},
-  ctab(v){ctab=v;sure=''},psub(v){psub=v;sure=''},cperson(v){openP=openP===v?'':v;sure=''},cform(v){const [k,x]=v.split(':');form[k]=k==='face'?+x:x},
+  ctab(v){ctab=v;sure=''},psub(v){psub=v;sure=''},wsub(v){wsub=v;sure=''},msub(v){msub=v;sure=''},cmail(v){const r=C.reply(S,hero(),+v);if(r&&r.got)tell(r.got)},csellb(v){twice('b'+v,()=>{C.sellBiz(cm(),v);tell(cm().log[0])})},cperson(v){openP=openP===v?'':v;sure=''},cform(v){const [k,x]=v.split(':');form[k]=k==='face'?+x:x},
   cmake(){const n=G.tidy(draft);if(!n)return tell('先起个名字');C.make(cm(),{...form,name:n});draft='';ctab='work';setTimeout(()=>scrollTo(0,0),0)},
   cswap(){me=1-me;sure=''},cpat(v){const no=C.patDog(cm(),S.pets[+v].name);if(no)tell(no);else{wag=+v}},
   cpick(v){const r=C.choose(cm(),+v);if(r)tell(r.r+(r.got?`（${r.got}）`:''))},cbill(){cm().bill=null},ccele(){cm().cele=null},clater(){const a=C.pending(S,hero());askLater=a?a.id:''},
@@ -2315,14 +2583,15 @@ function hear(N,q){
     leaveTable();netErr='这桌已经收掉了。';return render();
   }
   seats({[N.id]:N.seat,last:{id:N.id,seat:N.seat}});
+  if(q.metadata&&q.metadata.stale){if(inCity()&&d.st==='play')mend(N,d);return}
   if(d.st==='wait'){N.wait=true;netErr='';return render()}
   if(q.metadata&&q.metadata.hasPendingWrites)return;
-  N.last=d;if(!N.sending&&!N.dirty)adopt(N);
+  if(N.sending||N.dirty){if(inCity()&&d.st==='play')mend(N,d);N.last=d}else{N.last=d;adopt(N)}
 }
 function adopt(N){
   const d=N.last;N.last=null;
   if(!d||d.k===N.k||!(d.n>=N.n||inCity()))return;
-  let s;try{const raw=clean(d.s);if(raw.v>7){tell('游戏更新了，刷新一下页面');return render()}s=G.fix(raw);if(!s)return}catch(e){return}
+  let s;try{const raw=clean(d.s);if(raw.v>VER){tell('游戏更新了，刷新一下页面');return render()}s=G.fix(raw);if(!s)return}catch(e){return}
   const p=N.n>=0?S:null,same=p&&p.phase==='city'&&s.phase==='city'&&p.city.id===s.city.id;
   if(!same&&!(d.n>=N.n))return;
   /* in the city both phones write; keep the newer copy of each life, and pass on what the other side missed */
@@ -2340,6 +2609,14 @@ function adopt(N){
   else if(S.trip&&p.trip.st!==S.trip.st)fresh='roll';
   if(p&&p.phase==='day'&&S.phase==='day'&&p.on!==S.on&&S.on===N.seat&&!S.offers.length&&!S.ask)tell('轮到你了');
   tick(N);if(owed)commit();render();
+}
+/* a late letter: it lost the race, but the other life in it may be newer than the one we hold */
+function mend(N,d){
+  let s;try{const raw=clean(d.s);if(raw.v>VER){N.old=true;return render()}s=G.fix(raw)}catch(e){return}
+  if(!s||s.phase!=='city'||s.city.id!==S.city.id)return;
+  let got=false;[0,1].forEach(w=>{if(s.city.men[w].ver>S.city.men[w].ver){S.city.men[w]=s.city.men[w];got=true}});if(!got)return;
+  const h=S.city.men[N.seat],was=JSON.stringify(h),l=h.log[0];C.sync(S,N.seat);if(JSON.stringify(h)!==was){h.ver++;if(h.log[0]!==l)tell(h.log[0])}
+  N.n=Math.max(N.n,Number(d.n)||0);commit();render();
 }
 function tick(N){clearTimeout(N.timer);N.timer=setTimeout(()=>{if(net===N&&!lobby&&S&&!canAct())render()},WAIT+100)}
 function commit(){net.n++;net.k=newKey();net.since=Date.now();net.dirty=true;net.body=body();tick(net);send(net)}
