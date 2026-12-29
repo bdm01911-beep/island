@@ -457,6 +457,58 @@ body:not([data-season=c]) .box .tale .say{color:#fffae9}
 @media(max-width:850px){.isle .sg{padding:9px;font-size:12px}.isle .sgh b{font-size:17px}.isle .sg p{font-size:12px}}
 
 
+
+.atlas{display:flex;flex-direction:column;gap:12px}
+.atlas .chapter b,.techintro,.prospect{font:500 12px/1.65 var(--body);color:#716048}
+.route-grid,.tree-grid,.region-tasks,.route-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.route{display:flex;flex-direction:column;overflow:hidden;border:1px solid #d3bc8f;border-radius:16px;background:#fffdf4;box-shadow:0 2px 0 #e6d7b7}
+.atlas-art{background-image:url('art/places.webp');background-size:202% 504%;background-position:var(--cx) var(--cy);position:relative;display:block;width:100%;isolation:isolate;overflow:hidden;aspect-ratio:1.9;color:#fff}
+.atlas-art:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 22%,#1c241970 58%,#101b16de)}
+.atlas-art>div{position:absolute;bottom:9px;left:12px;text-align:left;line-height:1.5;font-weight:500;text-shadow:0 1px 4px #2a130a;font-size:13px}
+.atlas-art b,.isle .atlas-art h2{display:block;font:800 23px/1.3 var(--display);color:#fffceb}
+.atlas-art small{position:absolute;top:8px;right:8px;color:#34533e;background:#fffae7f2;border-radius:14px;padding:3px 9px;font-weight:700;font-size:11px;box-shadow:0 1px 3px #49362133}
+.route.unseen .atlas-art{filter:saturate(.48)}
+.route-tools{display:flex;gap:2px;align-items:center;padding:5px}
+.route-tools button:last-child{color:var(--hint);font-size:12px;padding:0 6px;min-height:38px;font-variant-numeric:tabular-nums}
+.isle .deck.outing{display:flex;min-height:42px;font-size:13px;box-shadow:none;padding:4px;border:0;border-radius:10px;min-width:0;font-family:var(--body);font-weight:bold;letter-spacing:0}
+.isle .route .deck.outing{min-height:36px}
+.isle .outing[aria-disabled=true]{background:#ede2c9;color:#795332}
+.atlas .atlas-nav{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--accent)}
+.atlas-nav button:first-child{margin-right:auto;background:transparent;font-size:15px;padding:4px 0}
+.atlas-nav button{background:var(--sand);border-radius:12px;padding:2px 13px;font-weight:bold;font-size:22px;min-height:38px}
+.widepic,.digpic{border-radius:15px}
+.digpic{flex:none;aspect-ratio:auto;height:108px;background-size:202% 504%}
+.region-status{background:var(--sand);color:var(--accent);padding:10px 12px;font-size:13px;font-weight:bold;border-radius:12px}
+.region-tasks button,.blueprint{display:grid;align-content:start;gap:5px;text-align:left;padding:11px;border:1px solid #cfb892;border-radius:12px;background:#fffdfa;color:#594129}
+.region-tasks button:not(:disabled){color:var(--accent);background:#e7f0dd;border-color:#94b381}
+.region-tasks button:disabled{background:#f5ecdc;color:#856f56;opacity:1}
+.region-tasks span,.blueprint span,.blueprint small,.blueprint strong{font-size:12px;line-height:1.55}
+.tree-grid{background:linear-gradient(90deg,transparent 49.6%,#bc9f74 49.6% 50.4%,transparent 50.4%);row-gap:19px;column-gap:14px}
+.blueprint{position:relative;background:#f8efdd;opacity:1;align-content:stretch;grid-template-rows:auto 1fr auto auto}
+.blueprint small{color:#825827}
+.blueprint strong{font-weight:500;color:#77573d}
+.blueprint b{font-size:16px;font-family:var(--display);color:#774b2a}
+.blueprint.studied{background:#e2edd8;border-color:#a0b793}
+.blueprint.studied b{color:#37664a}
+.blueprint.available{background:#fff8df;border:2px solid #ca8a35}
+.blueprint.available strong{color:#fff;background:var(--accent);padding:6px 12px;font-weight:700;text-align:center;border-radius:7px}
+.node0,.node3{grid-column:1/-1;width:82%;justify-self:center;text-align:center}
+.node1:before,.node2:before,.node1:after,.node2:after{content:"";position:absolute;width:calc(50% + 10px);height:10px;border:0 solid #bc9f74;pointer-events:none}
+.node1:before,.node1:after{left:50%;border-left-width:2px}
+.node2:before,.node2:after{right:50%;border-right-width:2px}
+.node1:before,.node2:before{top:-12px;border-top-width:2px}
+.node1:after,.node2:after{bottom:-12px;border-bottom-width:2px}
+@media(max-width:510px){.route .atlas-art{aspect-ratio:1.38}.route .atlas-art>div{bottom:6px;left:9px;font-size:12px}.route .atlas-art b{font-size:20px}.isle .route-tools .outing{font-size:12px;line-height:1.3}.route-tools button:last-child{font-size:10px;padding:0 3px}.route-grid{gap:8px}.atlas .chapter b{font-size:11px}}
+@media(max-width:360px){.route-tools{flex-direction:column;align-items:stretch}.route-tools button:last-child{min-height:20px}.atlas-art small{padding:2px 6px;top:4px;right:4px}}
+@media(max-height:650px){.digpic{display:none}}
+
+.isle .route-buttons .deck.outing{grid-column:auto}
+.isle .route-tools .deck.outing{flex:1}
+.atlas-art:not(.widepic,.digpic):hover{filter:brightness(1.08)}
+.tree-grid .blueprint[disabled]{cursor:default}
+.atlas .techintro{margin-top:-5px}
+
+
 </style>
 </head>
 <body>
@@ -727,9 +779,9 @@ PLANS.glassh.x='全年可种任意作物，每块多收 2 份';
 PLANS.field.max=12;PLANS.field.x='开垦一块新田，最多 12 块';
 const cropAt=(S,i)=>S.plants?.[i]||'grain';
 const duration=(S,i)=>Math.max(1,CROPS[cropAt(S,i)][2]-(S.built.well?1:0));
-const canGrow=(S,i)=>season(S)!==3||S.built.canal||S.built.glassh||CROPS[cropAt(S,i)][1]===3;
+const canGrow=(S,i)=>warm(S)||season(S)!==3||S.built.canal||S.built.glassh||CROPS[cropAt(S,i)][1]===3;
 const inSeason=(S,k)=>!!CROPS[k]&&(k==='grain'||S.built.glassh||CROPS[k][1]===season(S));
-const harvestSize=(S,w,i)=>yieldOf(S,w)+CROPS[cropAt(S,i)][3]+(S.rich[i]?2:0);
+const harvestSize=(S,w,i)=>yieldOf(S,w)+CROPS[cropAt(S,i)][3]+(S.rich[i]?2:0)+(S.pollen?.[i]?2:0);
 function plant(S,w,k='grain',single=false){
  if(S.phase!=='day'||whyNotSow(S,w)||!inSeason(S,k))return false;
  const n=Math.min(single?1:S.built.iplough?4:2,idle(S),count(S,'seed'));
@@ -743,7 +795,7 @@ function harvest(S,w){
  S.fields.forEach((f,i)=>{
    if(f===null||f<duration(S,i))return;
    const k=cropAt(S,i),q=harvestSize(S,w,i);
-   gain(S,k,q);items[k]=(items[k]||0)+q;S.fields[i]=null;S.rich[i]=0;n++;
+   gain(S,k,q);items[k]=(items[k]||0)+q;S.fields[i]=null;S.rich[i]=0;if(S.pollen)S.pollen[i]=false;n++;
  });
  gain(S,'seed',n);S.men[w].ap--;
  say(S,`收获 ${Object.entries(items).map(([k,q])=>T[k].n+' × '+q).join('、')}，留种 ${n} 份。`);return true;
@@ -763,6 +815,245 @@ function homestead(a,b,cozy=true,breed=0){
  return s
 }
 function yardCards(S,r){return S.stock.filter(c=>!c.k&&LIVES[c.t]===r).slice(roomCap(S,r))}
+
+
+
+// Each region has a foundation, two independently researchable branches and a synthesis.
+// Site currencies never enter the warehouse and cannot be obtained through barter.
+const REGIONS={
+ beach:['潮汐渔场','潮痕','潮退晒盐，潮涨收鱼。先在浅滩布网，等下一次涨潮。',
+  ['潮汐桩','退潮时可以布网，涨潮自动捞 2 鱼。'],
+  ['日晒盐田','退潮时每次来都能带回 2 盐。',{shell:1}],
+  ['双层围网','下次捕鱼多得 1 龙虾和 1 海带。',{cloth:1}],
+  ['海风晒场','每天能把 2 条鱼晒成 3 份熏鱼，不用柴。',{wood:2}]],
+ jungle:['林下蜂园','花粉','寻访不同蜜源。攒齐两种花香，就能摇蜜或给菜园授粉。',
+  ['寻蜜径','每趟带回一至两种花香，优先寻找没采过的。'],
+  ['蜂巢箱','两种花香换 2 蜜。',{vine:2}],
+  ['引蜂花带','两种花香让田里这一茬每块多收 2 份。',{berry:1}],
+  ['百花蜜园','集齐三种花香可同时摇蜜、授粉并留 2 种子。',{wood:2}]],
+ cliff:['风力工坊','风向记录','山风每天都不一样。攒下风力，磨粮、升货或提前查看天气。',
+  ['测风旗','每趟收集当天的风力，最多存 12 格。'],
+  ['风磨坊','2 风力磨 1 粮，做成 2 份耐存的麦饼。',{stone:2}],
+  ['山崖吊索','3 风力送下 4 石头，不用再上山。',{vine:2}],
+  ['观天气球','预报接下来三天，每天可用 4 风力对调后两天的天气。',{cloth:2}]],
+ river:['水车梯田','水文笔记','带回河水，挑一块田催熟。雨天水车自己蓄水。',
+  ['蓄水池','每趟储 2 至 4 水，最多 8 格。用 1 水催长一块田，每天一次。'],
+  ['翻斗水车','暴雨或好雨的清晨蓄满水池。',{wood:2}],
+  ['沉泥池','2 水得到 2 份肥料，每天可捞一次。',{clay:2}],
+  ['梯田漫灌','3 水让全部田地多长一天，和单块灌溉共用次数。',{stone:2}]],
+ mangrove:['潮间带养殖','胎生苗','退潮种下红树，涨潮让根系扎稳。蟹笼和稻田都靠根系养活。',
+  ['育苗滩','每趟带回 1 至 2 株苗。退潮时可种，涨潮时长成，最多 4 丛。'],
+  ['根下蟹笼','退潮放笼，涨潮每丛捕 1 蟹。',{vine:1}],
+  ['腐殖土床','每次涨潮，根系自动产肥。两丛起每次 2 份。',{clay:1}],
+  ['稻蟹共养','2 丛成林后可播种。两个涨潮后收 6 粮、2 蟹并返还种子。',{seed:1}]],
+ reef:['深潜珠场','潜水笔记','每次采集补足氧气。自己选潜多深，或将珊瑚留在海底养珠。',
+  ['呼吸管','每趟补满 3 氧气。浅潜花 1 氧气采 1 珊瑚。'],
+  ['深潜配重','花 3 氧气潜入深水，捡 1 珍珠。',{stone:2}],
+  ['海底苗圃','移栽珊瑚，每 3 天自然结 1 颗珍珠。',{kelp:1}],
+  ['珍珠贝床','氧气上限升至 5，珠场每次多产 1 颗。',{pearl:1}]],
+ bay:['沉船打捞','残页','一艘沉船有三间舱室。按需要打捞，修好航海仪就能找下一艘。',
+  ['船体勘测','打开货舱，取回帆布和玻璃。'],
+  ['舱底绞盘','打开压舱室，取回铜和锡。',{wood:2}],
+  ['船长钥匙','打开船长室，取回藏宝图。',{cloth:1}],
+  ['六分仪','清空三舱后可用打捞进度定位下一艘，获得海图或收藏品。',{glass:1}]],
+ grotto:['恒温洞窖','菌谱','把东西寄存在洞里，过几天再取。发酵好的食物一直留在架上。',
+  ['菌床','放入 1 木头，两天后长出 4 蘑菇。'],
+  ['低温熟成','放入 1 羊奶，两天后收 3 奶酪。',{salt:1}],
+  ['岩缝酒窖','放入 1 果酒，三天后收 2 陈酿。',{crystal:1}],
+  ['双层菌架','可同时寄存两批，新的批次都提前一天成熟。',{stone:2}]],
+ mine:['定向采矿','岩芯','探出矿脉后自己选要开采的金属，矿车会分批把矿石送回家。',
+  ['勘探钻','每趟发现 1 至 2 段矿脉，可安排连续两天采铜。'],
+  ['选矿筛','可改采锡，冶炼青铜不再缺配料。',{copper:1}],
+  ['运输轨道','每批矿车每天多送 1 块矿石。',{stone:2}],
+  ['合金生产线','可以切换成铜锡混采，每天运回 1 青铜。',{tin:1}]],
+ volcano:['地热锻造','火山岩','趁热把熔岩带回工坊。多翻牌能攒更多热量，过夜会散热。',
+  ['耐火坩埚','每张安全牌储 1 热量，上限 12。每晚散失 1 格。'],
+  ['熔砂炉','2 热量和 1 石头熔出 2 玻璃。',{stone:2}],
+  ['熔岩锻台','3 热量和 1 铁矿炼出 1 铁，不用煤。',{ore:1}],
+  ['温泉管线','停止散热。储热至少 2 时免费过夜，冬天菜地继续生长。',{glass:2}]]
+};
+T.biscuit={n:'麦饼',food:2,x:'饱腹 +2，放不坏'};LIVES.biscuit='cel';KEEPS.push('biscuit');
+const notes=(S,d)=>S.regions?.[d]||{xp:0,tree:0,visits:0};
+const site=(S,d)=>{S.regions??={};return S.regions[d]??={xp:0,tree:0,visits:0}};
+const knows=(S,d,i)=>!!(notes(S,d).tree&(1<<i));
+const highWater=S=>S.tide==='high'||(S.tide!=='low'&&S.day%2===0);
+const wind=S=>[2,1,3,1,2][(S.day-1)%5];
+const warm=S=>knows(S,'volcano',3)&&notes(S,'volcano').heat>=2;
+const nodeCost=[1,2,2,3],prereq=[0,1,1,7];
+function researchNeed(S,d,i){
+ if(!Object.hasOwn(REGIONS,d)||!Number.isInteger(i)||i<0||i>3)return '图纸不存在';
+ const r=notes(S,d);
+ if(knows(S,d,i))return '已建成';
+ if(locked(S,d))return locked(S,d);
+ if((r.tree&prereq[i])!==prereq[i])return i===3?'先完成两条分支':'先完成基础研究';
+ if(r.xp<nodeCost[i])return `还差 ${nodeCost[i]-r.xp} 点见闻`;
+ return pantryNeed(S,REGIONS[d][i+3][2]||{})
+}
+function study(S,d,i){
+ if(S.phase!=='day'||S.offers.length||researchNeed(S,d,i))return false;
+ const r=site(S,d),[title,,cost]=REGIONS[d][i+3];
+ for(const [t,n] of Object.entries(cost||{}))lose(S,t,n);
+ r.tree|=1<<i;r.xp-=nodeCost[i];
+ if(d==='reef'&&i===3)r.air=5;
+ say(S,`${DECKS[d].n}建成了${title}。`);return true
+}
+const aromas=['椰花','野莓花','白兰'];
+
+const tactics={
+ beach:'退潮第一张即使遇险也能脱身，涨大潮要早点收手。',
+ jungle:'同时带回藤条和野果，可以一次收集两种花香。',
+ cliff:'站上高处可以提前看清下一张牌，再决定要不要继续。',
+ river:'陶土能筑坝，带回陶土本趟可蓄 4 水。',
+ mangrove:'退潮每趟多拾一株苗，涨潮带回螃蟹则多捕一只。',
+ reef:'下潜越深收获越大，安全带回三张就能顺手捞一颗珍珠。',
+ bay:'找到帆布和玻璃两种线索，打捞进度额外加 1。',
+ grotto:'带出蘑菇时菌种翻倍。',
+ mine:'铜锡同车，额外发现一段新矿脉。',
+ volcano:'带回三张或更多牌，额外储存 1 格余热。'
+};
+function tripEffect(S,g){
+ const ts=g.cards.map(c=>c.t),n=ts.length,got=k=>ts.includes(k);
+ switch(g.d){
+ case 'beach':return highWater(S)?'潮水正在涨。':'退潮，第一张有保护。';
+ case 'jungle':return `花香 +${Math.min(3-(notes(S,'jungle').bloom?.length||0),got('berry')&&got('vine')?2:1)}。`;
+ case 'cliff':{const next=S.decks.cliff.draw.at(-1);return `风力 +${wind(S)}。${next&&g.n<g.max?'下一张是'+T[next.t].n+'。':''}`}
+ case 'river':return `蓄水 +${got('clay')?4:2}。`;
+ case 'mangrove':return highWater(S)?'树苗 +1。'+(got('crab')?'多捕 1 蟹。':''):'树苗 +2。';
+ case 'reef':return `补满氧气。${n>=3?'珍珠 +1。':'再带回 '+(3-n)+' 张就有珍珠。'}`;
+ case 'bay':return `打捞进度 +${got('cloth')&&got('glass')?2:1}。`;
+ case 'grotto':return `菌种 +${got('mush')?2:1}。`;
+ case 'mine':return `矿脉 +${got('copper')&&got('tin')?2:1}。`;
+ case 'volcano':return `储热 +${n+(n>=3?1:0)}。`
+ }
+}
+
+function fieldTrip(S,g,got){
+ if(!g.cards.length)return;
+ const d=g.d,r=site(S,d),n=g.cards.length,pts=n>=2?2:1;
+ const hasCard=t=>g.cards.some(c=>c.t===t);
+ r.xp+=pts;r.visits++;got.push(`${DECKS[d].n}见闻 +${pts}`);
+ switch(d){
+ case 'beach':
+  if(!highWater(S)&&knows(S,d,1)){gain(S,'salt',2);got.push('海盐×2')}break;
+ case 'jungle':r.bloom??=[];for(let k=0;k<(hasCard("berry")&&hasCard("vine")?2:1)&&r.bloom.length<3;k++){const next=aromas.find(a=>!r.bloom.includes(a));r.bloom.push(next);got.push(next+'香')}break;
+ case 'river':r.water=Math.min(8,(r.water||0)+(hasCard("clay")?4:2));got.push(`蓄水 ${r.water}/8`);break;
+ case 'cliff':r.wind=Math.min(12,(r.wind||0)+wind(S));got.push(`风力 ${r.wind}/12`);break;
+ case 'mangrove':r.sprouts=(r.sprouts||0)+(highWater(S)?1:2);got.push(highWater(S)?'胎生苗×1':'胎生苗×2');if(highWater(S)&&hasCard('crab')){gain(S,'crab');got.push('随潮多捕 1 蟹')}break;
+ case 'reef':if(n>=3){gain(S,'pearl');got.push('深潜珍珠×1')}r.air=knows(S,d,3)?5:3;got.push('氧气已补满');break;
+ case 'bay':r.salvage=(r.salvage||0)+(hasCard('cloth')&&hasCard('glass')?2:1);got.push(tripEffect(S,g));break;
+ case 'mine':r.vein=(r.vein||0)+(hasCard('copper')&&hasCard('tin')?2:1);got.push(tripEffect(S,g));break;
+ case 'volcano':r.heat=Math.min(12,(r.heat||0)+n+(n>=3?1:0));got.push(`储热 ${r.heat}/12`);break;
+ case 'grotto':r.culture=(r.culture||0)+(hasCard('mush')?2:1);got.push(tripEffect(S,g));break;
+ }
+}
+function weatherList(S){
+ let j=S.tides.length-1;
+ return [1,2,3].map(n=>shutAt(S.day+n)||S.tides[j--]||'')
+}
+function regionDawn(S){
+ const give=(d,goods)=>{const items=grant(S,0,goods);if(items.length)S.night.push(`${DECKS[d].n}送来${items.join('、')}。`)};
+ for(const [d,r] of Object.entries(S.regions||{})){
+  if(d==='beach'&&r.net&&highWater(S)){give(d,knows(S,d,2)?{fish:2,lob:1,kelp:1}:{fish:2});r.net=false}
+  if(d==='river'&&knows(S,d,1)&&['rain','shower'].includes(S.tide)){r.water=8;S.night.push('河滩水车蓄满了 8 格水。')}
+  if(d==='mangrove'&&highWater(S)){
+   if(r.young){r.roots=(r.roots||0)+r.young;r.young=0;S.night.push(`涨潮了，红树林已有 ${r.roots} 丛扎稳了根。`)}
+   if(r.trap&&r.roots){give(d,{crab:r.roots});r.trap=false}
+   if(r.roots&&knows(S,d,2))give(d,{muck:Math.min(2,r.roots)});
+   if(r.rice&&!--r.rice)give(d,{grain:6,crab:2,seed:1})
+  }
+  if(d==='reef'&&r.bed&&S.day>=r.bed){give(d,{pearl:knows(S,d,3)?2:1});r.bed=S.day+3}
+  if(d==='mine'&&r.train?.left){give(d,{[r.train.t]:r.train.t==='bronze'?1:knows(S,d,2)?2:1});r.train.left--}
+  if(d==='volcano'&&r.heat&&!knows(S,d,3))r.heat--;
+  if(d==='grotto'&&r.bins?.some(b=>b.day===S.day))S.night.push('洞窖里有一批熟成了，随时可以去取。')
+ }
+}
+
+// The same option list supplies the UI and rechecks costs on the acting phone.
+function areaOptions(S,d){
+ const r=notes(S,d),opts=[],has=i=>knows(S,d,i);
+ const add=(id,label,gate,why,cost,run)=>{
+  if(!has(gate))return;
+  opts.push({id,label,cost,why:locked(S,d)||(shut(S)?'封门中，不能外出':'')||why||pantryNeed(S,cost),run})
+ };
+ const low=highWater(S)?'等退潮':'',used=t=>t===S.day?'今天已用过':'';
+ switch(d){
+ case 'beach':
+  add('net','布网等鱼',0,r.net?'网已放好':low,{},()=>{r.net=true;return '布好渔网，等涨潮。'});
+  add('dry','晒鱼 ×3',3,used(r.dry),{fish:2},()=>{r.dry=S.day;return {sfish:3}});break;
+ case 'jungle':{
+  const flowers=r.bloom||[],short=flowers.length<2?'还缺花香':'',active=S.fields.some((v,i)=>v!==null&&!S.pollen?.[i]);
+  const pollinate=()=>{S.pollen=S.fields.map(v=>v!==null)};
+  add('honey','摇蜜 ×2',1,short,{},()=>{r.bloom.splice(0,2);return {honey:2}});
+  add('pollen','给在田作物授粉',2,short||(!active?'没有待授粉作物':''),{},()=>{r.bloom.splice(0,2);pollinate();return '田里的作物都授过粉了，每块多收 2 份。'});
+  add('both','百花采收',3,flowers.length<3?'需要三种花香':!active?'没有待授粉作物':'',{},()=>{r.bloom=[];pollinate();return {honey:2,seed:2}});break
+ }
+ case 'cliff':{
+  const power=n=>(r.wind||0)<n?'风力不足':'';
+  add('mill','磨麦饼 ×2 · 2 风',1,power(2),{grain:1},()=>{r.wind-=2;return {biscuit:2}});
+  add('lift','运石 ×4 · 3 风',2,power(3),{},()=>{r.wind-=3;return {stone:4}});
+  add('turn','对调明天与后天的天气 · 4 风',3,used(r.turn)||power(4)||(shutAt(S.day+1)||shutAt(S.day+2)?'封门日期固定':S.tides.length<2?'等待下一轮天气':''),{},()=>{
+   r.turn=S.day;r.wind-=4;const a=S.tides.pop(),b=S.tides.pop();S.tides.push(a,b);return `明天改为${TIDES[b].n}。`});break
+ }
+ case 'river':{
+  const dry=n=>(r.water||0)<n?'水不足':'',ids=S.fields.map((f,i)=>f!==null&&f<duration(S,i)&&canGrow(S,i)?i:-1).filter(i=>i>=0);
+  ids.forEach(i=>add('field'+i,`${i+1} 号田 · ${CROPS[cropAt(S,i)][0]} · 1 水`,0,used(r.irrigated)||dry(1),{},()=>{r.water--;r.irrigated=S.day;S.fields[i]++;return `${i+1} 号田多长了一天。`}));
+  add('mud','捞肥 ×2 · 2 水',2,used(r.mud)||dry(2),{},()=>{r.mud=S.day;r.water-=2;return {muck:2}});
+  add('flood','浇遍所有田 · 3 水',3,used(r.irrigated)||dry(3)||(!ids.length?'没有生长中的田':''),{},()=>{r.water-=3;r.irrigated=S.day;grow(S);return '水流过梯田，庄稼都多长了一天。'});break
+ }
+ case 'mangrove':{
+  const count=(r.roots||0)+(r.young||0);
+  add('plant','插下一株红树苗',0,count>=4?'已经满林':low||(!r.sprouts?'先采集树苗':''),{},()=>{r.young=(r.young||0)+1;r.sprouts--;return '小苗插进滩涂，下次涨潮就扎根。'});
+  add('pot','放蟹笼',1,r.trap?'已放笼':low||(!count?'先种红树':''),{},()=>{r.trap=true;return '蟹笼沉到树根下，涨潮收获。'});
+  if(r.roots>=4)add('compost','把 2 株余苗沤肥',2,!(r.sprouts>=2)?'还缺树苗':'',{},()=>{r.sprouts-=2;return {muck:2}});
+  add('rice','种潮汐稻',3,r.rice?'正在长':low||(!(r.roots>=2)?'需要两丛成林':''),{seed:1},()=>{r.rice=2;return '稻苗种好了，等两次涨潮。'});break
+ }
+ case 'reef':
+  add('coral','浅潜采珊瑚 · 1 氧',0,!r.air?'需要补氧':'',{},()=>{r.air--;return {coral:1}});
+  add('deep','深潜取珍珠 · 3 氧',1,!(r.air>=3)?'需要补氧':'',{},()=>{r.air-=3;return {pearl:1}});
+  add('bed','移栽珊瑚养珠',2,r.bed?'苗圃已建成':'',{coral:2},()=>{r.bed=S.day+3;return '珊瑚扎进礁石，三天后收珠。'});break;
+ case 'bay':{
+  const crates=[{cloth:2,glass:1},{copper:2,tin:1},{tmap:1}];
+  ['货舱','压舱室','船长室'].forEach((title,i)=>add('open'+i,'打捞'+title,i,r.opened&(1<<i)?'已清空':!r.salvage?'需要打捞进度':'',{},()=>{r.salvage--;r.opened=(r.opened||0)|(1<<i);return crates[i]}));
+  add('next','定位下一艘',3,r.opened!==7?'先清空三舱':!r.salvage?'需要打捞进度':'',{},()=>{r.salvage--;r.opened=0;r.ship=(r.ship||1)+1;return S.chart<3?{chart:1}:{col:1}});break
+ }
+ case 'grotto':{
+  const bins=r.bins||[];
+  ['wood','milk','wine'].forEach((item,i)=>{const days=[2,2,3][i]-(has(3)?1:0),t=['mush','cheese','aged'][i],qty=[4,3,2][i];
+   add('age'+i,`${T[t].n} ×${qty} · ${days} 天`,i,bins.length>=(has(3)?2:1)?'架子已满':!r.culture?'需要菌种':'',{[item]:1},()=>{r.culture--;r.bins=bins;bins.push({t,qty,day:S.day+days});return '放进洞窖，等时间把味道酿出来。'})
+  });
+  bins.forEach((b,i)=>add('take'+i,'取回'+T[b.t].n,0,b.day>S.day?`还要 ${b.day-S.day} 天`:'',{},()=>{bins.splice(i,1);return {[b.t]:b.qty}}));break
+ }
+ case 'mine':
+  ['copper','tin','bronze'].forEach((t,i)=>add(t,`开采${T[t].n} · 两天`,[0,1,3][i],r.train?.left?'矿车运送中':!r.vein?'等待探矿':'',{},()=>{r.vein--;r.train={t,left:2};return '轨道铺好了，明早开始运送'+T[t].n+'。'}));break;
+ case 'volcano':
+  add('glass','熔玻璃 ×2 · 2 热',1,!(r.heat>=2)?'热量不足':'',{stone:1},()=>{r.heat-=2;return {glass:2}});
+  add('forge','炼铁 · 3 热',2,!(r.heat>=3)?'热量不足':'',{ore:1},()=>{r.heat-=3;return {iron:1}});break
+ }
+ return opts
+}
+function operate(S,d,id){
+ if(!Object.hasOwn(REGIONS,d)||S.phase!=='day'||S.offers.length)return false;
+ const op=areaOptions(S,d).find(o=>o.id===id);
+ if(!op||op.why)return false;
+ for(const [t,n] of Object.entries(op.cost))lose(S,t,n);
+ const out=op.run();
+ say(S,`${DECKS[d].n} · `+(typeof out==='string'?out:'收到'+grant(S,0,out).join('、')));return true
+}
+function regionalStatus(S,d){
+ const r=notes(S,d),tide=highWater(S)?'涨潮':'退潮';
+ switch(d){
+ case 'beach':return `${tide} · ${r.net?'网已布好，涨潮自动收网':'水边没有渔网'}`;
+ case 'mangrove':return `${tide} · 树苗 ${r.sprouts||0} 株 · 幼林 ${r.young||0} · 成林 ${r.roots||0}/4${r.trap?' · 已下笼':''}${r.rice?` · 稻田还需 ${r.rice} 次涨潮`:''}`;
+ case 'river':return `蓄水 ${r.water||0}/8 · ${r.irrigated===S.day?'今天浇过了':'可以浇水'} · ${ripe(S)} 块成熟`;
+ case 'cliff':return `今日风力 ${wind(S)} · 已存 ${r.wind||0}/12${knows(S,d,3)?' · 未来三天 '+weatherList(S).map(k=>TIDES[k]?.n||'待测').join('、'):''}`;
+ case 'jungle':return `花香 ${r.bloom?.length||0}/3 · ${r.bloom?.join('、')||'待采花'}`;
+ case 'bay':return `第 ${r.ship||1} 艘船 · 进度 ${r.salvage||0} · 已清空 ${[1,2,4].filter(n=>r.opened&n).length}/3 舱`;
+ case 'reef':return `氧气 ${r.air||0}/${knows(S,d,3)?5:3} · ${r.bed?`${r.bed-S.day} 天后收珠`:'苗圃未建'}`;
+ case 'grotto':return `菌种 ${r.culture||0} · 占用 ${r.bins?.length||0}/${knows(S,d,3)?2:1} 格`;
+ case 'mine':return `矿脉 ${r.vein||0} 段 · ${r.train?.left?`${T[r.train.t].n}还运 ${r.train.left} 天`:'矿车待命'}`;
+ case 'volcano':return `炉温 ${r.heat||0}/12 · ${warm(S)?'地热供暖中':knows(S,d,3)?'储热不足':'每晚散热 1 格'}`;
+ }
+}
 
 
 /* the cabinet: five sets of six */
@@ -1063,7 +1354,7 @@ function fix9(S){
 const defense=S=>(S.built.spear?1:0)+(S.built.fence?2:0)+(S.built.wall?3:0)+(S.built.sword?3:0)+(S.built.bell?2:0)+(S.built.gate?4:0)+(S.bird?2:0)+guarding(S);
 const raidDay=S=>{let d=Math.ceil(S.day/RAID)*RAID;while(shutAt(d))d+=RAID;return d};
 const raidPower=S=>Math.max(0,Math.min(S.age>2?18:12,2+raidDay(S)/RAID)-S.smoke);
-const nightWood=(S,k=shut(S))=>S.built.stove?0:Math.max(0,1+(season(S)===3||k==='snow'?1+(year(S)>1):0)+(k==='snow'?1:0)-(S.built.hearth?1:0));
+const nightWood=(S,k=shut(S))=>warm(S)||S.built.stove?0:Math.max(0,1+(season(S)===3||k==='snow'?1+(year(S)>1):0)+(k==='snow'?1:0)-(S.built.hearth?1:0));
 const hunger=(S,k=shut(S))=>1+(S.tide==='heat'&&!S.built.well)+(k==='snow');
 const score=S=>Object.entries(S.built).reduce((a,[k,n])=>a+(PLANS[k].p||0)*n,0);
 const boat=S=>['keel','bsail','anchor','barrel'].filter(p=>S.built[p]).length;
@@ -1131,7 +1422,7 @@ function dawn(S){
   if(t==='storm'&&!S.built.mud)loseAny(S,3);
   if(t==='rats'&&!S.built.cellar)rob(S,'grain',2);
   if(t==='birds')gain(S,'egg',2);
-  ripen(S);
+  ripen(S);regionDawn(S);
   if(S.siege)S.orders.forEach(q=>{q.till++});S.orders=S.orders.filter(q=>q.till>=S.day);if(!S.siege)post(S);
   if(S.siege){
     if(!S.indoor.length)S.indoor=shuffle(INDOOR.slice());const i=S.indoor.findIndex(e=>!EVENTS[e].k||EVENTS[e].k===S.siege.k);S.knock=i<0?null:S.indoor.splice(i,1)[0];
@@ -1179,7 +1470,12 @@ function whyNotDig(S,w,d){
 }
 function dig(S,w,d){
   if(S.phase!=='day'||S.offers.length||whyNotDig(S,w,d))return false;
-  const D=S.decks[d];if(D.draw.length<=LOW){D.draw=shuffle(D.draw.concat(D.disc));D.disc=[]}
+  const D=S.decks[d];
+  if(!D.draw.concat(D.disc).some(c=>!T[c.t].dmg)){
+    // Stock keeps its count. Only detach card IDs when the whole supply is held.
+    for(const c of S.stock)if(c.d===d){delete c.d;delete c.i}
+    D.draw=shuffle(cards(d));D.disc=[];
+  }if(D.draw.length<=LOW){D.draw=shuffle(D.draw.concat(D.disc));D.disc=[]}
   S.men[w].ap--;S.phase='dig';S.dig={w,d,cards:[],danger:null,n:0,max:maxFlips(S,w,d),dodged:null};
   return flip(S);
 }
@@ -1191,7 +1487,7 @@ function flip(S){
   if(!D.draw.length)return false;
   const c=D.draw.pop();g.n++;g.dodged=null;
   if(T[c.t].dmg){
-    if(S.spearUsed<blocks(S)){const by=S.built.spear&&!S.spearUsed?'长矛':'胶靴';S.spearUsed++;toss(S,c);g.dodged=c;g.by=by;say(S,`${by}挡掉了${T[c.t].n}。`)}
+    if(g.d==='beach'&&g.n===1&&!highWater(S)){toss(S,c);g.dodged=c;g.by='退潮露出的沙洲'}else if(S.spearUsed<blocks(S)){const by=S.built.spear&&!S.spearUsed?'长矛':'胶靴';S.spearUsed++;toss(S,c);g.dodged=c;g.by=by;say(S,`${by}挡掉了${T[c.t].n}。`)}
     else g.danger=c;
   }else g.cards.push(c);
   return true;
@@ -1202,7 +1498,7 @@ function keep(S){
   if(g.d==='jungle'&&S.built.axe&&g.cards.length){gain(S,'wood');got.push('木头')}
   if(g.d==='jungle'&&S.built.iaxe&&g.cards.length){gain(S,'wood',2);got.push('木头×2')}
   if(g.cards.length>2&&has(S,g.w,'porter')){gain(S,'wood');got.push('木头')}
-  const sets=Object.keys(SETS).filter(k=>SETS[k].at.includes(g.d));
+  fieldTrip(S,g,got);const sets=Object.keys(SETS).filter(k=>SETS[k].at.includes(g.d));
   if(g.cards.length&&sets.length&&rnd(100)<(has(S,g.w,'picker')?30:13))got.push(findPiece(S,sets[rnd(sets.length)]));
   say(S,`${name(S,g.w)}从${DECKS[g.d].n}带回 ${got.join('、')||'一身泥'}。`);
   S.dig=null;S.phase='day';return true;
@@ -1453,7 +1749,7 @@ function night(S,burn){
   if(S.phase!=='day'||S.offers.length)return false;
   homecoming(S);S.swaps=0;const comfy=S.siege?cosy(S).filter(c=>c[1]).length:0;
   const N=S.night=[],nw=nightWood(S);brim(S);S.men.forEach(m=>{m.kept=hasRare(S,'chess')&&m.ap>0?1:0});
-  if(!nw)N.push(S.built.stove?'铁炉子烧得通红，不冷。':'火塘烧着，不冷。');
+  if(!nw)N.push(warm(S)?'温泉管线送来暖气。':S.built.stove?'铁炉子烧得通红，不冷。':'火塘烧着，不冷。');
   else if(burn&&count(S,'wood')>=nw){lose(S,'wood',nw);N.push(`烧掉 ${nw} 木头。`)}
   else if(hasRare(S,'quilt'))N.push('没生火，大花被裹着，一点不冷。');
   else{const c=season(S)===3?2:1;N.push(`没生火，每人生命 -${c}。`);[0,1].forEach(w=>hurt(S,w,c,'冻倒了。'))}
@@ -1490,7 +1786,7 @@ function hint(S){
  if(!b.hearth)return '先攒石头和木头，造火塘，晚上就不用烧柴了。';
   if(!b.shovel)return '造石铲，才能去河滩挖陶土和种子。';
   if(!b.field)return '开一块农田，种子种下去三天就能收。';
-  if(S.age===0&&!b.raft&&S.day>5)return '扎个木筏，就能去红树林捡野果和螃蟹。攒 4 陶土造陶窑，进陶器时代。';
+  if(S.age===0&&!b.raft&&S.day>5)return '扎个木筏，去红树林种树、养蟹、种潮汐稻。攒 4 陶土造陶窑，进陶器时代。';
   if(S.age===0)return '攒 4 陶土、4 石头，造陶窑，进入陶器时代。';
   if(S.age===1&&!b.pick)return '造石镐，矿洞里有铜和锡。';
   if(S.age===1&&!b.board)return '立块订单板，过路的船会拿好东西换你们的囤货。';
@@ -1501,7 +1797,7 @@ function hint(S){
   if(!S.settled)return `安家：水渠、大屋、家园值 ${score(S)} / ${S.goal}，再立石碑。逃离：大船 ${boat(S)} / 4，海图 ${S.chart} / 3。`;
   return '日子还长，慢慢过。想走的话，船随时能造。';
 }
-return {pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound,digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
+return {tripEffect,tactics,REGIONS,notes,knows,wind,highWater,warm,nodeCost,study,researchNeed,areaOptions,operate,regionalStatus,pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound,digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
 })();
 /* The city: two lives, side by side. Each life (men[0], men[1]) is only ever changed by its own player,
    on its own calendar, so two phones never fight over a turn. They reach each other through asks, answers and gifts. */
@@ -2889,13 +3185,13 @@ function petView(){
     <div class="jobs">${Object.entries(JOBS).map(([j,J])=>`<button data-a="job" data-v="${i}:${j}" class="${p.job===j?'on':''}" aria-pressed="${p.job===j}">${J.n}</button>`).join('')}</div><p class="jx">${JOBS[p.job].x[l-1]}</p>
     ${p.out?'':dogExtras(p,i)}${p.out?'':naming===i?`<div class="btns"><input id="petname" class="nmi" maxlength="6" value="${G.tidy(draft)}" placeholder="最多 6 个字" aria-label="新名字">${btn('named','就叫这个','go',false,i)}</div>`:`<div class="btns small">${Object.entries(WEAR).filter(([k])=>!p.wear.includes(k)).map(([k,W])=>{const no=G.short(S,W.c);return btn('dress',`${W.n}（${no||list(W.c)}）`,'',!!no,i+':'+k)}).join('')}${btn('naming','改名','',false,i)}</div>`}</article>`}).join('')}${S.pets.length<G.PACK?`<p class="empty">岛上还有一只${G.BREEDS[G.owns(S,0)?1:0]}，去探险能遇见。</p>`:''}<div class="btns">${btn('book',`见闻册 ${S.seen.length} / ${Object.keys(TALES).length}`)}</div></div>`;
 }
-function outView(){
-  const ks=Object.keys(DECKS).filter(d=>showLocked||!G.locked(S,d));
-  return `<section class="decks">${ks.map((d,i)=>{
-    const l=G.locked(S,d)||(G.shut(S)?'出不去':''),D=S.decks[d],bad=D.draw.filter(c=>T[c.t].dmg).length;
-    return `<button class="deck ${l?'shut':d} " data-a="dig" data-v="${d}">${svg(d)}<b>${DECKS[d].n}</b><small>${l||`剩 ${D.draw.length} 张，危险 ${bad}`}</small></button>`}).join('')}
-  <button class="deck venture" data-a="trip">${svg('dice')}<span><b>探险</b><small>${G.shut(S)?'封着门，出不去。':''}${G.tripCost(S,hero())} 体力。翻事件，掷骰子，赢了还能加注，输了全没。</small></span></button></section>${Object.keys(DECKS).length>ks.length||showLocked?btn("locked",showLocked?"收起未解锁地点":"查看未解锁地点 · "+(Object.keys(DECKS).length-ks.length)):""}<p class="tip">长按一个地方，看里头有什么。</p>${huntBtn()}${boardView()}`;
-}
+
+
+
+
+
+
+
 function planView(k,why){
   const p=PLANS[k],l=G.planLock(S,k,hero()),can=!G.whyNotBuild(S,hero(),k),n=S.built[k]||0;
   return `<button class="p ${l?'shut':can?'can':''}" data-a="build" data-v="${k}"><b>${p.n}${p.max?` ${n} / ${p.max}`:''}${p.p?`（家园 ${p.p}）`:''}</b><span>${p.x}</span>${why?`<span class="why">${why}要先造它</span>`:''}<span class="cost">${l||cost(G.price(S,hero(),k))}</span></button>`;
@@ -3069,7 +3365,7 @@ function farmView(){
  const fields=S.fields.map((f,i)=>{
    if(f===null)return `<div class="soil free">空地 ${i+1}</div>`;
    const k=G.cropAt(S,i),r=G.duration(S,i),ripe=f>=r;
-   return `<div class="soil ${ripe?'gold':''}"><span>${ripe?plants[k][4]:f?'🌿':'🌱'}</span><b>${plants[k][0]}${S.rich[i]?'⁺':''}</b><small>${ripe?'可收 '+G.harvestSize(S,w,i):G.canGrow(S,i)?'还要 '+(r-f)+' 天':'越冬中'}</small></div>`
+   return `<div class="soil ${ripe?'gold':''}"><span>${ripe?plants[k][4]:f?'🌿':'🌱'}</span><b>${plants[k][0]}${S.pollen?.[i]?"✿":""}${S.rich[i]?'⁺':''}</b><small>${ripe?'可收 '+G.harvestSize(S,w,i):G.canGrow(S,i)?'还要 '+(r-f)+' 天':'越冬中'}</small></div>`
  }).join('');
  return `<div class="group garden"><div class="chapter"><h3>我的菜园　${S.fields.length} / 12</h3><small>种子 ${seed}　肥料 ${G.count(S,'muck')}</small></div>
  <div class="plots">${fields}${S.fields.length<12?`<button class="soil free" data-a="build" data-v="field">＋ 开垦<small>${list(G.price(S,w,'field'))}</small></button>`:''}</div>
@@ -3123,6 +3419,80 @@ const cozyActions={
    S=old.S;me=0;modal=null;draft='';naming=-1;tab='farm';clear();window.scrollTo(0,0)
  }
 }
+
+
+
+const routeNames=Object.keys(G.REGIONS);
+let destination='';
+const routeVerbs={beach:'赶海',jungle:'寻花',cliff:'采风',river:'引水',mangrove:'拾苗',reef:'潜水',bay:'探船',grotto:'采菌',mine:'探矿',volcano:'取火'};
+const routeArt=d=>{const i=routeNames.indexOf(d);return `style="--cx:${(i%2)*100}%;--cy:${Math.floor(i/2)*25}%"`};
+const techCount=d=>[0,1,2,3].filter(i=>G.knows(S,d,i)).length;
+const routeProgress=d=>{
+ const r=G.notes(S,d);
+ return [0,1,2,3].some(i=>!G.researchNeed(S,d,i))?'可研究':techCount(d)===4?'已精通':`${r.xp} 见闻`
+};
+function digButton(d){
+ const no=G.whyNotDig(S,hero(),d);
+ return `<button class="b go deck outing" data-a="dig" data-v="${d}" ${no?'aria-disabled="true"':''}>${no||routeVerbs[d]+' · 1 体力'}</button>`
+}
+function jumpAtlas(){
+ requestAnimationFrame(()=>{const y=document.querySelector('.atlas')?.getBoundingClientRect().top, gap=(document.querySelector('.sticky')?.offsetHeight||0)+8;
+ if(y!=null&&y<gap)window.scrollBy(0,y-gap)})
+}
+const atlasActions={
+ region(v){destination=routeNames.includes(v)?v:'';jumpAtlas()},
+ inspect(v){if(routeNames.includes(v))modal='place:'+v},
+ research(v){const [d,i]=v.split(':');if(G.study(S,d,+i)){sound('reap');tell(S.log[0])}else tell(G.researchNeed(S,d,+i)||'现在不能研究。')},
+ regionJob(v){const [d,id]=v.split(':');if(G.operate(S,d,id)){sound('sow');tell(S.log[0])}else tell('今天做不了这件事。')}
+};
+function regionView(d){
+ const i=routeNames.indexOf(d),rules=G.REGIONS[d],r=G.notes(S,d),lock=G.locked(S,d);
+ const tasks=G.areaOptions(S,d);
+ const tech=[0,1,2,3].map(n=>{
+  const [title,desc,costs]=rules[n+3],done=G.knows(S,d,n),why=G.researchNeed(S,d,n);
+  const needs=costs?Object.entries(costs).map(([k,q])=>T[k].n+' ×'+q).join('、'):'';
+  return `<button data-a="research" data-v="${d}:${n}" class="blueprint node${n} ${done?'studied':!why?'available':''}" ${why?'disabled':''}>
+   <b>${done?'✓ ':''}${title}</b><span>${desc}</span>
+   ${done?'':`<small>${G.nodeCost[n]} 见闻${needs?' · '+needs:''}</small><strong>${why||'研究这项'}</strong>`}</button>`
+ }).join('');
+ const extra=d==='mangrove'||d==='beach'?'单日退潮，双日涨潮，遇到大潮按当天潮汐算。':d==='river'?'有正在生长的田，才可以引水灌溉。':d==='bay'?'每次开舱或定位都消耗 1 打捞进度。':d==='grotto'?'每批消耗 1 菌种，熟成后不怕放坏。':'';
+ return `<div class="atlas local-site">
+ <div class="atlas-nav"><button data-a="region" data-v="">‹ 所有地点</button><button data-a="region" data-v="${routeNames[(i+9)%10]}" aria-label="上一个地点">‹</button>
+ <small>${i+1} / 10</small><button data-a="region" data-v="${routeNames[(i+1)%10]}" aria-label="下一个地点">›</button></div>
+ <div class="atlas-art widepic" ${routeArt(d)}><div><h2>${DECKS[d].n}</h2>${rules[0]}</div></div>
+ <p>${rules[2]}${extra}${G.tactics[d]}</p>
+ <div class="route-buttons">${lock?`<button class="b" disabled>${lock}</button>`:digButton(d)}${btn('inspect','物资与危险','',false,d)}</div>
+ <div class="region-status">${G.regionalStatus(S,d)}</div>
+ ${tasks.length?`<div class="region-tasks">${tasks.map(t=>`<button data-a="regionJob" data-v="${d}:${t.id}" ${t.why?'disabled':''}><b>${t.label}</b>${Object.keys(t.cost).length?`<span>消耗 ${list(t.cost)}</span>`:''}${t.why?`<span>${t.why}</span>`:''}</button>`).join('')}</div>`:''}
+ <div class="chapter"><h3>${DECKS[d].n}科技树</h3><b>见闻 ${r.xp} · 已建 ${techCount(d)}/4</b></div>
+ <p class="techintro">带回 1 张牌得 1 点本地见闻，带回 2 张以上得 2 点。两条分支都能学，学完解锁最后一项。</p>
+ <div class="tree-grid">${tech}</div>
+ <button class="b" data-a="region" data-v="">返回所有地点</button>
+ </div>`
+}
+function outView(){
+ if(destination)return regionView(destination);
+ const open=routeNames.filter(d=>!G.locked(S,d)),visible=showLocked?routeNames:open;
+ const n=routeNames.reduce((a,d)=>a+techCount(d),0);
+ return `<div class="atlas">
+ <div class="chapter"><h3>岛屿手绘图</h3><small>可去 ${open.length}/10　科技 ${n}/40</small></div>
+ <p class="techintro">点风景管理当地产业，点下方按钮直接采集。每个地方都有自己的科技树。</p>
+ <div class="route-grid">${visible.map(d=>{
+  const D=S.decks[d],locked=G.locked(S,d);
+  return `<article class="route ${locked?'unseen':''}">
+   <button class="atlas-art" data-a="region" data-v="${d}" ${routeArt(d)}><small>${locked?'未开放':routeProgress(d)}</small><div><b>${DECKS[d].n}</b>${G.REGIONS[d][0]} ›</div></button>
+   ${locked?`<button class="link" data-a="region" data-v="${d}">${locked}</button>`:`<div class="route-tools">${digButton(d)}<button data-a="inspect" data-v="${d}" aria-label="${DECKS[d].n}物资与危险">危 ${D.draw.filter(c=>T[c.t].dmg).length}/${D.draw.length}</button></div>`}
+   </article>`}).join('')}</div>
+ ${open.length<10?btn('locked',showLocked?'收起未解锁地点':'预览其余 '+(10-open.length)+' 个地点'):''}
+ <button class="deck venture" data-a="trip">${svg('dice')}<span><b>探险</b><small>${G.shut(S)?'封着门，出不去。':''}${G.tripCost(S,hero())} 体力。翻事件，掷骰子，赢了还能加注，输了全没。</small></span></button>
+ ${huntBtn()}${boardView()}</div>`
+}
+function tripPreview(g){
+ const info=G.REGIONS[g.d],n=g.cards.length;
+ return `<div class="atlas-art digpic" ${routeArt(g.d)}><div><b>${DECKS[g.d].n}</b>${info[0]}</div></div><p class="prospect">${g.danger?'搭手成功可带回已翻到的收获。':n?`现在收手可得 ${Math.min(2,n)} 点当地见闻。`:'至少带回一张物资才能获得见闻。'}${n&&!g.danger?G.tripEffect(S,g):''}</p><p class="techintro">${G.tactics[g.d]}</p>`
+}
+P.biscuit='<circle cx="24" cy="24" r="19" fill="#d99950"/><path d="M13 19l7-6m-3 15 12-12m-4 18 9-9" stroke="#995023" stroke-width="3"/>';
+SP.biscuit=`<g transform="scale(.5)">${P.biscuit}</g>`;
 
 
 const PITCH=28,PER=12;
@@ -3290,7 +3660,7 @@ function digView(){
     text=(g.dodged?`${g.by||'长矛'}挡掉了${T[g.dodged.t].n}。`:'')+(more?(D.draw.length?`牌堆还剩 ${D.draw.length} 张，其中 ${bad} 张危险。`:'牌堆空了，再翻会先洗弃牌。'):'翻到上限了，拿走吧。');
     acts=(more?btn('flip',`再翻一张（${g.n} / ${g.max}）`):'')+btn('keep','收手，拿走','go');
   }
-  return box('翻牌',`<h2>${G.name(S,g.w)}在${DECKS[g.d].n}</h2><div class="stage">${shown.map((c,i)=>kard(c,{big:shown.length<3,flip:fresh==='dig'&&i===shown.length-1})).join('')}</div><p class="say" aria-live="polite">${text}</p><div class="btns">${acts}</div>`);
+  return box('翻牌',`<h2>${G.name(S,g.w)}在${DECKS[g.d].n}</h2>${tripPreview(g)}<div class="stage">${shown.map((c,i)=>kard(c,{big:shown.length<3,flip:fresh==='dig'&&i===shown.length-1})).join('')}</div><p class="say" aria-live="polite">${text}</p><div class="btns">${acts}</div>`);
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const die=n=>`<div class="die ${fresh==='roll'?'roll':''}" role="img" aria-label="掷出 ${n}">${Array.from({length:9},(_,i)=>`<i class="${PIPS[n].includes(i)?'d':''}"></i>`).join('')}</div>`;
@@ -3331,7 +3701,7 @@ function endView(){
   return box('结局',`<h2>${e.win==='sea'?'结局：逃离':e.win==='home'?'结局：安家':'留在岛上了'}</h2><p class="say">${e.why}</p><ul><li>活了 ${S.day} 天，走到${G.AGES[S.age]}</li><li>家园值 ${G.score(S)}，红绳还剩 ${S.hearts} 根</li>${S.pets.length?`<li>还有${S.pets.map(p=>p.name).join('、')}</li>`:''}</ul><div class="btns">${!e.win?backupBtn():""}${e.win==='home'?btn('stay','接着过日子','go'):e.win==='sea'?btn('city','上岸，进城过日子','go'):''}${btn(net?'rematch':'again',net?'原班人马再来一局':'再来一局',e.win?'':'go')}${net?btn('leave','离桌'):''}</div>`);
 }
 function rulesView(){
-  return box('规则',`<h2>小岛生活手册</h2><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
+  return box('规则',`<h2>小岛生活手册</h2><h3>岛屿研究</h3><p>在出门页点一张风景图，打开当地设施和科技树。采集花 1 体力，带回物资会增加此地的见闻，研究和操作设施不扣体力。封门时不能外出，已安排的收成照常送回家。</p><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
   <h3>两种结局，不限时间</h3><ul><li><b>安家</b>：一路发展到铁器时代，造好水渠和砖瓦大屋，家园值到 ${S?S.goal:G.HOME}，立起安家石碑。立完还能接着过。</li><li><b>逃离</b>：造齐龙骨、大帆、石锚、淡水罐，凑齐 3 张海图残片，带够 ${G.SAIL_FOOD} 点食物，花 1 体力下水。</li><li><b>输</b>：你们共用 ${G.HEARTS} 根红绳。谁生命归零就断一根，拉回 2 点生命，当天体力清空，第二天体力 -1。断到没有就输了。</li></ul>
   <h3>一天</h3><ol><li>清晨：翻一张潮汐牌，庄稼长一天，鸡舍鱼篓出东西。</li><li>白天：每人先有 ${G.AP} 点体力，先后随便商量。仓库是两个人共用的。</li><li>过夜：每人饱腹 -1，烧 1 木头。</li></ol>
   <h3>翻牌，小赌（1 体力）</h3><p>选个地方一张一张翻，最多 ${G.FLIPS} 张，随时收手。翻到危险牌就掉生命，这次翻的全丢。对方可以花 1 体力搭把手，人和牌都保住。牌堆剩 ${G.LOW} 张以内，下次去之前会把弃牌洗回来。</p>
@@ -3816,7 +4186,7 @@ async function connect(){
 
 /* two phones: one shared table document. At any moment exactly one seat may act, so writes never compete. */
 const EMO=['救我救我','快点啊','你是猪吗','干得漂亮','再赌一把','亲一口'];
-const FREE=new Set(['audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
+const FREE=new Set(['region','inspect','audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
 const NETKEY='cozy-island-seats',WAIT=20000;
 let dbP=null;
 const useDb=()=>dbP||(dbP=window.claude&&window.claude.use?window.claude.use('db').then(d=>d,()=>null):Promise.resolve(null));
@@ -4033,17 +4403,17 @@ const guard=(no,go)=>{if(no)return tell(no);go()};
 const clear=()=>{pickT=null;pickS=null};
 
 const acts={
-  ...cityActs,...cozyActions,playDog,
+  ...atlasActions,...cityActs,...cozyActions,playDog,
   role(v){const i=picks.indexOf(v);if(i>=0)picks.splice(i,1);else{if(picks.length>1)picks.shift();picks.push(v)}},
-  new(){if(picks.length===2){S=G.homestead(...picks,gentle,breed);me=0;draft='';naming=-1;seedChoice='strawberry';category='now';showLocked=false;tab=gentle?'farm':'out';clear();fresh='dawn';if(S.met!==null)sound('dog');morning();window.scrollTo(0,0)}},
+  new(){if(picks.length===2){S=G.homestead(...picks,gentle,breed);me=0;destination="";draft='';naming=-1;seedChoice='strawberry';category='now';showLocked=false;tab=gentle?'farm':'out';clear();fresh='dawn';if(S.met!==null)sound('dog');morning();window.scrollTo(0,0)}},
   start(){morning();G.start(S)},
   pat(v){if(G.pat(S,hero(),+v)){wag=+v;sound("dog")}},feedPet(v){if(G.feedPet(S,hero(),+v))wag=+v},
   roam(v){guard(G.whyNotRoam(S,+v),()=>G.roam(S,+v))},book(){modal='book'},
   job(v){const [i,j]=v.split(':');G.setJob(S,+i,j)},dress(v){const [i,k]=v.split(':');if(G.dress(S,hero(),+i,k))wag=+i},
-  naming(v){naming=+v;draft=S.pets[+v].name},named(v){G.rename(S,+v,draft);naming=-1},tab(v){tab=v;clear();if(!net)requestAnimationFrame(()=>{const el=document.querySelector(".sticky");if(el&&el.parentElement.getBoundingClientRect().top<0)el.parentElement.scrollIntoView()})},who(v){me=+v;clear()},
+  naming(v){naming=+v;draft=S.pets[+v].name},named(v){G.rename(S,+v,draft);naming=-1},tab(v){if(v==="out"&&tab==="out")destination="";tab=v;clear();if(!net)requestAnimationFrame(()=>{const el=document.querySelector(".sticky");if(el&&el.parentElement.getBoundingClientRect().top<0)el.parentElement.scrollIntoView()})},who(v){me=+v;clear()},
   swapIt(v){const [a,b]=v.split(':');guard(G.whyNotSwap(S,a,b),()=>G.swap(S,a,b))},barter(){barter=!barter},stock(v){pickT=pickT===v?null:v},skill(v){pickS=pickS===+v?null:+v},
-  dig(v){guard(G.whyNotDig(S,hero(),v),()=>{clear();G.dig(S,hero(),v);sound('flip');fresh='dig'})},
-  flip(){G.flip(S);sound('flip');fresh='dig'},keep(){G.keep(S)},help(){G.help(S)},suffer(){G.suffer(S)},
+  dig(v){guard(G.whyNotDig(S,hero(),v),()=>{clear();destination=v;G.dig(S,hero(),v);jumpAtlas();sound('flip');fresh='dig'})},
+  flip(){G.flip(S);sound('flip');fresh='dig'},keep(){G.keep(S);jumpAtlas()},help(){G.help(S);jumpAtlas()},suffer(){G.suffer(S);jumpAtlas()},
   trip(){guard(G.whyNotTrip(S,hero()),()=>{clear();G.trip(S,hero());fresh='event'})},
   tripMate(){G.tripMate(S);S.ask=null},mateAsk(){S.ask='mate'},mateNo(){S.ask='no'},tripPick(v){S.ask=null;G.tripPick(S,+v);fresh='roll'},tripDeeper(){S.ask=null;G.tripDeeper(S);fresh='event'},meetOk(){if(draft)G.rename(S,S.met,draft);S.met=null;draft='';fresh='skill'},
   tripEnd(){draft='';G.tripEnd(S);if(S.met!=null)sound('dog');fresh='skill'},
