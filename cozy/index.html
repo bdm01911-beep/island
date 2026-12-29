@@ -509,6 +509,33 @@ body:not([data-season=c]) .box .tale .say{color:#fffae9}
 .atlas .techintro{margin-top:-5px}
 
 
+
+.galley{margin:10px 0 18px;color:#553923}
+.galley .gift,.isle .b.larder{width:100%;margin:5px 0;background:#fff0ce;border:1px dashed #bb8054;color:#80442d}
+.plate{padding:11px 12px;border:1px solid #d5b087;border-radius:18px;background:#fffaed;box-shadow:0 3px #7c462417;margin:10px 0}
+.dishhead{display:flex;align-items:center;gap:13px;line-height:1.5;font-size:14px}
+.dishhead b{display:block;font-size:18px;color:#74371b}
+.dishart{display:block;background:#fef9e8 url("art/meals.webp") 0 0/300% 300%;border-radius:15px;flex:none;width:95px;aspect-ratio:1}
+.panmix,.cookbar,.dishline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.dishline{justify-content:space-between;margin:18px 0 8px}.dishline b{font-size:17px}
+.galley small,.dishline span{color:#826144;font-size:12px}
+.panmix span{padding:4px 8px;border-radius:9px;background:#e7f0d3;color:#44542e;font-size:13px}
+.panmix .lack{background:#fce2ca;color:#a23c21}
+.isle .galley .primary{background:#46694b;color:white;border-color:#34533b;flex:1;min-height:40px}
+.cookbar .b{min-width:34px}.cookbar b{font-size:13px}
+.recipegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100px,30%),1fr));gap:8px}
+.recipegrid button{background:#fff9eb;border:1px solid #dbbb91;padding:5px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;font-size:14px;line-height:1.4;color:#593621}
+.recipegrid button[aria-pressed=true]{border-color:#a84e29;box-shadow:inset 0 0 0 1px #a84e29;background:#ffebc8}
+.recipegrid .dishart{width:min(93%,105px);border-radius:11px}.foodnotes{font-size:13px;color:#42602e;text-align:center;padding:5px;background:#ecf1d2;border-radius:12px}
+@media(max-width:380px){.dishart{width:74px}.recipegrid{gap:5px}.isle .cookbar .b{padding:6px}.cookbar{gap:4px}}
+
+.isle .cookbar .b:not(.primary){flex:0 0 auto}
+.isle .galley .cookbar .primary{white-space:nowrap;flex:1 0 92px}
+.isle .galley .cookbar{flex-wrap:wrap}
+.galley .dishhead span{display:block;text-wrap:pretty}
+@media(max-width:355px){.isle .galley .cookbar .primary{flex-basis:100%}.isle .galley .cookbar{justify-content:center}}
+
+
 </style>
 </head>
 <body>
@@ -1056,6 +1083,101 @@ function regionalStatus(S,d){
 }
 
 
+
+const ingredients=[...Object.keys(CROPS),'apple','egg','milk','honey','berry','coco','fish','shell','kelp','crab','lob','mush','meat','cheese','jam'];
+const dishes=[
+ ['草莓蛋糕','strawberry grain egg',3,'今天体力 +2，每人每天一块','cake'],
+ ['南瓜浓汤','pumpkin milk',4,'今晚和明晚不生火也不会冻伤','warm'],
+ ['海鲜饭','fish shell grain',4,'今天探险掷骰 +1','dice'],
+ ['田园沙拉','tomato cucumber',3,'今天每块田多收 1 份','salad'],
+ ['蘑菇炖肉','mush meat',3,'下次受伤少掉 2 点生命','shield'],
+ ['蜂蜜面包','honey grain',3,'明天体力上限 +2，清晨补足','bread'],
+ ['豪华海鲜锅','crab fish lob',3,'两人各恢复 2 生命、2 体力，每天一锅','feast'],
+ ['小狗饼干','egg grain',0,'学会击掌，之后每天都能玩','paw']
+].map(([n,a,f,x,id],i)=>({n,key:a.split(' ').sort().join(','),f,x,id,i}));
+const grades=['家常','精制','金牌'];
+function mealInfo(key){
+ if(typeof key!=='string')return;
+ const a=key.split(',');if(a.length<2||a.length>4||a.some(t=>!ingredients.includes(t))||[...a].sort().join(',')!==key)return;
+ const d=dishes.find(r=>r.key===key);
+ if(d)return d;
+ const h=Math.min(2,a.filter(t=>['meat','lob','crab','fish','milk','egg','shell','cheese'].includes(t)).length);
+ const f=Math.min(6,1+a.reduce((n,t)=>n+(T[t].food||1),0));
+ return {key,id:'mix',i:8,f,h,n:[...new Set(a)].map(t=>T[t].n).join('·')+'小炒',x:h?'生命 +'+h:'多加蛋、奶或鱼肉还能补生命'};
+}
+function freeFood(S,t){return Math.min(usable(S,t),S.stock.filter(c=>c.t===t&&!c.k).length)}
+function planDish(S,key){
+ const d=mealInfo(key);if(!d)return;
+ const c={};for(const t of key.split(','))c[t]=(c[t]||0)+1;
+ const times=S.kitchen?.book[key]||0,q=times>=8?2:times>=3?1:0;
+ const limit=Math.min(5,...Object.keys(c).map(t=>Math.floor(freeFood(S,t)/c[t])));
+ return {...d,c,times,q,limit}
+}
+function kitchenGift(S){
+ if(S.phase!=='day'||!S.cozy||S.basket)return false;
+ S.basket=true;gain(S,'egg',2);gain(S,'strawberry');gain(S,'grain',2);
+ say(S,'打开了迎新篮，刚好够做一块草莓蛋糕和一份小狗饼干。');return true
+}
+function cookDish(S,w,key,n){
+ const m=S.men[w],d=planDish(S,key);
+ if(S.phase!=='day'||!m||m.ap<1||!d||!Number.isInteger(n)||n<1||n>d.limit)return false;
+ for(const [t,num] of Object.entries(d.c)){
+  for(let j=0;j<num*n;j++){
+   const index=S.stock.findIndex(c=>!c.k&&c.t===t);
+   toss(S,S.stock.splice(index,1)[0])
+  }
+ }
+ m.ap--;
+ const K=S.kitchen??={book:{},shelf:[]};
+ K.book[key]=d.times+n;
+ const a=K.shelf.find(a=>a.key===key&&a.q===d.q);
+ if(a)a.n+=n;else K.shelf.unshift({key,q:d.q,n});
+ say(S,`${name(S,w)}做好了 ${n} 份${grades[d.q]}${d.n}，已放进食品储藏室。`);return true
+}
+const mealFood=(d,q)=>d.f?Math.min(MAX,d.f+q):0;
+function mealTotal(S){
+ return (S.kitchen?.shelf||[]).reduce((n,a)=>{const d=mealInfo(a.key);return n+(d?mealFood(d,a.q)*a.n*(d.id==='feast'?2:1):0)},0)
+}
+function mealBlock(S,w,d,i){
+ const m=S.men[w],b=m.meal||{},day=S.day;
+ switch(d.id){
+  case 'paw':return !S.pets[i]?'等小狗回家':S.pets[i].out?'出门啦':S.pets[i].snack===day?'今天吃过了':'';
+  case 'feast':return S.feastDay===day?'今天吃过了':'';
+  case 'warm':return b.warm>=day?'还在保暖':'';
+  case 'bread':return b.bread===day+1?'已留好明早的体力':'';
+  case 'shield':return b.shield?'上次的保护还在':'';
+  case 'mix':return m.food>=MAX&&(!d.h||m.life>=MAX)?'已经吃饱了':'';
+  default:return b[d.id]===day?'今天吃过了':''
+ }
+}
+function serveDish(S,w,key,q,i){
+ const shelf=S.kitchen?.shelf,a=shelf?.find(a=>a.key===key&&a.q===q),d=mealInfo(key);
+ if(S.phase!=='day'||!S.men[w]||!a||!a.n||!d||mealBlock(S,w,d,i))return false;
+ if(--a.n===0)shelf.splice(shelf.indexOf(a),1);
+ const m=S.men[w],b=m.meal??={},day=S.day;
+ if(d.id==='paw'){
+  const p=S.pets[i],was=lv(p);p.snack=day;p.paw=true;love(p,3+q);grew(S,p,was);
+  say(S,`${p.name}吃掉了饼干，把前爪放到你手上。去「小狗」找它击掌吧！`);return true
+ }
+ if(d.id==='feast'){
+  S.feastDay=day;S.men.forEach((x,j)=>{feed(S,j,mealFood(d,q));heal(S,j,2);x.ap+=2})
+ }else{
+  feed(S,w,mealFood(d,q));
+  if(d.id==='mix')heal(S,w,d.h);
+  else if(d.id==='shield')b.shield=2;
+  else if(d.id==='warm'||d.id==='bread')b[d.id]=day+1;
+  else {b[d.id]=day;if(d.id==='cake')m.ap+=2}
+ }
+ say(S,(d.id==='feast'?'两人一起':name(S,w))+'吃了'+d.n+'。'+(d.id==='mix'?'':d.x));return true
+}
+function highFive(S,i){
+ const p=petOk(S,i);if(!p?.paw||p.out||p.five===S.day)return false;
+ p.five=S.day;const was=lv(p);love(p,1);grew(S,p,was);
+ p.memory=`第 ${S.day} 天 · ${p.name}啪地拍了一下你的手，又把另一只爪爪也递了过来。`;
+ say(S,p.memory);return true
+}
+
+
 /* the cabinet: five sets of six */
 const SETS={
   shell:{n:'贝壳',at:['beach','reef'],x:'海滩、红树林、珊瑚礁每次最多多翻 1 张',l:['猫眼螺','虎斑贝','月亮贝','左旋螺','鹦鹉螺','会唱歌的海螺']},
@@ -1316,7 +1438,7 @@ function adopt(S,b){
   S.pets.push(p);return p;
 }
 const love=(p,n)=>{p.bond=Math.min(99,p.bond+n)};
-const apMax=(S,w)=>AP+S.men[w].up+Object.keys(S.men[w].gear).filter(g=>PLANS[g].ap).length+(S.built.house?1:0)+(has(S,w,'early')?1:0);
+const apMax=(S,w)=>AP+(S.men[w].meal?.bread===S.day?2:0)+S.men[w].up+Object.keys(S.men[w].gear).filter(g=>PLANS[g].ap).length+(S.built.house?1:0)+(has(S,w,'early')?1:0);
 /* older tables: keep everything, shuffle the new cards in */
 const NEW3={skills:['pill','spirit','nap'],events:['fruit','falls','drum','box']};
 const NEWS={skills:['hoard','curer','picker','haggle','mole'],tides:['shoal','fair','damp','glow','gulls'],events:['crate2','pan','slope','goat','vault','army','bow','hand','whale','books','hermit','wish','gnet','still']};
@@ -1373,7 +1495,7 @@ function create(r0,r1){
 }
 function hurt(S,w,n,why){
   if(S.phase==='end'||n<=0)return;
-  const m=S.men[w];m.life-=n;if(S.siege&&m.life<1)m.life=1; /* shut in is hard, never deadly */
+  const m=S.men[w];if(m.meal?.shield){const cut=Math.min(m.meal.shield,n);m.meal.shield=0;n-=cut;say(S,name(S,w)+'吃过炖肉，少受了 '+cut+' 点伤害。');if(!n)return}m.life-=n;if(S.siege&&m.life<1)m.life=1; /* shut in is hard, never deadly */
   if(m.life>0)return;
   if(S.cozy){
  m.life=2;m.food=Math.max(m.food,2);m.ap=0;m.down=true;
@@ -1519,7 +1641,7 @@ function suffer(S){
   const D=T[g.danger.t],safe=digSafe(S),n=wound(S,g.w,D.dmg);
   toss(S,g.danger);
   if(safe)stow(S,g.cards);else g.cards.forEach(c=>toss(S,c));
-  say(S,`${name(S,g.w)}碰上${D.n}，生命 -${n}${g.cards.length?(safe?'，但牌抓住了':'，翻到的牌全丢了'):''}。`);
+  say(S,`${name(S,g.w)}碰上${D.n}，生命 -${Math.max(0,n-(S.men[g.w].meal?.shield||0))}${g.cards.length?(safe?'，但牌抓住了':'，翻到的牌全丢了'):''}。`);
   S.dig=null;S.phase='day';hurt(S,g.w,n,`栽在${D.n}上。`);return true;
 }
 
@@ -1548,7 +1670,7 @@ function trip(S,w){
   S.men[w].ap-=tripCost(S,w);S.phase='trip';
   S.trip={w,depth:1,ev:drawEvent(S),st:'choose',pot:{},next:[],mate:false,roll:0,opt:-1};return true;
 }
-const tripBonus=S=>{const t=S.trip,e=EVENTS[t.ev];return (S.men[t.w].role==='gambler'?1:0)+(has(S,t.w,'dice')?1:0)+(setDone(S,'feather')?1:0)+(t.mate?1:0)+(e.b&&S.built[e.b]?1:0)};
+const tripBonus=S=>{const t=S.trip,e=EVENTS[t.ev];return (S.men[t.w].meal?.dice===S.day?1:0)+(S.men[t.w].role==='gambler'?1:0)+(has(S,t.w,'dice')?1:0)+(setDone(S,'feather')?1:0)+(t.mate?1:0)+(e.b&&S.built[e.b]?1:0)};
 const tripNeed=(S,i)=>{const n=EVENTS[S.trip.ev].o[i].need;return n?n+S.trip.depth-1:0};
 const passes=(d,b,need)=>d===6||(d!==1&&d+b>=need);
 function odds(S,i){
@@ -1579,7 +1701,7 @@ function tripPick(S,i){
   let n=wound(S,t.w,op.lose.dmg||0);
   const hero=n&&!S.rescued&&S.pets.filter(p=>lv(p)>1&&!p.out).sort((a,b)=>b.bond-a.bond)[0];
   if(hero){S.rescued=true;t.saved=hero.name;n=0;love(hero,1)}
-  t.hurt=n;
+  t.hurt=Math.max(0,n-(S.men[t.w].meal?.shield||0));
   if(op.lose.lose)loseAny(S,op.lose.lose);
   say(S,t.home?`「${EVENTS[t.ev].n}」，${name(S,t.w)}没占着便宜。`:`${name(S,t.w)}探险栽在「${EVENTS[t.ev].n}」。`);
   hurt(S,t.w,n,`折在「${EVENTS[t.ev].n}」。`);return true;
@@ -1670,7 +1792,7 @@ const sow=plant;
 
 
 
-const yieldOf=(S,w)=>3+(S.built.glassh?2:0)+(S.built.plough?2:0)+(S.built.iplough?2:0)+(season(S)===2?1:0)+(has(S,w,'green')?1:0)+(S.men[w].role==='farmer'?1:0);
+const yieldOf=(S,w)=>3+(S.men[w].meal?.salad===S.day?1:0)+(S.built.glassh?2:0)+(S.built.plough?2:0)+(S.built.iplough?2:0)+(season(S)===2?1:0)+(has(S,w,'green')?1:0)+(S.men[w].role==='farmer'?1:0);
 function whyNotReap(S,w){return !ripe(S)?'还没有熟的庄稼':S.men[w].ap<1?name(S,w)+'今天没体力了':''}
 const reap=harvest;
 
@@ -1752,7 +1874,7 @@ function night(S,burn){
   if(!nw)N.push(warm(S)?'温泉管线送来暖气。':S.built.stove?'铁炉子烧得通红，不冷。':'火塘烧着，不冷。');
   else if(burn&&count(S,'wood')>=nw){lose(S,'wood',nw);N.push(`烧掉 ${nw} 木头。`)}
   else if(hasRare(S,'quilt'))N.push('没生火，大花被裹着，一点不冷。');
-  else{const c=season(S)===3?2:1;N.push(`没生火，每人生命 -${c}。`);[0,1].forEach(w=>hurt(S,w,c,'冻倒了。'))}
+  else{const c=season(S)===3?2:1;S.men.forEach((m,w)=>{if(m.meal?.warm>=S.day)N.push(name(S,w)+'喝了浓汤，暖暖和和。');else{N.push(name(S,w)+'没生火，生命 -'+Math.max(0,c-(m.meal?.shield||0))+'。');hurt(S,w,c,'冻倒了。')}})}
   const h=hunger(S);
   [0,1].forEach(w=>{
     if(has(S,w,'bird')&&S.day%2===0)return;
@@ -1797,7 +1919,7 @@ function hint(S){
   if(!S.settled)return `安家：水渠、大屋、家园值 ${score(S)} / ${S.goal}，再立石碑。逃离：大船 ${boat(S)} / 4，海图 ${S.chart} / 3。`;
   return '日子还长，慢慢过。想走的话，船随时能造。';
 }
-return {tripEffect,tactics,REGIONS,notes,knows,wind,highWater,warm,nodeCost,study,researchNeed,areaOptions,operate,regionalStatus,pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound,digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
+return {ingredients,dishes,grades,mealInfo,planDish,freeFood,kitchenGift,cookDish,mealFood,mealTotal,mealBlock,serveDish,highFive,tripEffect,tactics,REGIONS,notes,knows,wind,highWater,warm,nodeCost,study,researchNeed,areaOptions,operate,regionalStatus,pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound:(S,w,n)=>Math.max(0,wound(S,w,n)-(S.men[w].meal?.shield||0)),digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
 })();
 /* The city: two lives, side by side. Each life (men[0], men[1]) is only ever changed by its own player,
    on its own calendar, so two phones never fight over a turn. They reach each other through asks, answers and gifts. */
@@ -3280,7 +3402,7 @@ const SP={
 
 function dogExtras(p,i){
  const actions=['一块玩球','梳梳毛','一起散步'];
- return `<div class="btns small">${actions.map((a,k)=>btn('playDog',p.play?.[k]===S.day?'今天玩过了':a,'',p.play?.[k]===S.day,i+':'+k)).join('')}</div>
+ return `<div class="btns small">${p.paw?btn('highFive',p.five===S.day?'今天击过掌了':'伸手击掌','',p.five===S.day,i):''}${actions.map((a,k)=>btn('playDog',p.play?.[k]===S.day?'今天玩过了':a,'',p.play?.[k]===S.day,i+':'+k)).join('')}</div>
  ${p.memory?`<div class="little-note">${p.memory}</div>`:''}`
 }
 function playDog(v){
@@ -3383,9 +3505,9 @@ function canning(){
  ${items.length?`<div class="btns">${items.map(k=>{const q=Math.min(4,Math.floor(G.usable(S,k)/2));return btn('preserve',T[k].n+' → '+T[G.conserveTo(k)].n+' × '+q,'',!q,k)}).join('')}</div>`:'<p class="empty">收了瓜果就做果酱，蔬菜可以做成罐头。</p>'}</div>`
 }
 function inventory(){
- const points=G.foodPts(S),n=G.over(S),days=Math.floor(points/2),soon=S.stock.filter(c=>T[c.t].s&&G.left(S,c)<=1).length;
+ const points=G.foodPts(S)+G.mealTotal(S),n=G.over(S),days=Math.floor(points/2),soon=S.stock.filter(c=>T[c.t].s&&G.left(S,c)<=1).length;
  return `<div class="supply"><div><b>${days} 天</b>双人口粮</div><div><b>${G.count(S,'wood')} 根</b>木柴</div><div><b>${S.stock.filter(c=>G.KEEPS.includes(c.t)).length} 份</b>珍藏</div></div>
- <p class="tip">按每人每天消耗 1 点饱腹估算，共 ${points} 点。${soon?'今晚有 '+soon+' 份鲜货到期。':''}${n?'院子里另有 '+n+' 份。':''}</p>`
+ <p class="tip">按每人每天消耗 1 点饱腹估算，共 ${points} 点，含熟食 ${G.mealTotal(S)} 点。${soon?'今晚有 '+soon+' 份鲜货到期。':''}${n?'院子里另有 '+n+' 份。':''}</p>`
 }
 function projects(){
  const groups={now:'当下',farm:'农牧',home:'家居',tools:'工具',sea:'航海',all:'全部'};
@@ -3495,6 +3617,75 @@ P.biscuit='<circle cx="24" cy="24" r="19" fill="#d99950"/><path d="M13 19l7-6m-3
 SP.biscuit=`<g transform="scale(.5)">${P.biscuit}</g>`;
 
 
+
+let kitchenPage='menu',dishKey=G.dishes[0].key,handful=[],portions=1;
+const dishIcon=d=>`<i class="dishart" style="background-position:${d.i%3*50}% ${Math.floor(d.i/3)*50}%"></i>`;
+const shelfCount=()=>S.kitchen?.shelf.reduce((n,a)=>n+a.n,0)||0;
+function mealLabel(d,q){
+ if(d.id==='paw')return `亲密 +${3+q} · ${d.x}`;
+ return `${d.id==='feast'?'每人':''}饱腹 +${G.mealFood(d,q)} · ${d.x}`
+}
+function plateView(d){
+ if(!d)return '<p class="tip">选 2 到 4 份食材下锅，可以重复选。搭出食谱里的组合，就能做出对应的招牌菜。</p>';
+ const n=Math.min(portions,d.limit||1);
+ return `<section class="plate">
+ <div class="dishhead">${dishIcon(d)}<div><small>${G.grades[d.q]} · 做过 ${d.times} 份${d.q<2?' · 还差 '+((d.q?8:3)-d.times)+' 份升级':''}</small><b>${d.n}</b><span>${mealLabel(d,d.q)}</span></div></div>
+ <div class="panmix">${Object.entries(d.c).map(([t,a])=>{const have=G.freeFood(S,t);return `<span class="${have<a*n?'lack':''}">${T[t].n} ${have}/${a*n}</span>`}).join('')}</div>
+ <div class="cookbar">${btn('portion','−','',n<=1,n-1)}<b>${n} 份</b>${btn('portion','＋','',n>=d.limit,n+1)}${btn('portion','最多','',n>=d.limit,d.limit)}
+ ${btn('cookDish',!d.limit?'缺食材':!S.men[hero()].ap?'体力不足':'下锅 · 1 体力','primary',!d.limit||S.men[hero()].ap<1)}</div>
+ </section>`
+}
+function recipeBook(){
+ const book=S.kitchen?.book||{},custom=Object.keys(book).map(G.mealInfo).filter(d=>d?.i===8);
+ return `${plateView(G.planDish(S,dishKey))}<p class="tip">食材显示可用量 / 所需量。预留和上锁的都不动。每锅最多 5 份，累计做满 3 份、8 份后，下一锅提升品质。</p>
+ <div class="dishline"><b>食谱图鉴</b><span>已做 ${G.dishes.filter(d=>book[d.key]).length} / 8 道${custom.length?' · 私房菜 '+custom.length+' 道':''}</span></div>
+ <div class="recipegrid">${[...G.dishes,...custom].map(d=>`<button data-a="recipe" data-v="${d.key}" aria-pressed="${d.key===dishKey}">${dishIcon(d)}<b>${d.n}</b><small>${book[d.key]?'✓ ':''}${G.planDish(S,d.key).limit?'可以做':'待备料'}</small></button>`).join('')}</div>`
+}
+function mixView(){
+ const key=[...handful].sort().join(','),items=G.ingredients.filter(t=>G.count(S,t));
+ return `<div class="dishline"><b>我的小炒锅 · ${handful.length}/4</b>${btn('emptyPan','清空','',!handful.length)}</div>
+ <div class="panmix">${handful.map((t,i)=>btn('takeOut',T[t].n+' ×','',false,i)).join('')}</div>
+ ${plateView(G.planDish(S,key))}
+ <p class="tip">点上面的食材可以取出。做过的私房菜会记进图鉴，下次可以照着做。</p>
+ <div class="panmix">${items.map(t=>{const n=G.freeFood(S,t)-handful.filter(a=>a===t).length;return btn('putIn',T[t].n+' ×'+Math.max(0,n),'',n<1||handful.length>=4,t)}).join('')||'篮子空啦，去菜园收些食材吧。'}</div>`
+}
+function shelfView(){
+ const w=hero();
+ return `<div class="dishline"><b>食品储藏室</b><span>共 ${shelfCount()} 份</span></div>
+ <p class="tip">熟食永久保鲜，不占仓库。上方切换用餐人，饱腹和生命最多各 ${G.MAX} 点。</p>
+ ${(S.kitchen?.shelf||[]).map(({key,q,n})=>{
+  const d=G.mealInfo(key);if(!d)return '';
+  const serve=(i,title)=>{const reason=G.mealBlock(S,w,d,i);return btn('serveDish',reason?title+' · '+reason:title,'primary',!!reason,key+'|'+q+'|'+i)};
+  return `<section class="plate"><div class="dishhead">${dishIcon(d)}<div><small>${G.grades[q]} · 剩 ${n} 份</small><b>${d.n}</b><span>${mealLabel(d,q)}</span></div></div>
+  <div class="panmix">${d.id==='paw'?S.pets.map((p,i)=>serve(i,'喂'+p.name)).join('')||'等小狗来家里就可以喂了。':serve(-1,d.id==='feast'?'两人一起吃':'给'+G.name(S,w)+'吃')}</div></section>`}).join('')||'<div class="plate">架子还空着。去食谱挑一道喜欢的吧。</div>'}`
+}
+function kitchenView(){
+ return `<div class="galley"><nav class="choices filters">${Object.entries({menu:'食谱',mix:'自由搭配',shelf:'储藏室 '+shelfCount(),bench:'作坊'}).map(([k,n])=>chooser('cookTab',k,kitchenPage===k,n)).join('')}</nav>
+ ${kitchenPage==='bench'?canning()+craftTab():(S.cozy&&!S.basket?btn('basket','领取迎新篮 · 草莓 ×1　鸟蛋 ×2　粮食 ×2','gift'):'')+(kitchenPage==='menu'?recipeBook():kitchenPage==='mix'?mixView():shelfView())}</div>`
+}
+function mealNotes(){
+ const b=S.men[hero()].meal||{},t=S.day;
+ const words=[b.warm>=t?'保暖 '+(b.warm-t+1)+' 晚':'',b.shield?'下次伤害 −2':'',b.bread>t?'明天体力 +2':b.bread===t?'今日体力上限 +2':'',b.dice===t?'探险掷骰 +1':'',b.salad===t?'每块田 +1':''].filter(Boolean);
+ return words.length?`<div class="foodnotes">${G.name(S,hero())} · ${words.join('　')}</div>`:''
+}
+const topOfKitchen=()=>requestAnimationFrame(()=>{const e=document.querySelector('.sticky');if(e&&e.parentElement.getBoundingClientRect().top<0)e.parentElement.scrollIntoView({block:'start',behavior:'instant'})});
+const mealActions={
+ cookTab(v){kitchenPage=v;tab='work';portions=1;topOfKitchen()},
+ recipe(v){dishKey=v;portions=1;topOfKitchen()},
+ putIn(v){if(handful.length<4)handful.push(v);portions=1},takeOut(v){handful.splice(+v,1);portions=1},emptyPan(){handful=[];portions=1},
+ portion(v){portions=+v},
+ basket(){if(G.kitchenGift(S))sound('reap')},
+ cookDish(){
+  const k=kitchenPage==='mix'?[...handful].sort().join(','):dishKey,d=G.planDish(S,k);
+  if(d&&G.cookDish(S,hero(),k,Math.min(portions,d.limit))){
+   dishKey=k;portions=1;handful=[];sound('reap');kitchenPage='shelf';topOfKitchen()
+  }
+ },
+ serveDish(v){const [key,q,i]=v.split('|');if(G.serveDish(S,hero(),key,+q,+i)){if(+i>=0){wag=+i;sound('dog')}else sound('reap')}},
+ highFive(v){if(G.highFive(S,+v)){wag=+v;sound('dog')}}
+}
+
+
 const PITCH=28,PER=12;
 const defs=()=>`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(SP).map(([k,v])=>`<symbol id="s-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')}</defs></svg>`;
 const thing=(t,x,y,s=25)=>`<use href="#s-${t}" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
@@ -3545,7 +3736,7 @@ function cabView(){
   <div class="group"><h3>稀罕东西 ${S.rare.length} / ${Object.keys(G.RARE).length}<small>岛上没有，送货、挖宝、熬过封门才有</small></h3>${S.rare.length?`<div class="plans">${S.rare.map(k=>`<div class="p"><b>${G.RARE[k].n}</b><span>${G.RARE[k].x}</span></div>`).join('')}</div>`:'<p class="empty">还一件都没有。</p>'}</div>`;
 }
 function storeView(){
-  return `${defs()}${inventory()}<div class="rank"><b>${G.rank(S)}</b><span>${S.stock.length} 份存货 · 库容 ${G.cap(S)} 格</span></div>${Object.keys(G.ROOMS).map(roomView).join('')}${yardView()}<p class="tip">点一间屋子看里头有什么。每间塞满一次，都有奖励，扩大了再塞满，还有。</p>${awards()}${safeView()}${holesView()}<details><summary>收藏柜与稀罕东西</summary>${cabView()}</details>`;
+  return `${defs()}${inventory()}${btn('cookTab','食品储藏室 · '+shelfCount()+' 份熟食','larder',false,'shelf')}<div class="rank"><b>${G.rank(S)}</b><span>${S.stock.length} 份存货 · 库容 ${G.cap(S)} 格</span></div>${Object.keys(G.ROOMS).map(roomView).join('')}${yardView()}<p class="tip">点一间屋子看里头有什么。每间塞满一次，都有奖励，扩大了再塞满，还有。</p>${awards()}${safeView()}${holesView()}<details><summary>收藏柜与稀罕东西</summary>${cabView()}</details>`;
 }
 /* cards of the shared stock, with the day the first of them turns */
 const cardsOf=ok=>{const q={},sr={},soon={},lk={};S.stock.forEach(c=>{q[c.t]=(q[c.t]||0)+1;sr[c.t]=sr[c.t]||c.d;if(c.k)lk[c.t]=(lk[c.t]||0)+1;const l=G.left(S,c);if(T[c.t].s&&l!==Infinity||c.t==='wine')soon[c.t]=Math.min(soon[c.t]||99,l)});
@@ -3623,7 +3814,7 @@ function scene(){
 }
 function tableView(){
  const t=TIDES[S.tide],se=G.SEASONS[G.season(S)],p=G.raidPower(S),d=G.defense(S),left=G.raidDay(S)-S.day;
- const tabs=[['out','出门'],['farm','菜园'],['store','仓库'],['build','建造'],['work','作坊'],['pet','小狗']];
+ const tabs=[['out','出门'],['farm','菜园'],['store','仓库'],['build','建造'],['work','厨房'],['pet','小狗']];
  return `<div class="isle"><aside>
  <header class="top"><h1>${se.n} · 第 ${S.day} 天</h1>${soundButton()}<button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">玩法</button><button class="link" data-a="codex">图鉴</button></header>
  ${net?turnView():''}${scene()}
@@ -3631,8 +3822,8 @@ function tableView(){
  <div class="tidebar"><div><b>${t.n}</b>${weather(t)}</div><div class="goal">${G.hint(S)}</div></div>${siegeView()}
  <div class="wideonly">${folkView()}</div></aside>
  <div class="activities"><div class="sticky">${statusLine()}<nav class="tabs six">${tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-pressed="${tab===k}">${n}${k==='farm'&&G.ripe(S)?'●':''}</button>`).join('')}</nav></div>
- <div class="log" aria-live="polite">${S.log.slice(0,1).map(l=>`<p>${l}</p>`).join('')}</div>
- ${tab==='store'?storeView():(tab==='out'?outView():tab==='build'?projects():tab==='pet'?petView():tab==='work'?canning()+craftTab():farmView())+stockView()}
+ ${mealNotes()}<div class="log" aria-live="polite">${S.log.slice(0,1).map(l=>`<p>${l}</p>`).join('')}</div>
+ ${tab==='store'?storeView():(tab==='out'?outView():tab==='build'?projects():tab==='pet'?petView():tab==='work'?kitchenView():farmView())+stockView()}
  <div class="smallonly">${folkView()}</div></div></div>`
 }
 function weather(t){
@@ -3693,7 +3884,7 @@ function dawnView(){
 }
 function duskView(){
   const h=G.hunger(S),left=S.men[0].ap+S.men[1].ap,w=G.nightWood(S),have=G.count(S,'wood'),p=G.raidPower(S),d=G.defense(S),raid=!S.cozy&&G.raidDay(S)===S.day,c=G.season(S)===3?2:1;
-  return box('过夜',`<h2>天黑了</h2><ul><li>每人饱腹 -${h}，肚子空了就掉生命。</li><li>${w?`烧 ${w} 木头，不烧每人生命 -${c}。仓库里有 ${have} 张。`:'炉火够旺，不用木头。'}</li>${raid?`<li>今晚夜袭，强度 ${p}，你们防御 ${d}。${p>d?`挡不住，要丢 ${(p-d)*2} 张存货${p-d>2?'，每人生命 -1':''}。`:'挡得住。'}</li>`:''}${G.shut(S)==='typh'&&G.tieNeed(S)?`<li>要 ${G.tieNeed(S)} 藤条捆屋顶，有 ${G.count(S,'vine')} 张。${S.cozy?"物资很安全。":"不够就掀掉一角，丢 3 张牌。"}</li>`:''}${!S.cozy&&G.over(S)?`<li>院子里堆着 ${G.over(S)} 张放不下的，今晚要坏 ${Math.ceil(G.over(S)/(G.hasRare(S,'brolly')?6:3))} 张。</li>`:''}${G.hasRare(S,'scope')&&S.tides.length&&!G.shutAt(S.day+1)?`<li>望远镜里看，明天是${TIDES[S.tides[S.tides.length-1]].n}。</li>`:''}${left?`<li>还剩 ${left} 点体力没用，过夜就作废。</li>`:''}${S.pets.some(p=>p.out)?`<li>${S.pets.filter(p=>p.out).map(p=>p.name).join('和')}马上到家。</li>`:''}</ul>
+  return box('过夜',`<h2>天黑了</h2><ul><li>每人饱腹 -${h}，肚子空了就掉生命。</li><li>${w?`烧 ${w} 木头，不烧时，没喝浓汤的人会受 ${c} 点寒冷伤害。仓库里有 ${have} 张。`:'炉火够旺，不用木头。'}</li>${raid?`<li>今晚夜袭，强度 ${p}，你们防御 ${d}。${p>d?`挡不住，要丢 ${(p-d)*2} 张存货${p-d>2?'，每人生命 -1':''}。`:'挡得住。'}</li>`:''}${G.shut(S)==='typh'&&G.tieNeed(S)?`<li>要 ${G.tieNeed(S)} 藤条捆屋顶，有 ${G.count(S,'vine')} 张。${S.cozy?"物资很安全。":"不够就掀掉一角，丢 3 张牌。"}</li>`:''}${!S.cozy&&G.over(S)?`<li>院子里堆着 ${G.over(S)} 张放不下的，今晚要坏 ${Math.ceil(G.over(S)/(G.hasRare(S,'brolly')?6:3))} 张。</li>`:''}${G.hasRare(S,'scope')&&S.tides.length&&!G.shutAt(S.day+1)?`<li>望远镜里看，明天是${TIDES[S.tides[S.tides.length-1]].n}。</li>`:''}${left?`<li>还剩 ${left} 点体力没用，过夜就作废。</li>`:''}${S.pets.some(p=>p.out)?`<li>${S.pets.filter(p=>p.out).map(p=>p.name).join('和')}马上到家。</li>`:''}</ul>
   <div class="btns">${w?btn('night',`烧 ${w} 木头，睡觉`,'go',have<w,'1')+btn('night','不生火','bad'):btn('night','睡觉','go',false,'1')}${btn('close','再等等')}</div>`);
 }
 function endView(){
@@ -3701,7 +3892,7 @@ function endView(){
   return box('结局',`<h2>${e.win==='sea'?'结局：逃离':e.win==='home'?'结局：安家':'留在岛上了'}</h2><p class="say">${e.why}</p><ul><li>活了 ${S.day} 天，走到${G.AGES[S.age]}</li><li>家园值 ${G.score(S)}，红绳还剩 ${S.hearts} 根</li>${S.pets.length?`<li>还有${S.pets.map(p=>p.name).join('、')}</li>`:''}</ul><div class="btns">${!e.win?backupBtn():""}${e.win==='home'?btn('stay','接着过日子','go'):e.win==='sea'?btn('city','上岸，进城过日子','go'):''}${btn(net?'rematch':'again',net?'原班人马再来一局':'再来一局',e.win?'':'go')}${net?btn('leave','离桌'):''}</div>`);
 }
 function rulesView(){
-  return box('规则',`<h2>小岛生活手册</h2><h3>岛屿研究</h3><p>在出门页点一张风景图，打开当地设施和科技树。采集花 1 体力，带回物资会增加此地的见闻，研究和操作设施不扣体力。封门时不能外出，已安排的收成照常送回家。</p><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
+  return box('规则',`<h2>小岛生活手册</h2><h3>海岛厨房</h3><p>在厨房领迎新篮，点食谱看配方。每锅用 1 体力，最多做 5 份。自由搭配会记下你的私房菜。熟食永久保鲜，可以从仓库进入储藏室用餐。吃过饼干的小狗每天都能和你击掌。制作、装罐在厨房的作坊里。</p><h3>岛屿研究</h3><p>在出门页点一张风景图，打开当地设施和科技树。采集花 1 体力，带回物资会增加此地的见闻，研究和操作设施不扣体力。封门时不能外出，已安排的收成照常送回家。</p><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
   <h3>两种结局，不限时间</h3><ul><li><b>安家</b>：一路发展到铁器时代，造好水渠和砖瓦大屋，家园值到 ${S?S.goal:G.HOME}，立起安家石碑。立完还能接着过。</li><li><b>逃离</b>：造齐龙骨、大帆、石锚、淡水罐，凑齐 3 张海图残片，带够 ${G.SAIL_FOOD} 点食物，花 1 体力下水。</li><li><b>输</b>：你们共用 ${G.HEARTS} 根红绳。谁生命归零就断一根，拉回 2 点生命，当天体力清空，第二天体力 -1。断到没有就输了。</li></ul>
   <h3>一天</h3><ol><li>清晨：翻一张潮汐牌，庄稼长一天，鸡舍鱼篓出东西。</li><li>白天：每人先有 ${G.AP} 点体力，先后随便商量。仓库是两个人共用的。</li><li>过夜：每人饱腹 -1，烧 1 木头。</li></ol>
   <h3>翻牌，小赌（1 体力）</h3><p>选个地方一张一张翻，最多 ${G.FLIPS} 张，随时收手。翻到危险牌就掉生命，这次翻的全丢。对方可以花 1 体力搭把手，人和牌都保住。牌堆剩 ${G.LOW} 张以内，下次去之前会把弃牌洗回来。</p>
@@ -4186,7 +4377,7 @@ async function connect(){
 
 /* two phones: one shared table document. At any moment exactly one seat may act, so writes never compete. */
 const EMO=['救我救我','快点啊','你是猪吗','干得漂亮','再赌一把','亲一口'];
-const FREE=new Set(['region','inspect','audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
+const FREE=new Set(['region','inspect','cookTab','recipe','putIn','takeOut','portion','emptyPan','audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
 const NETKEY='cozy-island-seats',WAIT=20000;
 let dbP=null;
 const useDb=()=>dbP||(dbP=window.claude&&window.claude.use?window.claude.use('db').then(d=>d,()=>null):Promise.resolve(null));
@@ -4403,9 +4594,9 @@ const guard=(no,go)=>{if(no)return tell(no);go()};
 const clear=()=>{pickT=null;pickS=null};
 
 const acts={
-  ...atlasActions,...cityActs,...cozyActions,playDog,
+  ...atlasActions,...mealActions,...cityActs,...cozyActions,playDog,
   role(v){const i=picks.indexOf(v);if(i>=0)picks.splice(i,1);else{if(picks.length>1)picks.shift();picks.push(v)}},
-  new(){if(picks.length===2){S=G.homestead(...picks,gentle,breed);me=0;destination="";draft='';naming=-1;seedChoice='strawberry';category='now';showLocked=false;tab=gentle?'farm':'out';clear();fresh='dawn';if(S.met!==null)sound('dog');morning();window.scrollTo(0,0)}},
+  new(){if(picks.length===2){S=G.homestead(...picks,gentle,breed);me=0;kitchenPage="menu";handful=[];portions=1;dishKey=G.dishes[0].key;destination="";draft='';naming=-1;seedChoice='strawberry';category='now';showLocked=false;tab=gentle?'farm':'out';clear();fresh='dawn';if(S.met!==null)sound('dog');morning();window.scrollTo(0,0)}},
   start(){morning();G.start(S)},
   pat(v){if(G.pat(S,hero(),+v)){wag=+v;sound("dog")}},feedPet(v){if(G.feedPet(S,hero(),+v))wag=+v},
   roam(v){guard(G.whyNotRoam(S,+v),()=>G.roam(S,+v))},book(){modal='book'},
