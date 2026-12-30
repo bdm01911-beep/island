@@ -1,0 +1,40 @@
+.flatLinks,.prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flatLinks button,.flatHead .b{background:#273952;border:1px solid #526079;color:#ffe8bd;box-shadow:inset 0 -3px #17253e;border-radius:6px;cursor:pointer}
+.flatLinks button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;font-weight:bold;font-size:15px}
+.flatLinks .pixel,.flatLinks span{color:#ffbd59}
+.flatHead,.flatTools,.albumIntro,.photoNav,.boxTop,.wishList>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flatHead h2{font-size:20px;color:#ffd085}
+.flatTools,.albumIntro,.albumTip,.decorBox{background:#1d2d47;border:1px solid #455776;padding:11px 12px;border-radius:7px}
+.flatTools p,.albumTip,.decorBox p,.albumIntro small,.boxTop span{font-size:13px;color:#c6d3e5}
+.flatTools .btns{margin:0;flex-wrap:nowrap;flex:none}
+.flatTools .go{background:var(--gold);color:var(--ink)}
+.roomStage{position:relative;overflow:hidden;border-radius:5px;box-shadow:0 0 0 2px #512c37,0 3px 0 2px #091324;isolation:isolate}
+.slots{position:absolute;left:3.333%;right:3.333%;top:40.7%;bottom:1.16%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.slots button{font-size:24px;background:transparent;border:0;padding:0;font-weight:bold;color:#ffe197;cursor:pointer;border-radius:5px;text-shadow:0 2px #392235}
+.slots button:disabled{cursor:default}
+.slots.placing button{box-shadow:inset 0 0 0 1px #ffe8af9c;background:#18244230}
+.slots.placing .marked,.slots button:focus-visible{box-shadow:inset 0 0 0 3px #ffdc73;background:#ffdf6b24;outline-offset:-3px}
+.furnGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.furnGrid button{border:1px solid #566887;border-radius:6px;background:#2a405e;display:grid;justify-items:center;cursor:pointer;padding:4px 1px 6px;font-size:13px}
+.furnGrid svg{max-width:68px}
+.furnGrid small{font-size:11px;color:#cdd9e9}
+.furnGrid [aria-pressed=true]{border-color:#ffda89;background:#784232;box-shadow:0 0 0 2px #ffbf58}
+.decorBox summary{color:#ffcd7d;font-size:14px;font-weight:bold;padding:9px 0;cursor:pointer}
+.decorBox details{margin-bottom:5px}
+.wishList>div{border-bottom:1px solid #40506a;padding:5px 0;font-size:13px}
+.wishList span{margin-left:auto;text-align:right}
+.wishList svg{width:46px;flex:none}
+.prints{gap:18px 13px;padding:11px 3px}
+.print{background:#fff1d0;padding:8px 8px 10px;border:0;color:#402835;text-align:left;position:relative;transform:rotate(-1.5deg);box-shadow:0 4px 0 #0a1325;cursor:pointer}
+.print:nth-child(even){transform:rotate(1.5deg)}
+.print::after{content:"";position:absolute;top:-6px;left:34%;width:32%;height:14px;background:#e5b16abd;transform:rotate(-3deg)}
+.print img{width:100%;height:auto;display:block;margin-bottom:6px}
+.print b,.print small{display:block;line-height:1.5}
+.print small,.photoLarge small{color:#775342}
+.albumIntro p{font-size:14px}
+.albumIntro small{white-space:nowrap}
+.photoLarge svg{margin-bottom:12px}
+.photoLarge p{font-size:15px;margin:8px 0}
+.photoNav{font-size:14px}
+@media(hover:hover){.flatLinks button:hover,.furnGrid button:enabled:hover,.print:hover{filter:brightness(1.1)}.slots button:enabled:hover{background:#ffdc8529}}
+@media(max-width:355px){.flatHead h2{font-size:17px}.flatTools .b,.flatHead .b{padding:5px 8px}.furnGrid{gap:4px}.furnGrid button{font-size:12px}.flatLinks button{gap:5px;font-size:14px}}
