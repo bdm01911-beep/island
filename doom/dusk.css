@@ -10,12 +10,12 @@ body {isolation:isolate;background:#0a1325}
 body::before {
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,#051023ea,#0a1629a8 35%,transparent 69%),
-             url(rooftop.png) 70% 50% / cover no-repeat;
+             url(rooftop.webp) 70% 50% / cover no-repeat;
 }
 body:not([data-v=door])::before {
-  background-image:linear-gradient(90deg,#081426db,#101c2e5e),url(rooftop.png);
+  background-image:linear-gradient(90deg,#081426db,#101c2e5e),url(rooftop.webp);
 }
-body[data-v=game]::before {background-image:linear-gradient(#0a1325bf,#071226f2),url(rooftop.png)}
+body[data-v=game]::before {background-image:linear-gradient(#0a1325bf,#071226f2),url(rooftop.webp)}
 h1,h2,.day strong,.lvl,.fh>b,.cn,.shelf span,.vs b {font-weight:800}
 .pixel {width:1.25em;height:1.25em;flex:none;shape-rendering:crispEdges}
 button {transition:background-color .15s,box-shadow .15s,transform .15s}
@@ -61,7 +61,7 @@ body:not([data-v=game]) #app {max-width:none}
   .door {margin:auto;width:min(95%,535px);padding:20px 0}
   body[data-v=door]::before {
     position:absolute;bottom:auto;height:67svh;min-height:360px;
-    background:linear-gradient(#0b132840,transparent 39%,transparent 82%,#0a1325 100%),url(rooftop.png) 82% center / cover;
+    background:linear-gradient(#0b132840,transparent 39%,transparent 82%,#0a1325 100%),url(rooftop.webp) 82% center / cover;
   }
   .landing {width:min(85%,390px);justify-content:start;padding:clamp(24px,5svh,68px) 0 max(16px,env(safe-area-inset-bottom))}
   .brand {width:min(90%,33svh);min-width:190px}
@@ -72,7 +72,7 @@ body:not([data-v=game]) #app {max-width:none}
   .guide {font-size:15px}
 }
 @media(max-height:540px) and (orientation:landscape) {
-  body[data-v=door]::before {position:fixed;height:auto;inset:0;min-height:0;background:linear-gradient(90deg,#071326e8,transparent 74%),url(rooftop.png) 70% center / cover}
+  body[data-v=door]::before {position:fixed;height:auto;inset:0;min-height:0;background:linear-gradient(90deg,#071326e8,transparent 74%),url(rooftop.webp) 70% center / cover}
   .landing {margin-left:7vw;width:min(42vw,340px);padding:20px 0;justify-content:center}
   .brand {width:min(80%,60svh);min-width:170px}
   .wordmark {font-size:10px;margin-top:6px}

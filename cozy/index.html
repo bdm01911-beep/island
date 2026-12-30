@@ -430,6 +430,12 @@ body:not([data-season=c]) .box :is(.tale,.pot,.meet){color:var(--paper)}
 
 .landscape button{width:13%;bottom:8%;filter:drop-shadow(0 3px 2px #59402266)}
 .landscape .painted{pointer-events:none}
+.when{flex:1;min-width:0}.when .facts{gap:1px 8px;justify-content:flex-start}.when .facts span{white-space:nowrap}
+.isle .log.none{height:0;border:0;padding:0;margin-bottom:-10px}
+.sgbar{display:flex;align-items:center;gap:4px 9px;width:100%;min-height:36px;text-align:left;color:inherit}
+.sgbar b{font-size:16px;white-space:nowrap}.isle .sg .sgbar b{color:#ffe9bf}.sgbar span{flex:1;font-size:12.5px;line-height:1.35}
+.sgbar i{font-style:normal;font-size:12px;border:1px solid #ffffff55;border-radius:9px;padding:4px 9px;white-space:nowrap}
+@media(max-width:850px){.isle .sg{padding:4px 10px}.isle .sg.open{padding-bottom:10px}.isle .tidebar{padding:6px 11px}.isle .sgbar b{font-size:14px}.isle .link{min-height:34px}.when h1{line-height:1.15}.isle .landscape>svg{display:block}}
 .painted{overflow:hidden;aspect-ratio:1/1}
 .dogs .painted{width:44px}
 .den:has(.painted),.evdog:has(.painted),.meet:has(.painted){background:radial-gradient(ellipse at 50% 90%,#e7cea0 0,#fff3cc 60%,#f2dab3 100%);padding:5px;border-radius:18px}
@@ -3531,7 +3537,7 @@ const cozyActions={
    if(audible){lastBark=-3000;sound('dog')}else{woof?.pause();context?.suspend().catch(()=>{})}
  },
  mode(v){gentle=v==='cozy'},breed(v){breed=+v;if(breed>=0)sound('dog')},
- category(v){category=v},locked(){showLocked=!showLocked},batch(){onePlot=!onePlot},seed(v){seedChoice=v},
+ needs(){needs=!needs},category(v){category=v},locked(){showLocked=!showLocked},batch(){onePlot=!onePlot},seed(v){seedChoice=v},
  reserve(v){if(!pickT||!T[pickT])return;S.reserve??={};S.reserve[pickT]=Math.max(0,Math.min(G.count(S,pickT), (S.reserve[pickT]||0)+Number(v)))},
  preserve(k){if(G.preserve(S,hero(),k)){sound('reap');tell(S.log[0])}else tell('需要 1 点体力和两份未预留的收成。')},
  rewind(){
@@ -3783,10 +3789,11 @@ function potCard(){
   const no=G.whyNotPot(S);if(!G.shut(S)&&!G.hasRare(S,'pan'))return '';
   return `<div class="hot1">${POT}<div><b>${S.hot?'今天的火锅吃完了':'煮个火锅'}</b><span>${S.hot?'两个人都撑得动不了。':no||`${G.potKinds(S).slice(0,4).map(t=>T[t].n).join('、')}下锅，两人饱腹 +4，生命 +2，不花体力`}</span></div>${btn('hotpot','开锅',no?'':'go',!!no)}</div>`;
 }
+let needs=false;
 function siegeView(){
   const k=G.shut(S),A=G.ahead(S);if(!k&&(!A||A.in>5))return '';
   const kk=k||A.k,c=G.cosy(S,kk,k?S.siege.left:G.SHUT[kk].l),n=c.filter(x=>x[1]).length,H=G.SHUT[kk],miss=c.filter(x=>!x[1]&&(k||!x[0].includes('火锅')));
-  return `<section class="sg">${k?windowArt(k):''}<div class="sgh"><b>${k?`${H.n}，还有 ${S.siege.left} 晚`:`${A.in} 天后${H.n}`}</b><span>${H.x}</span></div><p>${k?'现在过得':'照现在的存货，会过得'}<b>${G.FEEL[G.feel(n-(G.year(S)>2?1:0))]}</b>，${n} / ${c.length} 样。${k?'每晚都算，过完按平均给奖励。':'出不了门，翻牌、探险、送货都不行。'}${miss.length?'还差这些：':'样样都齐了。'}</p>${miss.length?`<ul class="ck">${miss.map(([t])=>`<li>${t}</li>`).join('')}</ul>`:''}</section>${potCard()}`;
+  return `<section class="sg ${needs?'open':''}">${k?windowArt(k):''}<button class="sgbar" data-a="needs" aria-expanded="${needs}"><b>${k?`${H.n}，还有 ${S.siege.left} 晚`:`${A.in} 天后${H.n}`}</b><span>备好 ${n}/${c.length} 样，${k?'现在过得':'会过得'}${G.FEEL[G.feel(n-(G.year(S)>2?1:0))]}</span><i>${needs?'收起':'清单'}</i></button>${needs?`<p>${H.x}${k?'每晚都算，过完按平均给奖励。':'出不了门，翻牌、探险、送货都不行。'}${miss.length?'还差这些：':'样样都齐了。'}</p>${miss.length?`<ul class="ck">${miss.map(([t])=>`<li>${t}</li>`).join('')}</ul>`:''}`:''}</section>${potCard()}`;
 }
 const huntBtn=()=>G.count(S,'tmap')?`<div class="btns">${btn('hunt',`照着藏宝图去挖（1 体力，有 ${G.count(S,'tmap')} 张图）`,'go',!!G.shut(S))}</div>`:'';
 function folkView(){
@@ -3814,15 +3821,16 @@ function scene(){
 }
 function tableView(){
  const t=TIDES[S.tide],se=G.SEASONS[G.season(S)],p=G.raidPower(S),d=G.defense(S),left=G.raidDay(S)-S.day;
+ const siege=siegeView(),stale=`第 ${S.day} 天，${t.n}。`,said=S.log.slice(0,1).filter(l=>l!==stale);
  const tabs=[['out','出门'],['farm','菜园'],['store','仓库'],['build','建造'],['work','厨房'],['pet','小狗']];
  return `<div class="isle"><aside>
- <header class="top"><h1>${se.n} · 第 ${S.day} 天</h1>${soundButton()}<button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">玩法</button><button class="link" data-a="codex">图鉴</button></header>
+ <header class="top"><div class="when"><h1>${se.n} · 第 ${S.day} 天</h1><div class="facts"><span>${G.AGES[S.age]}</span><span>家园 ${G.score(S)}/${S.goal}</span><span>海图 ${S.chart}/3</span></div></div>${soundButton()}<button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">玩法</button><button class="link" data-a="codex">图鉴</button></header>
  ${net?turnView():''}${scene()}
- <div class="facts"><span>${S.cozy?'悠闲安家':'红绳 '+S.hearts}</span><span>${G.AGES[S.age]}</span><span>家园 ${G.score(S)} / ${S.goal}</span><span>海图 ${S.chart} / 3</span>${S.cozy?'':`<span class="hot">${left?left+' 天后':'今晚'}夜袭 ${p}，防御 ${d}</span>`}</div>
- <div class="tidebar"><div><b>${t.n}</b>${weather(t)}</div><div class="goal">${G.hint(S)}</div></div>${siegeView()}
+ ${S.cozy?'':`<div class="facts"><span>红绳 ${S.hearts}</span><span class="hot">${left?left+' 天后':'今晚'}夜袭 ${p}，防御 ${d}</span></div>`}
+ <div class="tidebar"><div><b>${t.n}</b>${weather(t)}</div>${siege?'':`<div class="goal">${G.hint(S)}</div>`}</div>${siege}
  <div class="wideonly">${folkView()}</div></aside>
  <div class="activities"><div class="sticky">${statusLine()}<nav class="tabs six">${tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-pressed="${tab===k}">${n}${k==='farm'&&G.ripe(S)?'●':''}</button>`).join('')}</nav></div>
- ${mealNotes()}<div class="log" aria-live="polite">${S.log.slice(0,1).map(l=>`<p>${l}</p>`).join('')}</div>
+ ${mealNotes()}<div class="log${said.length?'':' none'}" aria-live="polite">${said.map(l=>`<p>${l}</p>`).join('')}</div>
  ${tab==='store'?storeView():(tab==='out'?outView():tab==='build'?projects():tab==='pet'?petView():tab==='work'?kitchenView():farmView())+stockView()}
  <div class="smallonly">${folkView()}</div></div></div>`
 }
