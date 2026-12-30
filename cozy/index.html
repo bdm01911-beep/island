@@ -430,6 +430,20 @@ body:not([data-season=c]) .box :is(.tale,.pot,.meet){color:var(--paper)}
 
 .landscape button{width:13%;bottom:8%;filter:drop-shadow(0 3px 2px #59402266)}
 .landscape .painted{pointer-events:none}
+.dishart.two{background-image:url("art/meals2.webp")}
+.decoart{display:block;width:100%;max-width:92px;aspect-ratio:1;background:url("art/fair.webp") 0 0/400% 200%}
+.prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.prizes div{display:grid;justify-items:center;gap:2px;background:#fffdf5;border:1px solid var(--line);border-radius:14px;padding:8px 4px;font-size:12.5px}
+.soil{position:relative}.dig-up{position:absolute;right:2px;top:2px;min-width:30px;min-height:30px;font-size:11px;color:#fff6de;background:#0003;border-radius:9px}
+.soil.fert{border-color:#6f9a4b;background:#e6efcf}.soil.fert small{color:#4b6b2a}
+.temper{font-size:13px;color:#4b5b33;background:#eef3dc;border-radius:11px;padding:7px 11px}.temper b{margin-right:8px}
+.fairline{font-size:13px;background:#fbeecb;border:1px dashed #d79a3f;border-radius:12px;padding:8px 11px;color:#6b4620}.fairline b{margin-right:7px;color:#9b4d1f}
+.isle .b.gift{width:100%;background:#fff0ce;border:1px dashed #bb8054;color:#80442d}.fair{gap:10px}.awning{border-radius:14px;overflow:hidden;border:1px solid #c98f55;background:#e9c998}
+.stripes{height:22px;background:repeating-linear-gradient(90deg,#c8553d 0 26px,#fff6e2 26px 52px);border-bottom:3px solid #a4432f}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px 6px}.slots>*{display:grid;justify-items:center;align-content:center;gap:1px;min-height:92px;border-radius:11px;background:#fffaf0;color:#5b3d20;font-size:12px;padding:4px 1px}
+.slots b{font-size:12px;text-align:center;line-height:1.25}.slots small{color:#8a6a45}.slots .empty-slot{background:#fff5;border:1.500px dashed #a9794a;color:#7d5a34}
+.fairscore{display:flex;align-items:baseline;gap:10px}.fairscore b{font-size:25px;color:#9b4d1f;white-space:nowrap}.fairscore span{font-size:13px}
+.isle .goods button{display:grid;justify-items:center;background:#fffdf5;color:#5b3d20;border:1px solid var(--line)}.goods button b{font-size:13px}.isle .goods button span{color:#8a6a45}.isle .goods .hit{background:#fff0c4;border-color:#d58a2e}.isle .goods button.dim{opacity:.5}.isle .fair .got{color:#8c4a1c;font-weight:700}.soil small{text-align:center;line-height:1.3}.when .facts{gap:1px 6px}
+.podium{list-style:none;display:grid;gap:6px}.podium li{display:flex;align-items:center;gap:9px;background:#fffdf5;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}.podium i{font-style:normal;font-weight:800;color:#9b4d1f;width:16px;text-align:center}.podium span{flex:1}.podium b{display:block}.podium em{font-style:normal;font-weight:700;white-space:nowrap}.podium .us{background:#fbeecb;border-color:#d79a3f}
 .when{flex:1;min-width:0}.when .facts{gap:1px 8px;justify-content:flex-start}.when .facts span{white-space:nowrap}
 .isle .log.none{height:0;border:0;padding:0;margin-bottom:-10px}
 .sgbar{display:flex;align-items:center;gap:4px 9px;width:100%;min-height:36px;text-align:left;color:inherit}
@@ -798,7 +812,7 @@ const CROPS={
 for(const [k,[n]] of Object.entries(CROPS)){
  if(k==='grain')continue;
  const pts=['melon','pumpkin','yam','potato'].includes(k)?2:1;
- T[k]={n,x:'饱腹 +'+pts,food:pts,s:pts===2?7:4};
+ T[k]={n,x:'饱腹 +'+pts+({cucumber:'，生命 +1',yam:'，今晚不冷',carrot:'，小狗爱吃'}[k]||''),food:pts,s:pts===2?7:4};
  LIVES[k]='food';
 }
 Object.assign(T,{jar:{n:'蔬菜罐头',x:'饱腹 +3',food:3},apple:{n:'苹果',x:'饱腹 +1',food:1,s:5}});
@@ -810,36 +824,50 @@ Object.assign(PLANS,{
 });
 PLANS.glassh.x='全年可种任意作物，每块多收 2 份';
 PLANS.field.max=12;PLANS.field.x='开垦一块新田，最多 12 块';
+const TRAIT={
+ grain:'不挑季节，哪季都能种',strawberry:'娇气，收得少，可卖得最贵',potato:'顶饱，放得住',carrot:'小狗最爱，拿它喂狗，亲密多 2',pea:'养地，下一茬换别的种，那块地多收 2',
+ melon:'四块里有一块会长出巨无霸，多收 5',tomato:'收完自己再红一回，种一次收两回',corn:'鸭羊鱼最爱，拿它当草料，多产 1 份',cucumber:'生吃解渴，吃一根生命也 +1',
+ pumpkin:'摆摊最抢眼，丰收节上分数翻倍',yam:'当天吃一个，夜里没生火也不冷',grape:'种一次能收三回',
+ cabbage:'装罐头出得多，多得一半',radish:'拔出来常带着泥里埋的收藏品'
+};
+const AGAIN={tomato:1,grape:2};
 const cropAt=(S,i)=>S.plants?.[i]||'grain';
 const duration=(S,i)=>Math.max(1,CROPS[cropAt(S,i)][2]-(S.built.well?1:0));
 const canGrow=(S,i)=>warm(S)||season(S)!==3||S.built.canal||S.built.glassh||CROPS[cropAt(S,i)][1]===3;
 const inSeason=(S,k)=>!!CROPS[k]&&(k==='grain'||S.built.glassh||CROPS[k][1]===season(S));
-const harvestSize=(S,w,i)=>yieldOf(S,w)+CROPS[cropAt(S,i)][3]+(S.rich[i]?2:0)+(S.pollen?.[i]?2:0);
+const harvestSize=(S,w,i)=>yieldOf(S,w)+CROPS[cropAt(S,i)][3]+(S.rich[i]?2:0)+(S.pollen?.[i]?2:0)+(S.fert?.[i]&&cropAt(S,i)!=='pea'?2:0);
 function plant(S,w,k='grain',single=false){
  if(S.phase!=='day'||whyNotSow(S,w)||!inSeason(S,k))return false;
  const n=Math.min(single?1:S.built.iplough?4:2,idle(S),count(S,'seed'));
  S.plants??=[];let left=n;
- S.fields.forEach((f,i)=>{if(f===null&&left){S.fields[i]=0;S.rich[i]=lose(S,'muck',1);S.plants[i]=k;left--}});
+ S.fields.forEach((f,i)=>{if(f===null&&left){S.fields[i]=0;S.rich[i]=lose(S,'muck',1);S.plants[i]=k;(S.again??=[])[i]=AGAIN[k]||0;left--}});
  lose(S,'seed',n);S.men[w].ap--;say(S,`${name(S,w)}种下 ${n} 块${CROPS[k][0]}。`);return true;
 }
 function harvest(S,w){
  if(S.phase!=='day'||whyNotReap(S,w))return false;
- const items={};let n=0;
+ const items={},extra=[];let n=0;S.again??=[];S.fert??=[];
  S.fields.forEach((f,i)=>{
    if(f===null||f<duration(S,i))return;
-   const k=cropAt(S,i),q=harvestSize(S,w,i);
-   gain(S,k,q);items[k]=(items[k]||0)+q;S.fields[i]=null;S.rich[i]=0;if(S.pollen)S.pollen[i]=false;n++;
+   const k=cropAt(S,i);let q=harvestSize(S,w,i);
+   if(k==='melon'&&!rnd(4)){q+=5;extra.push('有一个西瓜大得要两个人抬')}
+   if(k==='radish'&&!rnd(4))extra.push('萝卜底下带出'+findPiece(S));
+   gain(S,k,q);items[k]=(items[k]||0)+q;S.rich[i]=0;S.fert[i]=k==='pea';if(S.pollen)S.pollen[i]=false;
+   if(S.again[i]>0){S.again[i]--;S.fields[i]=0}else{S.fields[i]=null;n++}
  });
+ if(S.cozy&&S.built.sword)n+=2;
  gain(S,'seed',n);S.men[w].ap--;
- say(S,`收获 ${Object.entries(items).map(([k,q])=>T[k].n+' × '+q).join('、')}，留种 ${n} 份。`);return true;
+ say(S,`收获 ${Object.entries(items).map(([k,q])=>T[k].n+' × '+q).join('、')}${n?`，留种 ${n} 份`:'，根还留着，接着长'}。${extra.length?extra.join('；')+'。':''}`);return true;
 }
+/* clear a vine that would have gone on giving */
+function uproot(S,i){if(S.phase!=='day'||S.fields[i]==null||!AGAIN[cropAt(S,i)])return false;const k=cropAt(S,i);S.fields[i]=null;S.rich[i]=0;S.again[i]=0;gain(S,'seed');say(S,`把${CROPS[k][0]}藤铲了，留下 1 份种子，地空出来了。`);return true}
 const usable=(S,t)=>Math.max(0,count(S,t)-(S.reserve?.[t]||0));
 const pantryNeed=(S,c)=>Object.entries(c).filter(([k,n])=>usable(S,k)<n).map(([k,n])=>T[k].n+'差'+(n-usable(S,k))+(S.reserve?.[k]?'（已预留）':'')).join('、');
 const conserveTo=k=>['apple','grape','strawberry','melon'].includes(k)?'jam':'jar';
+const bottles=(S,k)=>{const q=Math.min(4,Math.floor(usable(S,k)/2));return k==='cabbage'?q+Math.ceil(q/2):q};
 function preserve(S,w,k){
  if(S.phase!=='day'||(!CROPS[k]&&k!=='apple')||k==='grain'||usable(S,k)<2||!S.men[w].ap)return false;
- const t=conserveTo(k),q=Math.min(4,Math.floor(usable(S,k)/2));
- lose(S,k,q*2);gain(S,t,q);S.men[w].ap--;say(S,`${T[k].n}装好了，得到 ${q} 瓶${T[t].n}。`);return true;
+ const t=conserveTo(k),q=Math.min(4,Math.floor(usable(S,k)/2)),y=bottles(S,k);
+ lose(S,k,q*2);gain(S,t,y);S.men[w].ap--;say(S,`${T[k].n}装好了，得到 ${y} 瓶${T[t].n}。`);return true;
 }
 function homestead(a,b,cozy=true,breed=0){
  const s=create(a,b);s.cozy=cozy;s.firstDog=breed;
@@ -1099,8 +1127,17 @@ const dishes=[
  ['蘑菇炖肉','mush meat',3,'下次受伤少掉 2 点生命','shield'],
  ['蜂蜜面包','honey grain',3,'明天体力上限 +2，清晨补足','bread'],
  ['豪华海鲜锅','crab fish lob',3,'两人各恢复 2 生命、2 体力，每天一锅','feast'],
- ['小狗饼干','egg grain',0,'学会击掌，之后每天都能玩','paw']
-].map(([n,a,f,x,id],i)=>({n,key:a.split(' ').sort().join(','),f,x,id,i}));
+ ['小狗饼干','egg grain',0,'学会击掌，之后每天都能玩','paw'],
+ ['土豆烧肉','potato carrot meat',5,'今天翻牌，每次最多多翻 1 张','dig'],
+ ['豌豆炒蛋','pea egg',3,'地里的庄稼马上多长 1 天，每天一次','rise'],
+ ['玉米排骨汤','corn meat',3,'两人各恢复 2 生命，每天一锅','bone'],
+ ['西瓜奶冻','melon milk',3,'分老海龟一碗，它今天多换 3 次','turtle'],
+ ['蜂蜜葡萄','grape honey',2,'拿来待客，今天订单报酬多 2 样','tip'],
+ ['拔丝红薯','yam honey',2,'两人体力各 +1，每天一盘','duo'],
+ ['白菜炖锅','cabbage mush meat',4,'生命 +2；封门时每晚多一样舒坦，连着 3 晚','stew'],
+ ['萝卜鱼汤','radish fish',4,'今晚不掉饱腹','full'],
+ ['草莓冰淇淋','strawberry milk honey',2,'明天两人体力各 +1，要先有冰窖','ice']
+].map(([n,a,f,x,id],i)=>({n,key:a.split(' ').sort().join(','),f,x,id,i:i<8?i:i+1,pair:['feast','bone','duo','ice'].includes(id)}));
 const grades=['家常','精制','金牌'];
 function mealInfo(key){
  if(typeof key!=='string')return;
@@ -1116,8 +1153,9 @@ function planDish(S,key){
  const d=mealInfo(key);if(!d)return;
  const c={};for(const t of key.split(','))c[t]=(c[t]||0)+1;
  const times=S.kitchen?.book[key]||0,q=times>=8?2:times>=3?1:0;
- const limit=Math.min(5,...Object.keys(c).map(t=>Math.floor(freeFood(S,t)/c[t])));
- return {...d,c,times,q,limit}
+ const need=d.id==='ice'&&!S.built.ice&&!S.built.frostbox?'先造'+PLANS.ice.n:'';
+ const limit=need?0:Math.min(5,...Object.keys(c).map(t=>Math.floor(freeFood(S,t)/c[t])));
+ return {...d,c,times,q,limit,need}
 }
 function kitchenGift(S){
  if(S.phase!=='day'||!S.cozy||S.basket)return false;
@@ -1133,7 +1171,7 @@ function cookDish(S,w,key,n){
    toss(S,S.stock.splice(index,1)[0])
   }
  }
- m.ap--;
+ m.ap--;if(d.id==='ice'&&S.cozy&&S.built.frostbox)n++;
  const K=S.kitchen??={book:{},shelf:[]};
  K.book[key]=d.times+n;
  const a=K.shelf.find(a=>a.key===key&&a.q===d.q);
@@ -1142,14 +1180,19 @@ function cookDish(S,w,key,n){
 }
 const mealFood=(d,q)=>d.f?Math.min(MAX,d.f+q):0;
 function mealTotal(S){
- return (S.kitchen?.shelf||[]).reduce((n,a)=>{const d=mealInfo(a.key);return n+(d?mealFood(d,a.q)*a.n*(d.id==='feast'?2:1):0)},0)
+ return (S.kitchen?.shelf||[]).reduce((n,a)=>{const d=mealInfo(a.key);return n+(d?mealFood(d,a.q)*a.n*(d.pair?2:1):0)},0)
 }
 function mealBlock(S,w,d,i){
  const m=S.men[w],b=m.meal||{},day=S.day;
  switch(d.id){
   case 'paw':return !S.pets[i]?'等小狗回家':S.pets[i].out?'出门啦':S.pets[i].snack===day?'今天吃过了':'';
   case 'feast':return S.feastDay===day?'今天吃过了':'';
-  case 'warm':return b.warm>=day?'还在保暖':'';
+  case 'warm':return b.warm>day?'还在保暖':'';
+  case 'rise':return S.riseDay===day?'今天长过了':S.fields.some((f,i)=>f!==null&&f<duration(S,i)&&canGrow(S,i))?'':'地里没有在长的';
+  case 'bone':case 'duo':return S[d.id+'Day']===day?'今天吃过了':'';
+  case 'turtle':case 'tip':return S[d.id+'Day']===day?'今天请过了':'';
+  case 'ice':return S.iceDay>day?'明早的体力留好了':'';
+  case 'stew':return S.stew>=day?'锅还热着':'';
   case 'bread':return b.bread===day+1?'已留好明早的体力':'';
   case 'shield':return b.shield?'上次的保护还在':'';
   case 'mix':return m.food>=MAX&&(!d.h||m.life>=MAX)?'已经吃饱了':'';
@@ -1165,16 +1208,20 @@ function serveDish(S,w,key,q,i){
   const p=S.pets[i],was=lv(p);p.snack=day;p.paw=true;love(p,3+q);grew(S,p,was);
   say(S,`${p.name}吃掉了饼干，把前爪放到你手上。去「小狗」找它击掌吧！`);return true
  }
- if(d.id==='feast'){
-  S.feastDay=day;S.men.forEach((x,j)=>{feed(S,j,mealFood(d,q));heal(S,j,2);x.ap+=2})
+ if(d.pair){
+  S.men.forEach((x,j)=>{feed(S,j,mealFood(d,q));if(d.id==='feast'||d.id==='bone')heal(S,j,2);if(d.id==='feast')x.ap+=2;if(d.id==='duo')x.ap++});
+  S[d.id+'Day']=d.id==='ice'?day+1:day
  }else{
   feed(S,w,mealFood(d,q));
   if(d.id==='mix')heal(S,w,d.h);
   else if(d.id==='shield')b.shield=2;
   else if(d.id==='warm'||d.id==='bread')b[d.id]=day+1;
+  else if(d.id==='rise'){S.riseDay=day;grow(S)}
+  else if(d.id==='turtle'||d.id==='tip')S[d.id+'Day']=day;
+  else if(d.id==='stew'){S.stew=day+2;heal(S,w,2)}
   else {b[d.id]=day;if(d.id==='cake')m.ap+=2}
  }
- say(S,(d.id==='feast'?'两人一起':name(S,w))+'吃了'+d.n+'。'+(d.id==='mix'?'':d.x));return true
+ say(S,(d.pair?'两人一起':name(S,w))+'吃了'+d.n+'。'+(d.id==='mix'?'':d.x));return true
 }
 function highFive(S,i){
  const p=petOk(S,i);if(!p?.paw||p.out||p.five===S.day)return false;
@@ -1230,6 +1277,21 @@ const ORDERS={
   chef:{n:'大厨',x:'今晚来的客人很挑，上回把盘子退了。',w:{lob:3,wine:2},g:{skill:1,bronze:2},r:6},
   wed:{n:'海上婚礼',x:'新郎晕船，新娘掌舵，酒席靠你们了。',w:{jam:3,cheese:2,wine:3,segg:4},g:{rare:1,col:2},r:8},
   auct:{n:'拍卖行',x:'听说你们地窖里有放了好久的。',w:{aged:3},g:{rare:1,iron:1},r:8},
+  can1:{n:'幼儿园食堂',x:'小朋友说胡萝卜是兔子吃的，老师说好，今天都当兔子。',w:{carrot:4},g:{cloth:2,salt:2}},
+  tale:{n:'说书先生',x:'讲到豌豆公主，床垫借好了，就差豌豆。多拿几颗保险。',w:{pea:4},g:{skill:1}},
+  cap:{n:'过生日的船长',x:'六十大寿，蛋糕上非要插满草莓，谁劝跟谁急。',w:{strawberry:5},g:{glass:2,col:1}},
+  chip:{n:'薯条摊',x:'油都热了，土豆还在你们地里。',w:{potato:6},g:{salt:4,cloth:1}},
+  brag:{n:'卖瓜的老王',x:'一路都在夸自己的瓜甜，夸完发现瓜吃没了。',w:{melon:5},g:{tmap:1,cloth:2}},
+  red:{n:'番茄大战组委会',x:'全镇的人都换好白衣服了，就等开打。',w:{tomato:7},g:{col:2}},
+  film:{n:'放电影的船',x:'今晚甲板上放电影，爆米花机转了半天，里头是空的。',w:{corn:5},g:{glass:2,seed:3}},
+  mask:{n:'敷脸的小姐妹',x:'一人两片黄瓜，闭着眼睛躺了一下午，在等你。',w:{cucumber:5},g:{herb:2,cloth:2}},
+  cart:{n:'南瓜马车婚礼',x:'新娘说没有南瓜车就不上船，新郎已经急得下水了。',w:{pumpkin:6},g:{rare:1},r:2},
+  bakeyam:{n:'烤红薯大爷',x:'炉子都推到码头上了，香味还没到。',w:{yam:5},g:{wood:4,tmap:1}},
+  foot:{n:'酿酒的老头',x:'踩葡萄的脚都洗干净了，洗了三遍。',w:{grape:6},g:{wine:3,col:1}},
+  vat:{n:'东北大姨',x:'大缸刷出来了，石头也搬好了，没白菜怎么过冬。',w:{cabbage:7},g:{smeat:2,skill:1}},
+  pull:{n:'拔萝卜剧团',x:'老爷爷老奶奶小花猫都到齐了，缺个萝卜。',w:{radish:5},g:{cloth:2,col:1}},
+  tin:{n:'下南洋的货船',x:'三个月见不着绿的，罐头有多少要多少。',w:{jar:5},g:{glass:2,skill:1},r:2},
+  food:{n:'环岛美食节',x:'评委胃口很好，嘴也很刁，什么都要尝一口。',w:{jar:4,jam:3,grain:5},g:{rare:1,col:1},r:4},
   king:{n:'隔壁岛的国王',x:'他说是国王。岛上就他一个人。',w:{aged:2,pearl:2,smeat:3},g:{rare:1,col:3,tmap:1},r:12},
 };
 /* shut in: snow at the end of every winter, a typhoon at the end of every summer from the second year */
@@ -1360,7 +1422,7 @@ function grant(S,w,pot){
     }
     else if(k==='vigor'){for(let i=0;i<n;i++)if(train(S,w))got.push('一身力气，体力上限 +1');else{offer(S,w);got.push('技能')}}
     else if(k==='col')for(let i=0;i<n;i++)got.push(findPiece(S));
-    else if(k==='rare')for(let i=0;i<n;i++){const l=Object.keys(RARE).filter(r=>!hasRare(S,r));if(l.length){const r=l[rnd(l.length)];S.rare.push(r);got.push(RARE[r].n);say(S,`稀罕东西：${RARE[r].n}。${RARE[r].x}。`)}else{gain(S,'crystal',2);offer(S,w);got.push('水晶×2、技能')}}
+    else if(k==='rare')for(let i=0;i<n;i++){const l=Object.keys(RARE).filter(r=>!hasRare(S,r));if(l.length){const r=l[rnd(l.length)];S.rare.push(r);got.push(RARE[r].n);say(S,`稀罕东西：${RARE[r].n}。${rareText(S,r)}。`)}else{gain(S,'crystal',2);offer(S,w);got.push('水晶×2、技能')}}
     else if(k==='bird'){S.bird=true;got.push('一只大鸟')}
     else if(k==='life'){heal(S,w,n);got.push(`生命 +${n}`)}
     else if(k==='food'){feed(S,w,n);got.push(`饱腹 +${n}`)}
@@ -1377,7 +1439,7 @@ const tieNeed=S=>S.built.mud?0:2;
 function cosy(S,k=shut(S),days=S.siege?S.siege.left:SHUT[k].l){
   const kinds=KEEPS.filter(t=>count(S,t)),fuel=k==='snow'?nightWood(S,k):tieNeed(S),t=SHUT[k].t,eat=hunger(S,k)*2*days;
   return [[fuel?`${SHUT[k].tn}够用（${count(S,t)} / ${fuel*days}）`:k==='snow'?'炉子不用添柴':'屋子不用捆',count(S,t)>=fuel*days],[`吃的管够（${foodPts(S)} / ${eat}）`,foodPts(S)>=eat],[`腌货有 3 样（${kinds.length} / 3）`,kinds.length>2],['地窖里有酒',!!(count(S,'wine')+count(S,'aged'))],
-    ['屋子结实，泥砖屋起步',!!S.built.mud],['屋里有毛茸茸的',!!(S.pets.length||herdAll(S))],[`存货过半（${S.stock.length} / ${Math.ceil(cap(S)/2)}）`,S.stock.length*2>=cap(S)],['今天吃了火锅',!!S.hot]].concat(hasRare(S,'box')?[['八音盒一直响着',true]]:[]);
+    ['屋子结实，泥砖屋起步',!!S.built.mud],['屋里有毛茸茸的',!!(S.pets.length||herdAll(S))],[`存货过半（${S.stock.length} / ${Math.ceil(cap(S)/2)}）`,S.stock.length*2>=cap(S)],['今天吃了火锅',!!S.hot]].concat(hasRare(S,'box')?[['八音盒一直响着',true]]:[],S.stew>=S.day?[['白菜炖锅还热着',true]]:[],S.deco?.length?[['屋里摆着丰收节的奖品',true]]:[]);
 }
 const FEEL=['又冷又饿','凑合','还行','挺舒服','舒坦得不想出门'];
 const feel=n=>n>=7?4:n>=5?3:n>=3?2:n>=2?1:0;
@@ -1385,12 +1447,12 @@ const feel=n=>n>=7?4:n>=5?3:n>=3?2:n>=2?1:0;
 const herdAll=S=>Object.values(S.herd).reduce((a,n)=>a+n,0);
 function whyNotHerd(S,k){return !S.built[k]?`先造${PLANS[k].n}`:S.herd[k]>=HERD?'住满了':short(S,LIVE[k].c)}
 function addHerd(S,w,k){if(S.phase!=='day'||!LIVE[k]||whyNotHerd(S,k))return false;for(const [t,n] of Object.entries(LIVE[k].c))lose(S,t,n);S.herd[k]++;say(S,`${PLANS[k].n}又添了 1 ${LIVE[k].u}${LIVE[k].n}。`);return true}
-const fodder=S=>FEED.filter(t=>count(S,t)).sort((a,b)=>foodOf(S,a)-foodOf(S,b))[0]||'';
-function feedHerd(S,w,k){const t=fodder(S);if(S.phase!=='day'||!LIVE[k]||!S.herd[k]||S.hfed[k]||!t)return false;lose(S,t,1);S.hfed[k]=1;say(S,`${name(S,w)}给${PLANS[k].n}添了 1 张${T[t].n}。`);return true}
-const herdOut=(S,k,fed)=>S.herd[k]?fed?S.herd[k]+1:Math.ceil(S.herd[k]/2):0;
+const fodder=S=>usable(S,'corn')?'corn':FEED.filter(t=>count(S,t)).sort((a,b)=>foodOf(S,a)-foodOf(S,b))[0]||'';
+function feedHerd(S,w,k){const t=fodder(S);if(S.phase!=='day'||!LIVE[k]||!S.herd[k]||S.hfed[k]||!t)return false;lose(S,t,1);S.hfed[k]=t==='corn'?2:1;say(S,`${name(S,w)}给${PLANS[k].n}添了 1 张${T[t].n}。`);return true}
+const herdOut=(S,k,fed)=>S.herd[k]?fed?S.herd[k]+Number(fed):Math.ceil(S.herd[k]/2):0;
 /* the board */
 const boardMax=S=>S.built.board?3+(S.built.dock?2:0):0;
-const reach=(S,t)=>count(S,t)>0||Object.keys(DECKS).some(d=>DECKS[d].list[t]&&!locked(S,d))||!!(WORKS[t]&&S.built[WORKS[t].need])||Object.keys(LIVE).some(k=>S.herd[k]&&LIVE[k].t===t)||(t==='grain'&&S.fields.length>0)||(t==='aged'&&!!S.built.vat)||(t==='egg'&&!!S.built.coop);
+const reach=(S,t)=>count(S,t)>0||Object.keys(DECKS).some(d=>DECKS[d].list[t]&&!locked(S,d))||!!(WORKS[t]&&S.built[WORKS[t].need])||Object.keys(LIVE).some(k=>S.herd[k]&&LIVE[k].t===t)||(t==='grain'&&S.fields.length>0)||(t!=='grain'&&!!CROPS[t]&&S.fields.length>0&&(inSeason(S,t)||S.fields.some((f,i)=>f!==null&&cropAt(S,i)===t)))||(t==='jar'&&S.fields.length>0)||(t==='aged'&&!!S.built.vat)||(t==='egg'&&!!S.built.coop);
 function post(S,all){
   if(all)S.orders=[];const now=S.orders.map(q=>q.k);
   for(let left=boardMax(S)-S.orders.length;left>0;left--){
@@ -1399,7 +1461,7 @@ function post(S,all){
     now.push(k);S.orders.push({k,till:S.day+6+rnd(4)});if(!all)break;
   }
 }
-const tips=S=>(setDone(S,'coin')?1:0)+(hasRare(S,'cat')?1:0)+(S.built.dock?1:0);
+const tips=S=>(S.tipDay===S.day?2:0)+(S.cozy&&S.built.gate?1:0)+(setDone(S,'coin')?1:0)+(hasRare(S,'cat')?1:0)+(S.built.dock?1:0);
 function fill(S,w,k){
   const i=S.orders.findIndex(q=>q.k===k);if(S.phase!=='day'||S.offers.length||shut(S)||i<0||short(S,ORDERS[k].w))return false;
   for(const [t,n] of Object.entries(ORDERS[k].w))lose(S,t,n);S.orders.splice(i,1);S.sold++;S.lately=[k,...S.lately].slice(0,8);
@@ -1444,11 +1506,11 @@ function adopt(S,b){
   S.pets.push(p);return p;
 }
 const love=(p,n)=>{p.bond=Math.min(99,p.bond+n)};
-const apMax=(S,w)=>AP+(S.men[w].meal?.bread===S.day?2:0)+S.men[w].up+Object.keys(S.men[w].gear).filter(g=>PLANS[g].ap).length+(S.built.house?1:0)+(has(S,w,'early')?1:0);
+const apMax=(S,w)=>AP+(S.iceDay===S.day?1:0)+(S.men[w].meal?.bread===S.day?2:0)+S.men[w].up+Object.keys(S.men[w].gear).filter(g=>PLANS[g].ap).length+(S.built.house?1:0)+(has(S,w,'early')?1:0);
 /* older tables: keep everything, shuffle the new cards in */
 const NEW3={skills:['pill','spirit','nap'],events:['fruit','falls','drum','box']};
 const NEWS={skills:['hoard','curer','picker','haggle','mole'],tides:['shoal','fair','damp','glow','gulls'],events:['crate2','pan','slope','goat','vault','army','bow','hand','whale','books','hermit','wish','gnet','still']};
-const blank=()=>({rooms:{food:0,wood:0,ore:0,cel:0},full:{food:0,wood:0,ore:0,cel:0},col:{},rare:[],herd:{duck:0,pen:0,hive:0,pond:0},hfed:{},orders:[],sold:0,lately:[],deal:null,todo:[],knock:null,indoor:[],holes:[],hunt:null,siege:null,hot:false,bird:false,rich:[],goal:HOME,after:null});
+const blank=()=>({rooms:{food:0,wood:0,ore:0,cel:0},full:{food:0,wood:0,ore:0,cel:0},col:{},rare:[],herd:{duck:0,pen:0,hive:0,pond:0},hfed:{},orders:[],sold:0,lately:[],deal:null,todo:[],knock:null,indoor:[],holes:[],hunt:null,siege:null,hot:false,bird:false,rich:[],goal:HOME,after:null,again:[],fert:[],deco:[],fest:null});
 /* the hoarding edition: every room starts big enough for what is already there */
 function up10(S){
   Object.assign(S,blank(),{goal:48,v:10,spearUsed:+!!S.spearUsed});S.stock.forEach(c=>{if(T[c.t].s)c.b=S.day});
@@ -1459,10 +1521,12 @@ function up10(S){
   return S;
 }
 const whole=S=>['rooms','full','herd','col','hfed'].every(k=>S[k]&&typeof S[k]==='object')&&['rare','orders','lately','todo','indoor','holes','rich','stock'].every(k=>Array.isArray(S[k]))&&S.orders.every(q=>q&&ORDERS[q.k])&&S.todo.every(q=>q&&EVENTS[q.e])&&S.rare.every(k=>RARE[k])&&S.stock.every(c=>c&&T[c.t])&&Object.keys(DECKS).every(d=>S.decks[d]);
-function fix(S){S=fix9(S);return S&&S.v===9?up10(S):S&&whole(S)?S:null}
+function up11(S){S.again??=[];S.fert??=[];S.deco??=[];if(S.day>0&&!S.fest)newFair(S);S.v=11;return S}
+const good11=S=>['again','fert','deco'].every(k=>Array.isArray(S[k]))&&S.deco.every(k=>DECO[k])&&(!S.fest||THEME[S.fest.th]&&Array.isArray(S.fest.riv)&&S.fest.riv.every(r=>r&&RIVAL[r[0]]));
+function fix(S){S=fix9(S);if(S&&S.v===9)S=up10(S);if(S&&S.v===10)S=up11(S);return S&&whole(S)&&good11(S)?S:null}
 function fix9(S){
   if(!S||typeof S!=='object'||!Array.isArray(S.men)||S.men.length!==2||!S.men.every(m=>m&&ROLES[m.role]))return null;
-  if(S.v>4&&S.v<11){if(S.phase==='city'){if(!(typeof C!=='undefined'&&C.ok(S.city)))return null;C.up(S);if(!C.shaped(S))return null}if(S.v<10)S.v=9;S.swaps=S.swaps||0;return Array.isArray(S.seen)&&Array.isArray(S.tales)&&S.tales.every(t=>t&&TALES[t.id])&&S.decks&&S.decks.volcano&&Array.isArray(S.pets)&&S.pets.every(p=>p&&BREEDS[p.kind]&&JOBS[p.job]&&Array.isArray(p.wear)&&Array.isArray(p.pat))?S:null}
+  if(S.v>4&&S.v<12){if(S.phase==='city'){if(!(typeof C!=='undefined'&&C.ok(S.city)))return null;C.up(S);if(!C.shaped(S))return null}if(S.v<10)S.v=9;S.swaps=S.swaps||0;return Array.isArray(S.seen)&&Array.isArray(S.tales)&&S.tales.every(t=>t&&TALES[t.id])&&S.decks&&S.decks.volcano&&Array.isArray(S.pets)&&S.pets.every(p=>p&&BREEDS[p.kind]&&JOBS[p.job]&&Array.isArray(p.wear)&&Array.isArray(p.pat))?S:null}
   if(S.v===2){
     S.pets=[];S.men.forEach(m=>{m.up=0;m.gear={};m.nap=false});
     if(S.dog){adopt(S,0);love(S.pets[0],6)}delete S.dog;
@@ -1479,12 +1543,62 @@ function fix9(S){
   S.decks.volcano={draw:shuffle(cards('volcano')),disc:[]};
   S.eventDraw=shuffle(S.eventDraw.concat(['tube','smith','bear']));return S;
 }
+const EASY={
+  fence:'爬满牵牛花，每 3 天蜜蜂留下 1 野蜜',wall:'墙头种花晒太阳，每天清晨生命较低的人 +1',spear:'每天挡掉第一张危险牌',sword:'立在田头当稻草人，每次收割多得 2 种子',
+  bell:'清早敲一下，每天有 1 个人体力 +1，两人轮着来',gate:'气派，订单报酬多 1 样',ice:'能做草莓冰淇淋',frostbox:'做冰淇淋每锅多出 1 份',cellar:'地窖多放 12 张',
+  safe:'锁 10 张当传家宝，每季第一天多长出 1 张',isafe:'保险箱多锁 14 张，每季再多长 1 张'
+};
+const planText=(S,k)=>S&&S.cozy&&EASY[k]||PLANS[k].x;
+const skillText=(S,k)=>S&&S.cozy&&k==='smoke'?'点起来熏肉，得 2 腊肉':SKILLS[k].x;
+const rareText=(S,k)=>S&&S.cozy&&k==='brolly'?'下雨天一起撑，两人生命各 +1':RARE[k].x;
+const GUARD=['每 3 天清晨叼个小礼物放你鞋里','每 3 天清晨叼个小礼物放你鞋里','隔天清晨叼小礼物，偶尔是收藏品','隔天清晨叼小礼物，偶尔是收藏品','每天清晨叼小礼物，偶尔是收藏品'];
+const jobText=(S,j,l)=>S.cozy&&j==='guard'?GUARD[l-1]:JOBS[j].x[l-1];
+function easyDawn(S){
+  if(!S.cozy)return;const b=S.built,N=S.night,g=jobLv(S,'guard');
+  if(b.fence&&S.day%3===0){gain(S,'honey');N.push('牵牛花开了一篱笆，蜜蜂留下 1 野蜜。')}
+  if(b.wall)heal(S,weak(S),1);
+  if(b.safe&&(S.day-1)%SEASON===0&&S.day>1){const l=S.stock.filter(c=>c.k).map(c=>c.t);if(l.length){const got=Array.from({length:b.isafe?2:1},()=>l[rnd(l.length)]);got.forEach(t=>gain(S,t));N.push(`打开保险箱一看，多出来 ${got.map(t=>T[t].n).join('、')}。`)}}
+  if(hasRare(S,'brolly')&&['rain','storm','shower'].includes(S.tide))[0,1].forEach(w=>heal(S,w,1));
+  if(g&&S.day%[0,3,3,2,2,1][g]===0){
+    const l=Object.keys(CROPS).filter(k=>k!=='grain'&&CROPS[k][1]===season(S)).concat('egg','honey','seed','berry'),t=l[rnd(l.length)],n=g>2?2:1;gain(S,t,n);
+    N.push(`${worker(S,'guard').name}守了一夜门，把 ${T[t].n}${n>1?'×'+n:''}${g>2&&!rnd(3)?'和'+findPiece(S):''}放进了你鞋里。`);
+  }
+}
+/* the harvest fair: last day of every season. Lay out four things, five of each at most */
+const THEME={
+  red:{n:'红的',l:['strawberry','tomato','carrot','apple','crab','lob','jam','meat']},sweet:{n:'甜的',l:['strawberry','melon','yam','grape','pumpkin','corn','apple','berry','honey','jam','coco']},
+  crisp:{n:'脆的',l:['carrot','cucumber','radish','apple','cabbage','pea','kelp']},big:{n:'个头大的',l:['pumpkin','melon','cabbage','potato','yam','coco','lob']},
+  keep:{n:'放得住的',l:['jar','jam','cheese','wine','aged','sfish','smeat','segg','potato','grain']},home:{n:'管饱的',l:['grain','potato','yam','corn','pumpkin','fish','meat','egg','smeat','jar']}
+};
+const RIVAL=[['隔壁岛的国王','端着一筐他说是金子的土豆'],['猴王一家','香蕉摆得整整齐齐，边摆边吃'],['果酱太太','果酱垒成了一座塔，谁都不敢呼吸'],['打鱼的阿公','扛来一条比他还高的鱼'],['灯塔上的人','三只鸡坐在摊子后头收钱'],['卖瓜的老王','只摆了一个瓜，夸了一早上'],['小熊','抱来一大罐蜜，自己先舔掉了一半'],['面包师傅','面包摆成了他自己的脸']];
+const DECO={
+  arch:{n:'野花拱门',s:0},lamp:{n:'草莓夜灯',s:0},chair:{n:'西瓜躺椅',s:1},chime:{n:'贝壳风铃',s:1},
+  coach:{n:'南瓜小马车',s:2},swing:{n:'葡萄藤秋千',s:2},snow:{n:'雪人邮筒',s:3},stove:{n:'白菜小暖炉',s:3}
+};
+const FAIRMAX=4,FAIREACH=5;
+const fairDay=S=>!!S.fest&&S.fest.day===S.day&&!S.fest.res&&S.phase==='day';
+function newFair(S){
+  const day=Math.ceil(S.day/SEASON)*SEASON,k=Math.min(9,day/SEASON-1),top=14+7*k+rnd(6),who=shuffle(RIVAL.map((_,i)=>i)).slice(0,3),th=Object.keys(THEME).filter(t=>t!==S.fest?.th);
+  S.fest={day,th:th[rnd(th.length)],riv:who.map((i,j)=>[i,Math.round(top*[1,.72,.45][j])]),res:null};
+}
+const canShow=t=>!!T[t]&&!!VAL[t]&&t!=='seed'&&t!=='herb'&&(LIVES[t]==='food'||KEEPS.includes(t));
+const showVal=(S,t)=>VAL[t]*(THEME[S.fest.th].l.includes(t)?2:1)*(t==='pumpkin'?2:1);
+const cleanStall=(S,p)=>Object.entries(p||{}).map(([t,n])=>[t,Math.min(FAIREACH,Math.floor(n)||0,usable(S,t))]).filter(([t,n])=>canShow(t)&&n>0).slice(0,FAIRMAX);
+const fairScore=(S,p)=>{const l=cleanStall(S,p);return l.length?Math.round(l.reduce((a,[t,n])=>a+showVal(S,t)*n,0)+3*(l.length-1)):0};
+function fair(S,w,p){
+  const l=cleanStall(S,p),F=S.fest;if(!fairDay(S)||S.offers.length||!l.length||S.men[w].ap<1)return false;
+  const score=fairScore(S,p),rank=F.riv.filter(r=>r[1]>=score).length;S.men[w].ap--;l.forEach(([t,n])=>lose(S,t,n));
+  const se=season(S),free=Object.keys(DECO).filter(k=>DECO[k].s===se&&!S.deco.includes(k));let got;
+  if(!rank&&free.length){const k=free[rnd(free.length)];S.deco.push(k);got=[DECO[k].n].concat(grant(S,w,{col:1}))}
+  else got=grant(S,w,[{rare:1,col:1},{skill:1,col:1},{seed:3,col:1},{seed:3,life:1}][rank]);
+  F.res={rank,score,got:got.join('、')};say(S,`丰收节拿了第 ${rank+1} 名，抱回来 ${F.res.got}。`);return true;
+}
 const defense=S=>(S.built.spear?1:0)+(S.built.fence?2:0)+(S.built.wall?3:0)+(S.built.sword?3:0)+(S.built.bell?2:0)+(S.built.gate?4:0)+(S.bird?2:0)+guarding(S);
 const raidDay=S=>{let d=Math.ceil(S.day/RAID)*RAID;while(shutAt(d))d+=RAID;return d};
 const raidPower=S=>Math.max(0,Math.min(S.age>2?18:12,2+raidDay(S)/RAID)-S.smoke);
 const nightWood=(S,k=shut(S))=>warm(S)||S.built.stove?0:Math.max(0,1+(season(S)===3||k==='snow'?1+(year(S)>1):0)+(k==='snow'?1:0)-(S.built.hearth?1:0));
 const hunger=(S,k=shut(S))=>1+(S.tide==='heat'&&!S.built.well)+(k==='snow');
-const score=S=>Object.entries(S.built).reduce((a,[k,n])=>a+(PLANS[k].p||0)*n,0);
+const score=S=>Object.entries(S.built).reduce((a,[k,n])=>a+(PLANS[k].p||0)*n,0)+2*(S.deco?.length||0);
 const boat=S=>['keel','bsail','anchor','barrel'].filter(p=>S.built[p]).length;
 const ripeAt=S=>S.built.well?2:3;
 const ripe=S=>S.fields.filter((f,i)=>f!==null&&f>=duration(S,i)).length;
@@ -1494,7 +1608,7 @@ const foodPts=S=>S.stock.reduce((a,c)=>a+foodOf(S,c.t),0);
 const weak=S=>S.men[1].life<S.men[0].life?1:0;
 
 function create(r0,r1){
-  const S={...blank(),v:10,swaps:0,phase:'dawn',day:0,age:0,hearts:HEARTS,men:[r0,r1].map(role=>({role,life:MAX,food:5,ap:AP,skills:[],up:0,gear:{},nap:false})),stock:[],decks:{},tides:[],tide:null,
+  const S={...blank(),v:11,swaps:0,phase:'dawn',day:0,age:0,hearts:HEARTS,men:[r0,r1].map(role=>({role,life:MAX,food:5,ap:AP,skills:[],up:0,gear:{},nap:false})),stock:[],decks:{},tides:[],tide:null,
     skillDraw:shuffle(skillCards()),skillDisc:[],eventDraw:shuffle(WILD.slice()),eventDisc:[],built:{},fields:[],chart:0,pets:[],met:null,sniff:0,tales:[],seen:[],smoke:0,dig:null,trip:null,offers:[],spearUsed:0,log:[],night:[],end:null,settled:false};
   for(const d in DECKS)S.decks[d]={draw:shuffle(cards(d)),disc:[]};
   dawn(S);return S;
@@ -1518,7 +1632,7 @@ function dawn(S){
   S.day++;S.phase='dawn';S.spearUsed=0;S.met=null;S.rescued=false;S.deal=null;S.hot=false;S.knock=null;
   S.pets.forEach(p=>{p.pat=[false,false];p.fed=false;if(S.built.kennel)love(p,1)});
   const cl=jobLv(S,'cuddle');
-  S.men.forEach((m,w)=>{m.ap=apMax(S,w)+(cl===5||cl>2&&S.day%2===w?1:0)-(m.down?1:0)+(hasRare(S,'clock')&&S.day%2!==w?1:0)+(m.kept||0);m.kept=0;m.down=false;m.nap=false;m.zest=0;m.quick=false;m.aid=false});
+  S.men.forEach((m,w)=>{m.ap=apMax(S,w)+(cl===5||cl>2&&S.day%2===w?1:0)+(S.cozy&&S.built.bell&&S.day%2===w?1:0)-(m.down?1:0)+(hasRare(S,'clock')&&S.day%2!==w?1:0)+(m.kept||0);m.kept=0;m.down=false;m.nap=false;m.zest=0;m.quick=false;m.aid=false});
   const deck=()=>shuffle(Object.keys(TIDES).filter(k=>!TIDES[k].only));
   if(!S.tides.length)S.tides=deck();
   const sk=shutAt(S.day);if(!S.siege&&sk&&shutAt(S.day-1)!==sk)S.siege={k:sk,left:SHUT[sk].l,sum:0,n:0};
@@ -1550,7 +1664,7 @@ function dawn(S){
   if(t==='storm'&&!S.built.mud)loseAny(S,3);
   if(t==='rats'&&!S.built.cellar)rob(S,'grain',2);
   if(t==='birds')gain(S,'egg',2);
-  ripen(S);regionDawn(S);
+  ripen(S);regionDawn(S);easyDawn(S);if(!S.fest||S.fest.day<S.day)newFair(S);
   if(S.siege)S.orders.forEach(q=>{q.till++});S.orders=S.orders.filter(q=>q.till>=S.day);if(!S.siege)post(S);
   if(S.siege){
     if(!S.indoor.length)S.indoor=shuffle(INDOOR.slice());const i=S.indoor.findIndex(e=>!EVENTS[e].k||EVENTS[e].k===S.siege.k);S.knock=i<0?null:S.indoor.splice(i,1)[0];
@@ -1574,7 +1688,7 @@ const start=S=>{if(S.phase!=='dawn')return;S.phase='day';if(!S.knock)return;S.ph
 
 function maxFlips(S,w,d){
   if(d==='beach'&&S.tide==='high'&&!S.built.light)return 1;
-  let n=FLIPS+(has(S,w,'eye')?1:0)+(S.built.baxe?1:0);
+  let n=FLIPS+(S.men[w].meal?.dig===S.day?1:0)+(has(S,w,'eye')?1:0)+(S.built.baxe?1:0);
   if(d==='reef'&&S.men[w].role==='fisher')n++;
   if(['beach','mangrove','reef'].includes(d)&&setDone(S,'shell'))n++;
   if(['cliff','mine','grotto','volcano'].includes(d)&&setDone(S,'fossil'))n++;
@@ -1746,7 +1860,7 @@ function playSkill(S,w,i){
   if(k==='water')grow(S);
   if(k==='haul')for(let j=0;j<5;j++)gain(S,POOL[rnd(S.age?5:4)]);
   if(k==='luck'){if(m.luck)return false;m.luck=true}
-  if(k==='smoke')S.smoke+=3;
+  if(k==='smoke'){if(S.cozy)gain(S,'smeat',2);else S.smoke+=3}
   if(k==='pill'&&!train(S,w))m.ap+=3;
   dropSkill(S,w,i);say(S,`${name(S,w)}用了${SKILLS[k].n}。`);return true;
 }
@@ -1808,17 +1922,17 @@ const reap=harvest;
 function use(S,w,t){
   const m=S.men[w];if(S.phase!=='day'||!count(S,t))return false;
   if(T[t].sip&&(m.food<MAX||m.life<MAX)){feed(S,w,T[t].food);heal(S,w,T[t].sip);say(S,`${name(S,w)}喝了一口${T[t].n}。`)}
-  else if(T[t].food&&m.food<MAX){feed(S,w,foodOf(S,t)+(has(S,w,'cook')?1:0));say(S,`${name(S,w)}吃了${T[t].n}。`)}
+  else if(T[t].food&&m.food<MAX){feed(S,w,foodOf(S,t)+(has(S,w,'cook')?1:0));if(t==='cucumber')heal(S,w,1);if(t==='yam'){const b=m.meal??={};b.warm=Math.max(b.warm||0,S.day)}say(S,`${name(S,w)}吃了${T[t].n}${t==='cucumber'?'，嘎嘣脆，生命 +1':t==='yam'?'，手心脚心都热乎，今晚不怕冷':''}。`)}
   else if(T[t].heal&&m.life<MAX){heal(S,w,T[t].heal+(m.role==='healer'?1:0));say(S,`${name(S,w)}敷了草药。`)}
   else return false;
   lose(S,t,1);return true;
 }
 /* barter: an old turtle comes in with the tide. Anything goes in, anything this age knows comes out */
-const VAL={wood:1,vine:1,stone:1,clay:1,shell:1,egg:1,seed:1,grain:1,coco:1.5,fish:1.5,meat:2,honey:2,herb:2,cloth:2,copper:2,tin:2,pot:3,ore:3,coal:3,bronze:5,iron:7,berry:1,kelp:1,mush:1,salt:1.5,muck:1,crab:1.5,milk:1.5,lob:2,coral:2,glass:3,pearl:5,crystal:5,tmap:6,sfish:2,smeat:3,segg:1.5,jam:2,cheese:2,wine:2,aged:5};
-const KNOWN={copper:1,tin:1,pot:1,bronze:2,ore:2,coal:2,iron:3,salt:1,glass:1,milk:1,lob:1,coral:1,pearl:2,crystal:2,tmap:9,aged:9,sfish:1,smeat:1,segg:1,jam:1,cheese:1,wine:1,muck:0};
-const swapMax=S=>3+S.age+2*S.men.filter(m=>m.skills.includes('haggle')).length+(setDone(S,'coin')?3:0);
+const VAL={wood:1,vine:1,stone:1,clay:1,shell:1,egg:1,seed:1,grain:1,coco:1.5,fish:1.5,meat:2,honey:2,herb:2,cloth:2,copper:2,tin:2,pot:3,ore:3,coal:3,bronze:5,iron:7,berry:1,kelp:1,mush:1,salt:1.5,muck:1,crab:1.5,milk:1.5,lob:2,coral:2,glass:3,pearl:5,crystal:5,tmap:6,sfish:2,smeat:3,segg:1.5,jam:2,cheese:2,wine:2,aged:5,strawberry:2,potato:1.5,carrot:1,pea:1,melon:1.5,tomato:1,corn:1,cucumber:1,pumpkin:1.5,yam:1.5,grape:1.5,cabbage:1,radish:1,apple:1,jar:2.5};
+const KNOWN={jar:9,apple:9,copper:1,tin:1,pot:1,bronze:2,ore:2,coal:2,iron:3,salt:1,glass:1,milk:1,lob:1,coral:1,pearl:2,crystal:2,tmap:9,aged:9,sfish:1,smeat:1,segg:1,jam:1,cheese:1,wine:1,muck:0};
+const swapMax=S=>(S.turtleDay===S.day?3:0)+3+S.age+2*S.men.filter(m=>m.skills.includes('haggle')).length+(setDone(S,'coin')?3:0);
 const swapFor=(give,get)=>{const r=VAL[get]*1.5/VAL[give];return r>=1?[Math.ceil(r-1e-9),1]:[1,Math.floor(1/r+1e-9)]};
-const swapList=(S,give)=>VAL[give]?Object.keys(VAL).filter(t=>t!==give&&(KNOWN[t]||0)<=S.age):[];
+const swapList=(S,give)=>VAL[give]?Object.keys(VAL).filter(t=>t!==give&&(KNOWN[t]||0)<=S.age&&(!CROPS[t]||t==='grain'||CROPS[t][1]===season(S))):[];
 function whyNotSwap(S,give,get){if(S.phase!=='day'||S.offers.length)return '现在换不了';if(!swapList(S,give).includes(get))return '还没到那个时代';if(S.swaps>=swapMax(S))return '老海龟今天收摊了，明天再来';const [n]=swapFor(give,get);return count(S,give)<n?`要 ${n} 张${T[give].n}`:''}
 function swap(S,give,get){if(whyNotSwap(S,give,get))return false;const [n,m]=swapFor(give,get);lose(S,give,n);gain(S,get,m);S.swaps++;say(S,`跟老海龟换：${T[give].n}×${n} 换来${T[get].n}×${m}。`);return true}
 function drop(S,t){return S.phase==='day'&&!!lose(S,t,1)}
@@ -1850,8 +1964,8 @@ function homecoming(S){
   }
   out.forEach(p=>{p.out=false;love(p,1)});
 }
-const treat=S=>S.stock.map(c=>c.t).filter(t=>usable(S,t)&&T[t].food&&!T[t].sip).sort((a,b)=>foodOf(S,a)-foodOf(S,b))[0]||'';
-function feedPet(S,w,i){const p=petOk(S,i),t=treat(S);if(!p||p.out||p.fed||!t)return false;const was=lv(p);lose(S,t,1);p.fed=true;love(p,2);say(S,`${name(S,w)}喂${p.name}吃了${T[t].n}。`);grew(S,p,was);return true}
+const treat=S=>usable(S,'carrot')?'carrot':S.stock.map(c=>c.t).filter(t=>usable(S,t)&&T[t].food&&!T[t].sip).sort((a,b)=>foodOf(S,a)-foodOf(S,b))[0]||'';
+function feedPet(S,w,i){const p=petOk(S,i),t=treat(S);if(!p||p.out||p.fed||!t)return false;const was=lv(p);lose(S,t,1);p.fed=true;love(p,t==='carrot'?4:2);say(S,`${name(S,w)}喂${p.name}吃了${T[t].n}${t==='carrot'?'，咔嚓咔嚓，尾巴摇成风扇':''}。`);grew(S,p,was);return true}
 function setJob(S,i,j){const p=petOk(S,i);if(!p||!JOBS[j]||p.job===j)return false;const q=worker(S,j);if(q)q.job=p.job;p.job=j;return true}
 function dress(S,w,i,k){const p=petOk(S,i),W=WEAR[k];if(!p||p.out||!W||p.wear.includes(k)||short(S,W.c))return false;const was=lv(p);for(const [t,n] of Object.entries(W.c))lose(S,t,n);p.wear.push(k);love(p,3);say(S,`${name(S,w)}给${p.name}戴上了${W.n}。`);grew(S,p,was);return true}
 const tidy=n=>[...String(n).replace(/[<>&"'`\\\s]/g,'')].slice(0,6).join('');
@@ -1883,7 +1997,7 @@ function night(S,burn){
   else{const c=season(S)===3?2:1;S.men.forEach((m,w)=>{if(m.meal?.warm>=S.day)N.push(name(S,w)+'喝了浓汤，暖暖和和。');else{N.push(name(S,w)+'没生火，生命 -'+Math.max(0,c-(m.meal?.shield||0))+'。');hurt(S,w,c,'冻倒了。')}})}
   const h=hunger(S);
   [0,1].forEach(w=>{
-    if(has(S,w,'bird')&&S.day%2===0)return;
+    if(has(S,w,'bird')&&S.day%2===0||S.men[w].meal?.full===S.day)return;
     for(let k=0;k<h;k++){if(S.men[w].food>0)S.men[w].food--;else{N.push(`${name(S,w)}饿着肚子，生命 -1。`);hurt(S,w,1,'饿倒了。')}}
   });
   N.push(`每人饱腹 -${h}。`);
@@ -1909,6 +2023,7 @@ function hint(S){
   const b=S.built,A=ahead(S);
   if(S.siege)return `${SHUT[S.siege.k].n}，还有 ${S.siege.left} 晚。做做腌货，煮个火锅，等它过去。`;
   if(A&&A.in<6)return `${A.in} 天后${SHUT[A.k].n}，${SHUT[A.k].l} 天出不了门。多囤${SHUT[A.k].tn}和吃的。`;
+  if(fairDay(S))return `今天丰收节，比谁家的东西${THEME[S.fest.th].n.replace(/的$/,'')}。摆一摊去。`;
   if(ripe(S))return '菜地里有 '+ripe(S)+' 块熟了。让庄稼人来收，还能多拿些。';
  if(idle(S)&&count(S,'seed'))return '去菜园种点东西吧，收成时还会留种。';
  if(!b.hearth)return '先攒石头和木头，造火塘，晚上就不用烧柴了。';
@@ -1925,7 +2040,7 @@ function hint(S){
   if(!S.settled)return `安家：水渠、大屋、家园值 ${score(S)} / ${S.goal}，再立石碑。逃离：大船 ${boat(S)} / 4，海图 ${S.chart} / 3。`;
   return '日子还长，慢慢过。想走的话，船随时能造。';
 }
-return {ingredients,dishes,grades,mealInfo,planDish,freeFood,kitchenGift,cookDish,mealFood,mealTotal,mealBlock,serveDish,highFive,tripEffect,tactics,REGIONS,notes,knows,wind,highWater,warm,nodeCost,study,researchNeed,areaOptions,operate,regionalStatus,pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound:(S,w,n)=>Math.max(0,wound(S,w,n)-(S.men[w].meal?.shield||0)),digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
+return {TRAIT,AGAIN,uproot,bottles,planText,skillText,rareText,jobText,THEME,RIVAL,DECO,FAIRMAX,FAIREACH,fairDay,canShow,showVal,cleanStall,fairScore,fair,ingredients,dishes,grades,mealInfo,planDish,freeFood,kitchenGift,cookDish,mealFood,mealTotal,mealBlock,serveDish,highFive,tripEffect,tactics,REGIONS,notes,knows,wind,highWater,warm,nodeCost,study,researchNeed,areaOptions,operate,regionalStatus,pantryNeed,CROPS,cropAt,harvestSize,inSeason,canGrow,duration,preserve,conserveTo,usable,homestead,yardCards,FEED,ROOMS,LIVES,KEEPS,SETS,PIECES,pieceName,RARE,LIVE,HERD,ORDERS,SHUT,WILD,VISIT,INDOOR,SIDE,FEEL,RANK,HOLES,fresh,left,roomCap,roomUse,roomCost,extend,safeCap,locked2,lockUp,unlock,rank,setDone,hasRare,spare,tradePiece,shut,shutAt,ahead,cosy,feel,herdAll,whyNotHerd,addHerd,fodder,feedHerd,herdOut,boardMax,fill,tips,whyNotHunt,hunt,far,spade,huntEnd,holeGain,whyNotBury,bury,unbury,potKinds,whyNotPot,hotpot,tieNeed,VAL,swapMax,swapFor,swapList,whyNotSwap,swap,TALES,tell,whyNotRoam,roam,fogged,BREEDS,owns,sniffAt,UP,PACK,JOBS,WEAR,LVS,LVN,lv,adopt,fix,apMax,whyNotRest,freeNap,pat,treat,feedPet,setJob,dress,rename,tidy,short,AP,MAX,CAP,FLIPS,SLOTS,SAIL_FOOD,HOME,RAID,SEASON,HEARTS,LOW,AGES,SEASONS,T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,cards,skillCards,create,start,season,year,count,cap,defense,raidDay,raidPower,nightWood,hunger,score,boat,ripeAt,ripe,idle,foodOf,foodPts,locked,whyNotDig,dig,flip,keep,canAid,freeAid,help,wound:(S,w,n)=>Math.max(0,wound(S,w,n)-(S.men[w].meal?.shield||0)),digSafe,suffer,tripCost,whyNotTrip,trip,tripBonus,tripNeed,odds,tripMate,tripPick,tripDeeper,tripEnd,pickSkill,dropSkill,playSkill,price,planLock,whyNotBuild,build,whyNotCraft,craft,whyNotSow,sow,yieldOf,whyNotReap,reap,use,drop,rest,whyNotSail,sail,stay,over,night,name,hint};
 })();
 /* The city: two lives, side by side. Each life (men[0], men[1]) is only ever changed by its own player,
    on its own calendar, so two phones never fight over a turn. They reach each other through asks, answers and gifts. */
@@ -3123,7 +3238,7 @@ addEventListener('hashchange',()=>{const h=/^#([a-z2-9]{20})$/.exec(location.has
 <script>
 (()=>{
 const {T,DECKS,PLANS,WORKS,ROLES,TIDES,SKILLS,EVENTS,JOBS,WEAR,TALES}=G;
-const VER=10;
+const VER=11;
 const KEY='island-slow-v1';
 let S=null,me=0,tab='out',pickT=null,pickS=null,modal=null,picks=['farmer','carp'],fresh='',msg='',msgTimer,acted=false,cloudSave=null;
 let net=null,solo=null,lobby=false,seatRole=null,tables=null,tablesOff=null,netErr='',sure='';
@@ -3218,7 +3333,7 @@ const face=(cls,nm,ic,tx,no,o={})=>{
   return `<${tag} class="k ${cls} ${o.big?'big':''} ${o.sel?'sel':''} ${o.flip?'flip':''}" ${o.a?`data-a="${o.a}" data-v="${o.v}" aria-pressed="${!!o.sel}"`:''}><div class="in"><div class="nm">${nm}</div><div class="ic">${svg(ic)}</div><div class="tx">${tx}</div>${no?`<div class="no">${no}</div>`:''}</div>${o.qty?`<div class="qty">${o.qty}</div>`:''}</${tag}>`;
 };
 const kard=(c,o={})=>face(T[c.t].dmg?'danger':c.d||'made',T[c.t].n,c.t,T[c.t].x,o.no!==undefined?o.no:c.d?DECKS[c.d].n+' '+String(c.i).padStart(2,'0'):'',o);
-const skillCard=(k,o={})=>face('skill',SKILLS[k].n,SKILLS[k].once?'once':'skill',SKILLS[k].x,SKILLS[k].once?'用一次':'一直有效',o);
+const skillCard=(k,o={})=>face('skill',SKILLS[k].n,SKILLS[k].once?'once':'skill',G.skillText(S,k),SKILLS[k].once?'用一次':'一直有效',o);
 const track=(n,v,max,col)=>`<div class="trk" style="--v:${col}" aria-label="${n} ${v}"><em>${n}</em>${Array.from({length:Math.max(max,v)},(_,i)=>`<i class="${i<v?'f':''}"></i>`).join('')}</div>`;
 const btn=(a,label,cls='',off=false,v='')=>`<button class="b ${cls}" data-a="${a}" data-v="${v}" ${off?'disabled':''}>${label}</button>`;
 const box=(label,html)=>`<div class="box" role="dialog" aria-modal="true" aria-label="${label}">${html}</div>`;
@@ -3310,7 +3425,7 @@ function petView(){
     const no=G.whyNotRoam(S,i),l=G.lv(p),next=G.LVS[l],from=G.LVS[l-1];
     return `<article class="pet"><div class="who"><div class="den k${p.kind}">${p.out?PAWS:dogArt(p,i)}</div><div><b class="pn">${p.name}</b><span class="lv">${G.BREEDS[p.kind]}，${G.LVN[l-1]}</span><div class="bar" role="img" aria-label="亲密度 ${p.bond}${next?`，到 ${next} 升级`:'，满级'}"><i style="width:${next?Math.round((p.bond-from)/(next-from)*100):100}%"></i></div><small>${next?`亲密度 ${p.bond} / ${next}`:'亲密度满级'}</small><p>${p.out?'出门了，天黑就回来。门给它留着。':mood(p)}</p></div></div>
     ${p.out?'':`<div class="btns">${btn('pat',p.pat[w]?'今天摸过了':'摸摸',p.pat[w]?'':'go',p.pat[w],i)}${btn('feedPet',p.fed?'今天喂过了':t?`喂 1 张${T[t].n}`:'没有吃的，不喂也行','',p.fed||!t,i)}${btn('roam',no?no:'放它出门逛逛','',!!no,i)}</div>`}
-    <div class="jobs">${Object.entries(JOBS).map(([j,J])=>`<button data-a="job" data-v="${i}:${j}" class="${p.job===j?'on':''}" aria-pressed="${p.job===j}">${J.n}</button>`).join('')}</div><p class="jx">${JOBS[p.job].x[l-1]}</p>
+    <div class="jobs">${Object.entries(JOBS).map(([j,J])=>`<button data-a="job" data-v="${i}:${j}" class="${p.job===j?'on':''}" aria-pressed="${p.job===j}">${J.n}</button>`).join('')}</div><p class="jx">${G.jobText(S,p.job,l)}</p>
     ${p.out?'':dogExtras(p,i)}${p.out?'':naming===i?`<div class="btns"><input id="petname" class="nmi" maxlength="6" value="${G.tidy(draft)}" placeholder="最多 6 个字" aria-label="新名字">${btn('named','就叫这个','go',false,i)}</div>`:`<div class="btns small">${Object.entries(WEAR).filter(([k])=>!p.wear.includes(k)).map(([k,W])=>{const no=G.short(S,W.c);return btn('dress',`${W.n}（${no||list(W.c)}）`,'',!!no,i+':'+k)}).join('')}${btn('naming','改名','',false,i)}</div>`}</article>`}).join('')}${S.pets.length<G.PACK?`<p class="empty">岛上还有一只${G.BREEDS[G.owns(S,0)?1:0]}，去探险能遇见。</p>`:''}<div class="btns">${btn('book',`见闻册 ${S.seen.length} / ${Object.keys(TALES).length}`)}</div></div>`;
 }
 
@@ -3322,7 +3437,7 @@ function petView(){
 
 function planView(k,why){
   const p=PLANS[k],l=G.planLock(S,k,hero()),can=!G.whyNotBuild(S,hero(),k),n=S.built[k]||0;
-  return `<button class="p ${l?'shut':can?'can':''}" data-a="build" data-v="${k}"><b>${p.n}${p.max?` ${n} / ${p.max}`:''}${p.p?`（家园 ${p.p}）`:''}</b><span>${p.x}</span>${why?`<span class="why">${why}要先造它</span>`:''}<span class="cost">${l||cost(G.price(S,hero(),k))}</span></button>`;
+  return `<button class="p ${l?'shut':can?'can':''}" data-a="build" data-v="${k}"><b>${p.n}${p.max?` ${n} / ${p.max}`:''}${p.p?`（家园 ${p.p}）`:''}</b><span>${G.planText(S,k)}</span>${why?`<span class="why">${why}要先造它</span>`:''}<span class="cost">${l||cost(G.price(S,hero(),k))}</span></button>`;
 }
 
 
@@ -3491,15 +3606,18 @@ function farmView(){
  if(!options.includes(seedChoice))seedChoice=options[1]||'grain';
  const seed=G.count(S,'seed'),n=Math.min(G.idle(S),seed,onePlot?1:S.built.iplough?4:2);
  const fields=S.fields.map((f,i)=>{
-   if(f===null)return `<div class="soil free">空地 ${i+1}</div>`;
+   if(f===null)return `<div class="soil free ${S.fert?.[i]?'fert':''}">空地 ${i+1}${S.fert?.[i]?'<small>养过地 +2</small>':''}</div>`;
    const k=G.cropAt(S,i),r=G.duration(S,i),ripe=f>=r;
-   return `<div class="soil ${ripe?'gold':''}"><span>${ripe?plants[k][4]:f?'🌿':'🌱'}</span><b>${plants[k][0]}${S.pollen?.[i]?"✿":""}${S.rich[i]?'⁺':''}</b><small>${ripe?'可收 '+G.harvestSize(S,w,i):G.canGrow(S,i)?'还要 '+(r-f)+' 天':'越冬中'}</small></div>`
+   const more=S.again?.[i]||0;
+   return `<div class="soil ${ripe?'gold':''}">${G.AGAIN[k]?`<button class="dig-up" data-a="uproot" data-v="${i}" aria-label="铲掉第 ${i+1} 块田的${plants[k][0]}">铲</button>`:''}<span>${ripe?plants[k][4]:f?'🌿':'🌱'}</span><b>${plants[k][0]}${S.pollen?.[i]?"✿":""}${S.rich[i]?'⁺':''}</b><small>${ripe?'可收 '+G.harvestSize(S,w,i):G.canGrow(S,i)?'还要 '+(r-f)+' 天':'越冬中'}${more?`<br>再收 ${more} 回`:''}</small></div>`
  }).join('');
  return `<div class="group garden"><div class="chapter"><h3>我的菜园　${S.fields.length} / 12</h3><small>种子 ${seed}　肥料 ${G.count(S,'muck')}</small></div>
  <div class="plots">${fields}${S.fields.length<12?`<button class="soil free" data-a="build" data-v="field">＋ 开垦<small>${list(G.price(S,w,'field'))}</small></button>`:''}</div>
  ${ready?btn('reap',`收获 ${ready} 块田 · 1 体力`,'go'):''}
+ ${fairLine()}
  <h3>${S.built.glassh?'温室种植':G.SEASONS[G.season(S)].n+'季种植'}<small>自动浇水，每块收回 1 份种子</small></h3>
  <div class="seeds">${options.map(k=>chooser('seed',k,k===seedChoice,`<span>${plants[k][4]}</span>${plants[k][0]}<small>${days(k)} 天</small>`)).join('')}</div>
+ <p class="temper"><b>${plants[seedChoice][0]}</b>${G.TRAIT[seedChoice]}。</p>
  ${seedChoice==='grain'&&G.season(S)===3&&!S.built.canal&&!S.built.glassh?'<small>麦子会等到春天才长，也可以改种冬菜。</small>':''}
  <div class="startrow">${btn('sow',n?`种下 ${n} 块${plants[seedChoice][0]} · 1 体力`:G.whyNotSow(S,w),'go',!n)}${btn('batch',onePlot?'改单次多块':'每次只种一块')}</div>
  <p class="tip">${G.name(S,w)}预计每块收 ${G.yieldOf(S,w)+plants[seedChoice][3]} 份，有肥料自动加 2 份。换季不枯萎。</p>
@@ -3508,7 +3626,7 @@ function farmView(){
 function canning(){
  const items=Object.keys({...plants,apple:1}).filter(k=>k!=='grain'&&G.count(S,k));
  return `<div class="group"><h3>装瓶入库<small>2 份换 1 瓶，1 体力最多装 4 瓶，永久保存</small></h3>
- ${items.length?`<div class="btns">${items.map(k=>{const q=Math.min(4,Math.floor(G.usable(S,k)/2));return btn('preserve',T[k].n+' → '+T[G.conserveTo(k)].n+' × '+q,'',!q,k)}).join('')}</div>`:'<p class="empty">收了瓜果就做果酱，蔬菜可以做成罐头。</p>'}</div>`
+ ${items.length?`<div class="btns">${items.map(k=>{const q=Math.min(4,Math.floor(G.usable(S,k)/2));return btn('preserve',T[k].n+' × '+q*2+' → '+T[G.conserveTo(k)].n+' × '+G.bottles(S,k),'',!q,k)}).join('')}</div>`:'<p class="empty">收了瓜果就做果酱，蔬菜可以做成罐头。</p>'}</div>`
 }
 function inventory(){
  const points=G.foodPts(S)+G.mealTotal(S),n=G.over(S),days=Math.floor(points/2),soon=S.stock.filter(c=>T[c.t].s&&G.left(S,c)<=1).length;
@@ -3625,11 +3743,11 @@ SP.biscuit=`<g transform="scale(.5)">${P.biscuit}</g>`;
 
 
 let kitchenPage='menu',dishKey=G.dishes[0].key,handful=[],portions=1;
-const dishIcon=d=>`<i class="dishart" style="background-position:${d.i%3*50}% ${Math.floor(d.i/3)*50}%"></i>`;
+const dishIcon=d=>`<i class="dishart ${d.i>8?'two':''}" style="background-position:${d.i%3*50}% ${Math.floor(d.i%9/3)*50}%"></i>`;
 const shelfCount=()=>S.kitchen?.shelf.reduce((n,a)=>n+a.n,0)||0;
 function mealLabel(d,q){
  if(d.id==='paw')return `亲密 +${3+q} · ${d.x}`;
- return `${d.id==='feast'?'每人':''}饱腹 +${G.mealFood(d,q)} · ${d.x}`
+ return `${d.pair?'每人':''}饱腹 +${G.mealFood(d,q)} · ${d.x}`
 }
 function plateView(d){
  if(!d)return '<p class="tip">选 2 到 4 份食材下锅，可以重复选。搭出食谱里的组合，就能做出对应的招牌菜。</p>';
@@ -3638,14 +3756,14 @@ function plateView(d){
  <div class="dishhead">${dishIcon(d)}<div><small>${G.grades[d.q]} · 做过 ${d.times} 份${d.q<2?' · 还差 '+((d.q?8:3)-d.times)+' 份升级':''}</small><b>${d.n}</b><span>${mealLabel(d,d.q)}</span></div></div>
  <div class="panmix">${Object.entries(d.c).map(([t,a])=>{const have=G.freeFood(S,t);return `<span class="${have<a*n?'lack':''}">${T[t].n} ${have}/${a*n}</span>`}).join('')}</div>
  <div class="cookbar">${btn('portion','−','',n<=1,n-1)}<b>${n} 份</b>${btn('portion','＋','',n>=d.limit,n+1)}${btn('portion','最多','',n>=d.limit,d.limit)}
- ${btn('cookDish',!d.limit?'缺食材':!S.men[hero()].ap?'体力不足':'下锅 · 1 体力','primary',!d.limit||S.men[hero()].ap<1)}</div>
+ ${btn('cookDish',d.need?d.need:!d.limit?'缺食材':!S.men[hero()].ap?'体力不足':'下锅 · 1 体力','primary',!d.limit||S.men[hero()].ap<1)}</div>
  </section>`
 }
 function recipeBook(){
  const book=S.kitchen?.book||{},custom=Object.keys(book).map(G.mealInfo).filter(d=>d?.i===8);
  return `${plateView(G.planDish(S,dishKey))}<p class="tip">食材显示可用量 / 所需量。预留和上锁的都不动。每锅最多 5 份，累计做满 3 份、8 份后，下一锅提升品质。</p>
- <div class="dishline"><b>食谱图鉴</b><span>已做 ${G.dishes.filter(d=>book[d.key]).length} / 8 道${custom.length?' · 私房菜 '+custom.length+' 道':''}</span></div>
- <div class="recipegrid">${[...G.dishes,...custom].map(d=>`<button data-a="recipe" data-v="${d.key}" aria-pressed="${d.key===dishKey}">${dishIcon(d)}<b>${d.n}</b><small>${book[d.key]?'✓ ':''}${G.planDish(S,d.key).limit?'可以做':'待备料'}</small></button>`).join('')}</div>`
+ <div class="dishline"><b>食谱图鉴</b><span>已做 ${G.dishes.filter(d=>book[d.key]).length} / ${G.dishes.length} 道${custom.length?' · 私房菜 '+custom.length+' 道':''}</span></div>
+ <div class="recipegrid">${[...G.dishes,...custom].map(d=>`<button data-a="recipe" data-v="${d.key}" aria-pressed="${d.key===dishKey}">${dishIcon(d)}<b>${d.n}</b><small>${book[d.key]?'✓ ':''}${(p=>p.limit?'可以做':p.need||'待备料')(G.planDish(S,d.key))}</small></button>`).join('')}</div>`
 }
 function mixView(){
  const key=[...handful].sort().join(','),items=G.ingredients.filter(t=>G.count(S,t));
@@ -3663,7 +3781,7 @@ function shelfView(){
   const d=G.mealInfo(key);if(!d)return '';
   const serve=(i,title)=>{const reason=G.mealBlock(S,w,d,i);return btn('serveDish',reason?title+' · '+reason:title,'primary',!!reason,key+'|'+q+'|'+i)};
   return `<section class="plate"><div class="dishhead">${dishIcon(d)}<div><small>${G.grades[q]} · 剩 ${n} 份</small><b>${d.n}</b><span>${mealLabel(d,q)}</span></div></div>
-  <div class="panmix">${d.id==='paw'?S.pets.map((p,i)=>serve(i,'喂'+p.name)).join('')||'等小狗来家里就可以喂了。':serve(-1,d.id==='feast'?'两人一起吃':'给'+G.name(S,w)+'吃')}</div></section>`}).join('')||'<div class="plate">架子还空着。去食谱挑一道喜欢的吧。</div>'}`
+  <div class="panmix">${d.id==='paw'?S.pets.map((p,i)=>serve(i,'喂'+p.name)).join('')||'等小狗来家里就可以喂了。':serve(-1,d.pair?'两人一起吃':'给'+G.name(S,w)+'吃')}</div></section>`}).join('')||'<div class="plate">架子还空着。去食谱挑一道喜欢的吧。</div>'}`
 }
 function kitchenView(){
  return `<div class="galley"><nav class="choices filters">${Object.entries({menu:'食谱',mix:'自由搭配',shelf:'储藏室 '+shelfCount(),bench:'作坊'}).map(([k,n])=>chooser('cookTab',k,kitchenPage===k,n)).join('')}</nav>
@@ -3671,7 +3789,7 @@ function kitchenView(){
 }
 function mealNotes(){
  const b=S.men[hero()].meal||{},t=S.day;
- const words=[b.warm>=t?'保暖 '+(b.warm-t+1)+' 晚':'',b.shield?'下次伤害 −2':'',b.bread>t?'明天体力 +2':b.bread===t?'今日体力上限 +2':'',b.dice===t?'探险掷骰 +1':'',b.salad===t?'每块田 +1':''].filter(Boolean);
+ const words=[b.warm>=t?'保暖 '+(b.warm-t+1)+' 晚':'',b.shield?'下次伤害 −2':'',b.bread>t?'明天体力 +2':b.bread===t?'今日体力上限 +2':'',b.dice===t?'探险掷骰 +1':'',b.salad===t?'每块田 +1':'',b.dig===t?'翻牌多 1 张':'',b.full===t?'今晚不掉饱腹':'',S.turtleDay===t?'老海龟多换 3 次':'',S.tipDay===t?'订单报酬多 2 样':'',S.iceDay===t+1?'明天两人体力 +1':'',S.stew>=t?`炖锅还热 ${S.stew-t+1} 晚`:''].filter(Boolean);
  return words.length?`<div class="foodnotes">${G.name(S,hero())} · ${words.join('　')}</div>`:''
 }
 const topOfKitchen=()=>requestAnimationFrame(()=>{const e=document.querySelector('.sticky');if(e&&e.parentElement.getBoundingClientRect().top<0)e.parentElement.scrollIntoView({block:'start',behavior:'instant'})});
@@ -3720,7 +3838,7 @@ function yardView(){
 const sprite=(t,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${SP[t]}</svg>`;
 function safeView(){
   if(!S.built.safe)return '';const q={};S.stock.forEach(c=>{if(c.k)q[c.t]=(q[c.t]||0)+1});
-  return `<div class="card"><h3>保险箱 ${G.locked2(S)} / ${G.safeCap(S)}</h3><p>野兽、风暴、猴子、鹦鹉都偷不走。锁着也能拿来造东西、交订单。点一样拿出来。</p><div class="chips pick">${Object.entries(q).map(([t,n])=>`<button class="spr" data-a="unlock" data-v="${t}">${sprite(t,22)}${T[t].n}×${n}</button>`).join('')||'<span class="empty">空的。点仓库里的牌，再点「锁进保险箱」。</span>'}</div></div>`;
+  return `<div class="card"><h3>保险箱 ${G.locked2(S)} / ${G.safeCap(S)}</h3><p>${S.cozy?'锁进来的当传家宝养着，每季第一天多长出来一点。':'野兽、风暴、猴子、鹦鹉都偷不走。'}锁着也能拿来造东西、交订单。点一样拿出来。</p><div class="chips pick">${Object.entries(q).map(([t,n])=>`<button class="spr" data-a="unlock" data-v="${t}">${sprite(t,22)}${T[t].n}×${n}</button>`).join('')||'<span class="empty">空的。点仓库里的牌，再点「锁进保险箱」。</span>'}</div></div>`;
 }
 function holesView(){
   if(!S.holes.length)return '';
@@ -3739,7 +3857,8 @@ function cabView(){
   const all=G.PIECES.length,got=G.PIECES.filter(p=>S.col[p]).length,sp=G.spare(S);
   return `<div class="group"><h3>收藏柜 ${got} / ${all}<small>${S.built.cab?'集齐一套，本事一直有':'先造收藏柜，集齐了才生效'}</small></h3>${Object.entries(G.SETS).map(([k,s])=>{const done=G.setDone(S,k);return `<div class="cabr ${done?'done':''}"><p><b>${s.n}</b>${s.x}${done?'，已生效':''}</p><div class="pcs">${s.l.map((n,i)=>{const h=S.col[k+i]||0,can=!h&&sp>2;return `<${can?`button data-a="tradePiece" data-v="${k+i}"`:'div'} class="pc ${h?'':'no'}"><svg viewBox="0 0 40 40" aria-hidden="true">${SHAPE[k](HUE[k][i],i)}</svg><span>${h||can?n:'？'}</span>${h>1?`<i>×${h}</i>`:''}${can?'<u>换这件</u>':''}</${can?'button':'div'}>`}).join('')}</div></div>`}).join('')}
   <p class="tip">翻牌、探险、送货、挖宝都能捡到。重复的攒够 3 件，能换一件没有的，现在有 ${sp} 件重复的。</p></div>
-  <div class="group"><h3>稀罕东西 ${S.rare.length} / ${Object.keys(G.RARE).length}<small>岛上没有，送货、挖宝、熬过封门才有</small></h3>${S.rare.length?`<div class="plans">${S.rare.map(k=>`<div class="p"><b>${G.RARE[k].n}</b><span>${G.RARE[k].x}</span></div>`).join('')}</div>`:'<p class="empty">还一件都没有。</p>'}</div>`;
+  <div class="group"><h3>丰收节的奖品 ${S.deco.length} / ${Object.keys(G.DECO).length}<small>每季末摆摊得第一才有，每件家园 +2，封门时多一样舒坦</small></h3>${S.deco.length?`<div class="prizes">${S.deco.map(k=>`<div>${decoArt(k)}<b>${G.DECO[k].n}</b></div>`).join('')}</div>`:'<p class="empty">还空着。季末去摆一摊。</p>'}</div>
+  <div class="group"><h3>稀罕东西 ${S.rare.length} / ${Object.keys(G.RARE).length}<small>岛上没有，送货、挖宝、熬过封门才有</small></h3>${S.rare.length?`<div class="plans">${S.rare.map(k=>`<div class="p"><b>${G.RARE[k].n}</b><span>${G.rareText(S,k)}</span></div>`).join('')}</div>`:'<p class="empty">还一件都没有。</p>'}</div>`;
 }
 function storeView(){
   return `${defs()}${inventory()}${btn('cookTab','食品储藏室 · '+shelfCount()+' 份熟食','larder',false,'shelf')}<div class="rank"><b>${G.rank(S)}</b><span>${S.stock.length} 份存货 · 库容 ${G.cap(S)} 格</span></div>${Object.keys(G.ROOMS).map(roomView).join('')}${yardView()}<p class="tip">点一间屋子看里头有什么。每间塞满一次，都有奖励，扩大了再塞满，还有。</p>${awards()}${safeView()}${holesView()}<details><summary>收藏柜与稀罕东西</summary>${cabView()}</details>`;
@@ -3800,10 +3919,52 @@ function folkView(){
   const m=S.men[me],sk=pickS!=null&&SKILLS[m.skills[pickS]],mine=me===hero(),mate=net&&1-net.seat;
   return `<section class="folk">${S.men.map((m,w)=>`<button class="man ${w===me?'on':''}" data-a="who" data-v="${w}" aria-pressed="${w===me}"><b>${net?(w===net.seat?'我':'对方'):w?'二号':'一号'} ${G.name(S,w)}</b>${track('生命',m.life,G.MAX,'#ef6a58')}${track('饱腹',m.food,G.MAX,'#8fcf7a')}${track('体力',m.ap,G.apMax(S,w),'var(--token)')}</button>`).join('')}</section>
   <section class="hand"><div class="sec"><b>${G.name(S,me)}的技能</b><span>${m.skills.length} / ${G.SLOTS}${m.luck?'，下次必掷 6':''}</span></div>
-  ${m.skills.length?`<div class="skills">${m.skills.map((k,i)=>`<button class="s ${SKILLS[k].once?'once':''} ${pickS===i?'sel':''}" data-a="skill" data-v="${i}" aria-pressed="${pickS===i}"><b>${SKILLS[k].n}</b>${SKILLS[k].x}${SKILLS[k].once?'（用一次）':''}</button>`).join('')}</div>`:'<p class="empty">还没有技能。探险能拿到，进入新时代也会学。</p>'}
+  ${m.skills.length?`<div class="skills">${m.skills.map((k,i)=>`<button class="s ${SKILLS[k].once?'once':''} ${pickS===i?'sel':''}" data-a="skill" data-v="${i}" aria-pressed="${pickS===i}"><b>${SKILLS[k].n}</b>${G.skillText(S,k)}${SKILLS[k].once?'（用一次）':''}</button>`).join('')}</div>`:'<p class="empty">还没有技能。探险能拿到，进入新时代也会学。</p>'}
   <div class="btns">${!mine?btn('who','看我自己的','',false,hero()):sk?(sk.once?btn('play','现在用掉','go'):'')+btn('forget','丢掉这张'):btn('rest',G.freeNap(S,me)?'休息（不花体力）':'休息（1 体力）','',!!G.whyNotRest(S,me))+(net?btn('pass',`换${G.name(S,mate)}来`,!m.ap&&S.men[mate].ap?'go':''):'')+btn('dusk','天黑，过夜',S.men[0].ap+S.men[1].ap?'':'go')}</div></section>${net?`<div class="emo" aria-label="喊话">${EMO.map((e,i)=>`<button data-a="emo" data-v="${i}">${e}</button>`).join('')}</div>`:''}`;
 }
 
+/* prizes: one sheet, 4 x 2 */
+const DECOS=Object.keys(G.DECO);
+const decoArt=k=>{const i=DECOS.indexOf(k);return `<i class="decoart" role="img" aria-label="${G.DECO[k].n}" style="background-position:${i%4*100/3}% ${(i/4|0)*100}%"></i>`};
+/* this season's prizes stand outside; out of season, the two newest do */
+function yardArt(){
+ const s=G.season(S),l=S.deco.filter(k=>G.DECO[k].s===s),show=(l.length?l:S.deco.slice(-2)).slice(0,2);
+ return show.map((k,j)=>{const i=DECOS.indexOf(k),x=j?582:146,y=j?126:86,z=j?57:66;return `<svg x="${x}" y="${y}" width="${z}" height="${z}" viewBox="${i%4*300} ${(i/4|0)*300} 300 300"><image href="art/fair.webp" width="1200" height="600"/></svg>`}).join('')
+}
+/* the fair */
+let stall={};
+const themeName=()=>`「${G.THEME[S.fest.th].n}」`;
+function fairLine(){
+ const F=S.fest;if(!F)return '';const d=F.day-S.day;
+ if(d<=0)return F.res?`<p class="fairline">丰收节收摊了，拿了第 ${F.res.rank+1} 名。</p>`:btn('goFair',`今天丰收节，比${themeName()}。去摆摊`,'gift');
+ return `<p class="fairline"><b>${d} 天后丰收节</b>今年比${themeName()}，${G.THEME[F.th].l.slice(0,6).map(t=>T[t].n).join('、')}这些都算，分数翻倍。</p>`
+}
+function fairView(){
+ const F=S.fest,w=hero();if(!F)return '';
+ if(F.res){
+  const all=[[-1,F.res.score],...F.riv].sort((a,b)=>b[1]-a[1]||a[0]-b[0]);if(F.res.rank)all.sort((a,b)=>b[1]-a[1]||b[0]-a[0]);
+  return `<div class="group fair"><h3>丰收节，第 ${F.res.rank+1} 名</h3><p class="say">${['全场都围到你们摊子前头来了。','就差一口气，评委多吃了别人一口。','中不溜，回家路上把试吃的都吃完了。','没拿名次，但是玩得最疯。'][F.res.rank]}</p>
+  <ol class="podium">${all.map(([i,n],j)=>`<li class="${i<0?'us':''}"><i>${j+1}</i><span><b>${i<0?'你们俩':G.RIVAL[i][0]}</b></span><em>${n} 分</em></li>`).join('')}</ol><p class="got">抱回来：${F.res.got}</p>${btn('goFair','回菜园','go',false,'home')}</div>`
+ }
+ if(!G.fairDay(S))return `<div class="group fair">${fairLine()}${btn('goFair','回菜园','',false,'home')}</div>`;
+ for(const t in stall){const n=Math.min(stall[t],G.usable(S,t),G.FAIREACH);if(n>0)stall[t]=n;else delete stall[t]}
+ const mine=Object.keys(stall),sc=G.fairScore(S,stall),place=F.riv.filter(r=>r[1]>=sc).length;
+ const items=Object.keys(T).filter(t=>G.canShow(t)&&G.usable(S,t)).sort((a,b)=>G.showVal(S,b)-G.showVal(S,a)||G.count(S,b)-G.count(S,a));
+ return `<div class="group fair"><h3>丰收节<small>今年比${themeName()}，沾边的分数翻倍</small></h3>
+ <div class="awning"><div class="stripes" aria-hidden="true"></div><div class="slots">${Array.from({length:G.FAIRMAX},(_,i)=>{const t=mine[i];return t?`<button data-a="stallSub" data-v="${t}" aria-label="拿走 1 份${T[t].n}">${sprite(t,34)}<b>${T[t].n}×${stall[t]}</b><small>${Math.round(G.showVal(S,t)*stall[t]*10)/10} 分</small></button>`:'<div class="empty-slot">空位</div>'}).join('')}</div></div>
+ <div class="fairscore"><b>${sc} 分</b><span>${sc?place?`现在排第 ${place+1}，离第一还差 ${F.riv[0][1]-sc+1} 分`:'现在排第一！':'点下面的东西摆上来，再点摊子上的拿走'}</span></div>
+ ${btn('stallGo',S.men[w].ap<1?G.name(S,w)+'今天没体力了':'就这么摆 · 1 体力','go',!sc||S.men[w].ap<1)}
+ <p class="tip">最多 4 样，每样 5 份。样数越多越好看，多 1 样加 3 分。摆出去的都会卖光，第一名有这个季节才有的家具。</p>
+ <div class="tiles goods">${items.map(t=>{const left=G.usable(S,t)-(stall[t]||0),full=(stall[t]||0)>=G.FAIREACH||left<1||!stall[t]&&mine.length>=G.FAIRMAX;return `<button data-a="stallAdd" data-v="${t}" class="${full?'dim':''} ${G.THEME[F.th].l.includes(t)?'hit':''}">${sprite(t,26)}<b>${T[t].n}</b><span>×${left}　${G.showVal(S,t)} 分</span></button>`}).join('')||'<p class="empty">仓库里没有能摆的吃的。</p>'}</div>
+ <h3>别人家的摊子</h3><ol class="podium">${F.riv.map(([i,n],j)=>`<li><i>${j+1}</i><span><b>${G.RIVAL[i][0]}</b>${G.RIVAL[i][1]}</span><em>${n} 分</em></li>`).join('')}</ol>${btn('goFair','先回去','',false,'home')}</div>`
+}
+const fairActions={
+ goFair(v){tab=v==='home'?'farm':'fair';clear();topOfKitchen()},
+ stallAdd(t){if(!G.canShow(t)||!stall[t]&&Object.keys(stall).length>=G.FAIRMAX)return;const n=Math.min(G.FAIREACH,G.usable(S,t));if((stall[t]||0)<n)stall[t]=(stall[t]||0)+1},
+ stallSub(t){if(stall[t]>1)stall[t]--;else delete stall[t]},
+ stallGo(){if(G.fair(S,hero(),stall)){stall={};sound('reap');fresh='skill';topOfKitchen()}},
+ uproot(v){if(G.uproot(S,+v))tell(S.log[0])}
+};
 function scene(){
  const s=G.season(S),b=S.built,w=s===3;
  const fill=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
@@ -3815,7 +3976,7 @@ function scene(){
  <svg x="217" y="6" width="165" height="151" viewBox="${b.house||(!b.mud&&b.hut)?630:0} ${b.house||b.mud?603:0} 623 ${b.house||b.mud?647:585}" overflow="hidden"><image width="1254" height="1254" href="art/houses.webp"/></svg>
   ${b.kennel?house(91,174,b.villa?.65:.45,'#b84834'):''}${b.store||b.cellar?house(388,122,.55,'#699678'):''}
  ${b.glassh?'<path d="M462 124V91l40-23 39 23v33zm0-33h79m-39-23v56" fill="#dafafa" stroke="#76947c" stroke-width="4"/>':''}
- ${plots}${b.hearth?'<text x="183" y="150" font-size="30">🔥</text>':''}
+ ${yardArt()}${plots}${b.hearth?'<text x="183" y="150" font-size="30">🔥</text>':''}
  ${['coop','pen','hive','duck','pond','well','mill','tower','kiln'].map((k,i)=>b[k]?`<text x="${18+i*37}" y="216" font-size="26">${['🐔','🐑','🐝','🦆','🐟','🪣','🛖','🗼','🧱'][i]}</text>`:'').join('')}
  </svg>${S.pets.map((p,i)=>p.out?'':`<button aria-label="看看${p.name}" data-a="tab" data-v="pet" style="left:${25+i*12}%">${dogArt(p,i)}</button>`).join('')}</div>`
 }
@@ -3824,14 +3985,14 @@ function tableView(){
  const siege=siegeView(),stale=`第 ${S.day} 天，${t.n}。`,said=S.log.slice(0,1).filter(l=>l!==stale);
  const tabs=[['out','出门'],['farm','菜园'],['store','仓库'],['build','建造'],['work','厨房'],['pet','小狗']];
  return `<div class="isle"><aside>
- <header class="top"><div class="when"><h1>${se.n} · 第 ${S.day} 天</h1><div class="facts"><span>${G.AGES[S.age]}</span><span>家园 ${G.score(S)}/${S.goal}</span><span>海图 ${S.chart}/3</span></div></div>${soundButton()}<button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">玩法</button><button class="link" data-a="codex">图鉴</button></header>
+ <header class="top"><div class="when"><h1>${se.n} · 第 ${S.day} 天</h1><div class="facts"><span>${G.AGES[S.age].slice(0,2)}</span><span>家园 ${G.score(S)}/${S.goal}</span><span>海图 ${S.chart}/3</span></div></div>${soundButton()}<button class="link" data-a="${net?'leave':'lobby'}">${net?'离桌':'联机'}</button><button class="link" data-a="rules">玩法</button><button class="link" data-a="codex">图鉴</button></header>
  ${net?turnView():''}${scene()}
  ${S.cozy?'':`<div class="facts"><span>红绳 ${S.hearts}</span><span class="hot">${left?left+' 天后':'今晚'}夜袭 ${p}，防御 ${d}</span></div>`}
  <div class="tidebar"><div><b>${t.n}</b>${weather(t)}</div>${siege?'':`<div class="goal">${G.hint(S)}</div>`}</div>${siege}
  <div class="wideonly">${folkView()}</div></aside>
  <div class="activities"><div class="sticky">${statusLine()}<nav class="tabs six">${tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-pressed="${tab===k}">${n}${k==='farm'&&G.ripe(S)?'●':''}</button>`).join('')}</nav></div>
  ${mealNotes()}<div class="log${said.length?'':' none'}" aria-live="polite">${said.map(l=>`<p>${l}</p>`).join('')}</div>
- ${tab==='store'?storeView():(tab==='out'?outView():tab==='build'?projects():tab==='pet'?petView():tab==='work'?kitchenView():farmView())+stockView()}
+ ${G.fairDay(S)&&tab!=='fair'&&tab!=='farm'?btn('goFair',`今天丰收节，比${themeName()}。去摆摊`,'gift'):''}${tab==='fair'?fairView():tab==='store'?storeView():(tab==='out'?outView():tab==='build'?projects():tab==='pet'?petView():tab==='work'?kitchenView():farmView())+stockView()}
  <div class="smallonly">${folkView()}</div></div></div>`
 }
 function weather(t){
@@ -3884,7 +4045,7 @@ function meetView(){
 function offerView(){
   const f=S.offers[0],m=S.men[f.w],full=m.skills.length>=G.SLOTS;
   return box('学技能',`<h2>${G.name(S,f.w)}学一门手艺</h2><p class="say">${full?`最多带 ${G.SLOTS} 张，先丢掉一张才能学新的。`:'两张里挑一张，另一张洗回去。'}</p><div class="stage">${f.opts.map((k,i)=>skillCard(k,full?{big:1,flip:fresh==='skill'}:{big:1,a:'learn',v:i,flip:fresh==='skill'})).join('')}</div>
-  ${full?`<div class="skills">${m.skills.map((k,i)=>`<button class="s ${SKILLS[k].once?'once':''}" data-a="swap" data-v="${i}"><b>丢掉${SKILLS[k].n}</b>${SKILLS[k].x}</button>`).join('')}</div>`:''}<div class="btns">${btn('learn','都不要','',false,'-1')}</div>`);
+  ${full?`<div class="skills">${m.skills.map((k,i)=>`<button class="s ${SKILLS[k].once?'once':''}" data-a="swap" data-v="${i}"><b>丢掉${SKILLS[k].n}</b>${G.skillText(S,k)}</button>`).join('')}</div>`:''}<div class="btns">${btn('learn','都不要','',false,'-1')}</div>`);
 }
 function dawnView(){
   const t=TIDES[S.tide],newSeason=(S.day-1)%G.SEASON===0,se=G.SEASONS[G.season(S)];
@@ -3892,7 +4053,7 @@ function dawnView(){
 }
 function duskView(){
   const h=G.hunger(S),left=S.men[0].ap+S.men[1].ap,w=G.nightWood(S),have=G.count(S,'wood'),p=G.raidPower(S),d=G.defense(S),raid=!S.cozy&&G.raidDay(S)===S.day,c=G.season(S)===3?2:1;
-  return box('过夜',`<h2>天黑了</h2><ul><li>每人饱腹 -${h}，肚子空了就掉生命。</li><li>${w?`烧 ${w} 木头，不烧时，没喝浓汤的人会受 ${c} 点寒冷伤害。仓库里有 ${have} 张。`:'炉火够旺，不用木头。'}</li>${raid?`<li>今晚夜袭，强度 ${p}，你们防御 ${d}。${p>d?`挡不住，要丢 ${(p-d)*2} 张存货${p-d>2?'，每人生命 -1':''}。`:'挡得住。'}</li>`:''}${G.shut(S)==='typh'&&G.tieNeed(S)?`<li>要 ${G.tieNeed(S)} 藤条捆屋顶，有 ${G.count(S,'vine')} 张。${S.cozy?"物资很安全。":"不够就掀掉一角，丢 3 张牌。"}</li>`:''}${!S.cozy&&G.over(S)?`<li>院子里堆着 ${G.over(S)} 张放不下的，今晚要坏 ${Math.ceil(G.over(S)/(G.hasRare(S,'brolly')?6:3))} 张。</li>`:''}${G.hasRare(S,'scope')&&S.tides.length&&!G.shutAt(S.day+1)?`<li>望远镜里看，明天是${TIDES[S.tides[S.tides.length-1]].n}。</li>`:''}${left?`<li>还剩 ${left} 点体力没用，过夜就作废。</li>`:''}${S.pets.some(p=>p.out)?`<li>${S.pets.filter(p=>p.out).map(p=>p.name).join('和')}马上到家。</li>`:''}</ul>
+  return box('过夜',`<h2>天黑了</h2><ul><li>每人饱腹 -${h}，肚子空了就掉生命。</li><li>${w?`烧 ${w} 木头，不烧时，没喝浓汤的人会受 ${c} 点寒冷伤害。仓库里有 ${have} 张。`:'炉火够旺，不用木头。'}</li>${G.fairDay(S)?'<li>丰收节还没去摆摊，过了今晚就散了。</li>':''}${raid?`<li>今晚夜袭，强度 ${p}，你们防御 ${d}。${p>d?`挡不住，要丢 ${(p-d)*2} 张存货${p-d>2?'，每人生命 -1':''}。`:'挡得住。'}</li>`:''}${G.shut(S)==='typh'&&G.tieNeed(S)?`<li>要 ${G.tieNeed(S)} 藤条捆屋顶，有 ${G.count(S,'vine')} 张。${S.cozy?"物资很安全。":"不够就掀掉一角，丢 3 张牌。"}</li>`:''}${!S.cozy&&G.over(S)?`<li>院子里堆着 ${G.over(S)} 张放不下的，今晚要坏 ${Math.ceil(G.over(S)/(G.hasRare(S,'brolly')?6:3))} 张。</li>`:''}${G.hasRare(S,'scope')&&S.tides.length&&!G.shutAt(S.day+1)?`<li>望远镜里看，明天是${TIDES[S.tides[S.tides.length-1]].n}。</li>`:''}${left?`<li>还剩 ${left} 点体力没用，过夜就作废。</li>`:''}${S.pets.some(p=>p.out)?`<li>${S.pets.filter(p=>p.out).map(p=>p.name).join('和')}马上到家。</li>`:''}</ul>
   <div class="btns">${w?btn('night',`烧 ${w} 木头，睡觉`,'go',have<w,'1')+btn('night','不生火','bad'):btn('night','睡觉','go',false,'1')}${btn('close','再等等')}</div>`);
 }
 function endView(){
@@ -3900,7 +4061,7 @@ function endView(){
   return box('结局',`<h2>${e.win==='sea'?'结局：逃离':e.win==='home'?'结局：安家':'留在岛上了'}</h2><p class="say">${e.why}</p><ul><li>活了 ${S.day} 天，走到${G.AGES[S.age]}</li><li>家园值 ${G.score(S)}，红绳还剩 ${S.hearts} 根</li>${S.pets.length?`<li>还有${S.pets.map(p=>p.name).join('、')}</li>`:''}</ul><div class="btns">${!e.win?backupBtn():""}${e.win==='home'?btn('stay','接着过日子','go'):e.win==='sea'?btn('city','上岸，进城过日子','go'):''}${btn(net?'rematch':'again',net?'原班人马再来一局':'再来一局',e.win?'':'go')}${net?btn('leave','离桌'):''}</div>`);
 }
 function rulesView(){
-  return box('规则',`<h2>小岛生活手册</h2><h3>海岛厨房</h3><p>在厨房领迎新篮，点食谱看配方。每锅用 1 体力，最多做 5 份。自由搭配会记下你的私房菜。熟食永久保鲜，可以从仓库进入储藏室用餐。吃过饼干的小狗每天都能和你击掌。制作、装罐在厨房的作坊里。</p><h3>岛屿研究</h3><p>在出门页点一张风景图，打开当地设施和科技树。采集花 1 体力，带回物资会增加此地的见闻，研究和操作设施不扣体力。封门时不能外出，已安排的收成照常送回家。</p><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
+  return box('规则',`<h2>小岛生活手册</h2><h3>海岛厨房</h3><p>在厨房领迎新篮，点食谱看配方。每锅用 1 体力，最多做 5 份。自由搭配会记下你的私房菜。熟食永久保鲜，可以从仓库进入储藏室用餐。吃过饼干的小狗每天都能和你击掌。制作、装罐在厨房的作坊里。</p><h3>丰收节</h3><p>每季最后一天有丰收节，主题提前一季告诉你。花 1 体力摆摊，最多 4 样、每样 5 份，沾上主题的分数翻倍。得第一，抱走这个季节才有的家具，家园 +2。不去也没关系。</p><h3>菜的脾气</h3><p>每种菜都不一样：豌豆养地，葡萄和番茄种一次能收好几回，西瓜会长出巨无霸，胡萝卜狗最爱吃，玉米能当草料。选种子的时候下面会写。菜能跟老海龟换，也有船专门来收。</p><h3>岛屿研究</h3><p>在出门页点一张风景图，打开当地设施和科技树。采集花 1 体力，带回物资会增加此地的见闻，研究和操作设施不扣体力。封门时不能外出，已安排的收成照常送回家。</p><h3>悠闲安家</h3><p>送一块地和三份种子，累倒能回家。没有夜袭、偷盗或受潮，鲜货不会过期。栅栏爬满花，石墙能晒太阳，看家的小狗改叼小礼物，冰窖拿来做冰淇淋。下面的红绳、损耗与夜袭规则只适用于荒岛求生。两种模式下狗狗都永远安全。</p><p>菜园按季节选种，冬菜照常长，其余越冬后继续长。水渠让田地过冬，花房四季随意种。菜园或作坊能装瓶。点存货牌可预留建造和加工的材料。</p>${backupBtn()}
   <h3>两种结局，不限时间</h3><ul><li><b>安家</b>：一路发展到铁器时代，造好水渠和砖瓦大屋，家园值到 ${S?S.goal:G.HOME}，立起安家石碑。立完还能接着过。</li><li><b>逃离</b>：造齐龙骨、大帆、石锚、淡水罐，凑齐 3 张海图残片，带够 ${G.SAIL_FOOD} 点食物，花 1 体力下水。</li><li><b>输</b>：你们共用 ${G.HEARTS} 根红绳。谁生命归零就断一根，拉回 2 点生命，当天体力清空，第二天体力 -1。断到没有就输了。</li></ul>
   <h3>一天</h3><ol><li>清晨：翻一张潮汐牌，庄稼长一天，鸡舍鱼篓出东西。</li><li>白天：每人先有 ${G.AP} 点体力，先后随便商量。仓库是两个人共用的。</li><li>过夜：每人饱腹 -1，烧 1 木头。</li></ol>
   <h3>翻牌，小赌（1 体力）</h3><p>选个地方一张一张翻，最多 ${G.FLIPS} 张，随时收手。翻到危险牌就掉生命，这次翻的全丢。对方可以花 1 体力搭把手，人和牌都保住。牌堆剩 ${G.LOW} 张以内，下次去之前会把弃牌洗回来。</p>
@@ -3913,7 +4074,7 @@ function rulesView(){
   <h3>有后续的事</h3><p>有些事做完不算完。埋了谁，回了谁的信，惹了哪只猴子，过几天会有人找上门。</p>
   <h3>技能牌</h3><p>两张挑一张，每人最多带 ${G.SLOTS} 张。有的一直有效，有的用一次就没。造好陶窑、熔炉、高炉进入新时代时，两个人各学一张。</p>
   <h3>体力怎么涨</h3><ul><li>探险碰上红果、瀑布、大鼓，或者吃大力丸：体力上限永久 +1，每人最多涨 ${G.UP} 点。</li><li>草鞋和青铜护腕：谁做谁穿，各 +1。</li><li>技能「早起」、砖瓦大屋：各 +1。</li><li>派小狗陪人，处熟了每天也能多给体力。</li></ul>
-  <h3>小狗</h3><ul><li>岛上有一只金毛、一只二哈，开局可带一只，另一只可在探险中遇见。没领回来，过两趟还会碰上。</li><li>狗不会死、不会病、不会跑，忘了喂也没事。</li><li>每人每天能摸一次，亲密度 +1。陪玩、梳毛和散步每天各加 1 亲密度。每只每天能喂 1 张食物，亲密度 +2。都不花体力。</li><li>三种活：看家加防御，叼东西捡牌，陪人回生命和体力。一种活一只狗，随时能换，越亲越能干。</li><li>到了「认得你」，每天第一次探险受伤，它会把你拖回来，不掉生命。</li><li>可以放它出门逛，不花体力，傍晚带着东西和故事回来，跑一天歇一天。只有好事，没有危险。出门那天它救不了你探险。两只一起放，常常会结伴。</li></ul>
+  <h3>小狗</h3><ul><li>岛上有一只金毛、一只二哈，开局可带一只，另一只可在探险中遇见。没领回来，过两趟还会碰上。</li><li>狗不会死、不会病、不会跑，忘了喂也没事。</li><li>每人每天能摸一次，亲密度 +1。陪玩、梳毛和散步每天各加 1 亲密度。每只每天能喂 1 张食物，亲密度 +2。都不花体力。</li><li>三种活：看家加防御（悠闲安家里改成叼小礼物），叼东西捡牌，陪人回生命和体力。一种活一只狗，随时能换，越亲越能干。</li><li>到了「认得你」，每天第一次探险受伤，它会把你拖回来，不掉生命。</li><li>可以放它出门逛，不花体力，傍晚带着东西和故事回来，跑一天歇一天。只有好事，没有危险。出门那天它救不了你探险。两只一起放，常常会结伴。</li></ul>
   <h3>种地</h3><p>种、收各花 1 体力。每次最多种两块，有铁犁四块，也可以单种。收获时按作物留种，水井让成熟早一天。</p>
   <h3>季节和夜袭</h3><ul>${G.SEASONS.map(s=>`<li>${s.n}：${s.x}。</li>`).join('')}<li>每季 ${G.SEASON} 天。从第二年起，冬天过夜还要再多烧 1 木头。冬天不生火，每人生命 -2。</li><li>每 ${G.RAID} 天夜里来一次野兽，一次比一次凶。进了铁器时代还会更凶。防御差 1 点丢 2 张存货，差 3 点以上每人还要掉 1 生命。</li></ul>
   <h3>两台手机联机</h3><ul><li>同一时刻只有一个人能动，动完点「换对方来」，一天里想换几次换几次。每天早上轮流先手。</li><li>你翻到危险牌，救不救由对方在 TA 手机上决定。探险喊人壮胆，也得对方点头。</li><li>对方 20 秒没反应，可以替 TA 点。</li></ul>
@@ -3927,11 +4088,13 @@ function codexView(){
   <h3>探险事件，${G.WILD.length} 张</h3>${li(G.WILD.map(k=>[EVENTS[k].n,EVENTS[k].x]))}
   <h3>封门时的屋里事，${G.INDOOR.length} 张</h3>${li(G.INDOOR.map(k=>[EVENTS[k].n,EVENTS[k].x]))}
   <h3>会找上门的事</h3><p>${G.VISIT.length} 张，是谁先不说。</p>
+  <h3>菜的脾气，${Object.keys(G.TRAIT).length} 种</h3>${li(Object.entries(G.TRAIT).map(([k,x])=>[plants[k][0],x]))}
+  <h3>丰收节的奖品，${DECOS.length} 件</h3>${li(DECOS.map(k=>[G.DECO[k].n,G.SEASONS[G.DECO[k].s].n+'季末得第一']))}
   <h3>订单，${Object.keys(G.ORDERS).length} 张</h3>${li(Object.values(G.ORDERS).map(q=>[q.n,`要 ${list(q.w)}，给 ${loot(q.g)}`]))}
   <h3>收藏，${Object.keys(G.SETS).length} 套</h3>${li(Object.values(G.SETS).map(q=>[q.n,q.x]))}
-  <h3>稀罕东西，${Object.keys(G.RARE).length} 件</h3>${li(Object.values(G.RARE).map(q=>[q.n,q.x]))}
+  <h3>稀罕东西，${Object.keys(G.RARE).length} 件</h3>${li(Object.entries(G.RARE).map(([k,q])=>[q.n,G.rareText(S,k)]))}
   <h3>潮汐，${Object.keys(TIDES).length} 张</h3>${li(Object.values(TIDES).map(t=>[t.n,t.x]))}
-  <h3>图纸，${Object.keys(PLANS).length} 种</h3>${li(Object.values(PLANS).map(p=>[p.n,`${list(p.c)}。${p.x}`]))}
+  <h3>图纸，${Object.keys(PLANS).length} 种</h3>${li(Object.entries(PLANS).map(([k,p])=>[p.n,`${list(p.c)}。${G.planText(S,k)}`]))}
   <div class="btns">${btn('close','关上','go')}</div>`);
 }
 function cloudView(){
@@ -4385,7 +4548,7 @@ async function connect(){
 
 /* two phones: one shared table document. At any moment exactly one seat may act, so writes never compete. */
 const EMO=['救我救我','快点啊','你是猪吗','干得漂亮','再赌一把','亲一口'];
-const FREE=new Set(['region','inspect','cookTab','recipe','putIn','takeOut','portion','emptyPan','audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
+const FREE=new Set(['needs','goFair','stallAdd','stallSub','region','inspect','cookTab','recipe','putIn','takeOut','portion','emptyPan','audio','seed','batch','locked','category','hall','barter','book','naming','tab','who','stock','skill','rules','codex','close','emo','leave','takeover','relink','cloudTake','cloudSkip']);
 const NETKEY='cozy-island-seats',WAIT=20000;
 let dbP=null;
 const useDb=()=>dbP||(dbP=window.claude&&window.claude.use?window.claude.use('db').then(d=>d,()=>null):Promise.resolve(null));
@@ -4602,7 +4765,7 @@ const guard=(no,go)=>{if(no)return tell(no);go()};
 const clear=()=>{pickT=null;pickS=null};
 
 const acts={
-  ...atlasActions,...mealActions,...cityActs,...cozyActions,playDog,
+  ...atlasActions,...mealActions,...fairActions,...cityActs,...cozyActions,playDog,
   role(v){const i=picks.indexOf(v);if(i>=0)picks.splice(i,1);else{if(picks.length>1)picks.shift();picks.push(v)}},
   new(){if(picks.length===2){S=G.homestead(...picks,gentle,breed);me=0;kitchenPage="menu";handful=[];portions=1;dishKey=G.dishes[0].key;destination="";draft='';naming=-1;seedChoice='strawberry';category='now';showLocked=false;tab=gentle?'farm':'out';clear();fresh='dawn';if(S.met!==null)sound('dog');morning();window.scrollTo(0,0)}},
   start(){morning();G.start(S)},
